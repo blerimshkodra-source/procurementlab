@@ -244,6 +244,10 @@
     .tool .res .verdict { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.15);
       font-family: var(--heading); font-weight: 700; font-size: .92rem; color: #fff; }
     .tool .note { font-size: .74rem; color: var(--muted); margin-top: 12px; }
+    .wCond .w-sentinel { padding: 4px 12px; border: 1.5px solid var(--teal-dark); border-radius: 999px;
+      background: transparent; color: var(--teal); font: inherit; font-size: .78rem; font-weight: 600;
+      cursor: pointer; margin-left: 6px; }
+    .wCond .w-sentinel:hover { background: var(--teal-dark); color: #fff; }
 
     /* ---------- DEBAT ---------- */
     .debate { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
@@ -1036,6 +1040,10 @@
             </div>
             <div><label>Durée d’engagement (mois)</label><input name="duree" type="number" value="12"></div>
           </div>
+          <div class="two">
+            <div><label>Seuil acheteur (€) — au-delà : double validation</label><input name="s1" type="number" value="10000"></div>
+            <div><label>Seuil double validation (€) — au-delà : comité</label><input name="s2" type="number" value="100000"></div>
+          </div>
           <label>Points de conformité</label>
           <div class="levers" style="display:grid;gap:4px 14px;font-size:.85rem;">
             <label style="font-weight:400;margin:2px 0;"><input type="checkbox" name="cbam" style="width:auto;accent-color:var(--teal-dark);margin-right:8px;vertical-align:-2px;">Marchandises visées par le CBAM (annexe I, règl. (UE) 2023/956)</label>
@@ -1047,7 +1055,7 @@
             <div class="wCond" style="margin:8px 0;font-size:.85rem;line-height:1.7;color:#c4cff2;"></div>
             <div class="verdict verdictW">—</div>
           </div>
-          <p class="note">Règles appliquées : seuils de délégation — politique achats paramétrable, ici 10 k€ / 100 k€ à titre d’exemple · émissions réelles exigées pour les marchandises visées par le <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A32023R0956" target="_blank" rel="noopener noreferrer">CBAM (règl. (UE) 2023/956)</a>, en vigueur depuis le 1<sup>er</sup> janvier 2026 · données personnelles : contrat de sous-traitance <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A02016R0679-20160504" target="_blank" rel="noopener noreferrer">RGPD art. 28</a> · reconduction tacite : clause de revue obligatoire. Chaque décision est horodatée et journalisée — elle rejoint le dossier d’achat.</p>
+          <p class="note">Règles appliquées : seuils de délégation ajustables ci-dessus — votre politique achats · émissions réelles exigées pour les marchandises visées par le <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A32023R0956" target="_blank" rel="noopener noreferrer">CBAM (règl. (UE) 2023/956)</a>, en vigueur depuis le 1<sup>er</sup> janvier 2026 · données personnelles : contrat de sous-traitance <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A02016R0679-20160504" target="_blank" rel="noopener noreferrer">RGPD art. 28</a> · reconduction tacite : clause de revue obligatoire. Chaque décision est horodatée et journalisée — elle rejoint le dossier d’achat.</p>
         </form>
       </div>
     </div>
@@ -1210,6 +1218,10 @@
             </div>
             <div><label>Commitment length (months)</label><input name="duree" type="number" value="12"></div>
           </div>
+          <div class="two">
+            <div><label>Buyer threshold (€) — above: dual approval</label><input name="s1" type="number" value="10000"></div>
+            <div><label>Dual-approval threshold (€) — above: committee</label><input name="s2" type="number" value="100000"></div>
+          </div>
           <label>Compliance flags</label>
           <div class="levers" style="display:grid;gap:4px 14px;font-size:.85rem;">
             <label style="font-weight:400;margin:2px 0;"><input type="checkbox" name="cbam" style="width:auto;accent-color:var(--teal-dark);margin-right:8px;vertical-align:-2px;">Goods in scope of CBAM (Annex I, reg. (EU) 2023/956)</label>
@@ -1221,7 +1233,7 @@
             <div class="wCond" style="margin:8px 0;font-size:.85rem;line-height:1.7;color:#c4cff2;"></div>
             <div class="verdict verdictW">—</div>
           </div>
-          <p class="note">Rules applied: delegation thresholds — a configurable procurement policy, 10k / 100k shown here as an example · actual emissions required for goods in scope of the <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32023R0956" target="_blank" rel="noopener noreferrer">CBAM (reg. (EU) 2023/956)</a>, in force since 1 January 2026 · personal data: a <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02016R0679-20160504" target="_blank" rel="noopener noreferrer">GDPR art. 28</a> processor agreement · automatic renewal: a review clause is mandatory. Every decision is timestamped and logged — it joins the procurement file.</p>
+          <p class="note">Rules applied: delegation thresholds adjustable above — your own procurement policy · actual emissions required for goods in scope of the <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32023R0956" target="_blank" rel="noopener noreferrer">CBAM (reg. (EU) 2023/956)</a>, in force since 1 January 2026 · personal data: a <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02016R0679-20160504" target="_blank" rel="noopener noreferrer">GDPR art. 28</a> processor agreement · automatic renewal: a review clause is mandatory. Every decision is timestamped and logged — it joins the procurement file.</p>
         </form>
       </div>
     </div>

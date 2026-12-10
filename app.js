@@ -792,6 +792,7 @@
         cbam: 'Marchandises visées par le CBAM : émissions réelles exigées du fournisseur (règl. (UE) 2023/956, en vigueur depuis le 1er janvier 2026).',
         rgpd: 'Données personnelles : contrat de sous-traitance art. 28 RGPD obligatoire avant tout traitement.',
         tacite: 'Reconduction tacite : clause de revue et date de sortie à inscrire au contrat.',
+        sentBtn: 'Ouvrir la fiche Sentinel →',
         duree: 'Engagement > 36 mois : clause de revoyure des prix recommandée.',
         over: 'Hors enveloppe budgétaire approuvée : escalade au budget owner — décision hors du périmètre acheteur.',
         ok: '\u2705 ACCORDÉE — aucune condition. Décision horodatée et journalisée.',
@@ -804,6 +805,7 @@
         cbam: 'Goods in scope of CBAM: actual emissions required from the supplier (reg. (EU) 2023/956, in force since 1 January 2026).',
         rgpd: 'Personal data: a GDPR art. 28 processor agreement is mandatory before any processing.',
         tacite: 'Automatic renewal: review clause and exit date must be written into the contract.',
+        sentBtn: 'Open the Sentinel brief →',
         duree: 'Commitment over 36 months: a price-review clause is recommended.',
         over: 'Beyond the approved budget envelope: escalate to the budget owner — outside the buyer\u2019s authority.',
         ok: '\u2705 GRANTED — no conditions. Decision timestamped and logged.',
@@ -819,10 +821,12 @@
       var montant = parseFloat(g('montant')) || 0;
       var budget = parseFloat(g('budget')) || 0;
       var duree = parseFloat(g('duree')) || 0;
-      var lvl = montant <= 10000 ? 'buyer' : (montant <= 100000 ? 'dual' : 'com');
+      var s1 = parseFloat(g('s1')) || 10000;
+      var s2 = Math.max(parseFloat(g('s2')) || 100000, s1 + 1);
+      var lvl = montant <= s1 ? 'buyer' : (montant <= s2 ? 'dual' : 'com');
       f.querySelector('[data-w="lvl"]').textContent = T[lvl];
       var conds = [];
-      if (g('nature') === 'new') conds.push(T.sentinel);
+      if (g('nature') === 'new') conds.push(T.sentinel + ' <button type="button" class="w-sentinel">' + T.sentBtn + '</button>');
       if (c('cbam')) conds.push(T.cbam);
       if (c('perso')) conds.push(T.rgpd);
       if (c('tacite')) conds.push(T.tacite);
@@ -863,5 +867,11 @@
         });
         computeWarrant(f);
         track('warrant');
+      });
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest ? e.target.closest('.w-sentinel') : null;
+        if (!btn) return;
+        var card = document.querySelector('.ag-card.spec[data-spec="sentinel"]');
+        if (card) card.click();
       });
     })();
