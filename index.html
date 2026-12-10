@@ -29,7 +29,7 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body { font-family: var(--body); background: var(--bg); color: var(--ink); line-height: 1.65; }
+    body { font-family: var(--body); background: var(--bg); color: var(--ink); line-height: 1.7; font-size: 17px; }
     .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
     [hidden] { display: none !important; }
 
@@ -75,6 +75,13 @@
     .topbar img { height: 46px; display: block; }
     .topbar .lang-switch { margin-top: 0; }
     .topbar .lang-switch button { padding: 4px 16px; font-size: .72rem; }
+    .topbar nav { display: flex; gap: 2px; flex-wrap: wrap; justify-content: center; }
+    .topbar nav a { font-family: var(--heading); font-weight: 700; font-size: .78rem; letter-spacing: .02em;
+      color: #dbe4ff; text-decoration: none; padding: 7px 13px; border-radius: 999px; transition: background .15s, color .15s; }
+    .topbar nav a:hover { background: rgba(104,204,209,.16); color: #fff; }
+    @media (max-width: 860px) { .topbar { flex-wrap: wrap; } .topbar nav { order: 3; width: 100%; padding-top: 6px; } }
+    @media (max-width: 560px) { .topbar nav a { padding: 6px 9px; font-size: .72rem; } }
+    section { scroll-margin-top: 96px; }
     @media (max-width: 640px) { .topbar { padding: 8px 16px; } .topbar img { height: 34px; } }
 
 
@@ -99,8 +106,8 @@
     .counter .l { font-size: .83rem; color: var(--muted); margin-top: 8px; }
 
     main { padding: 20px 0 70px; }
-    section { margin: 56px 0; }
-    h2 { font-family: var(--heading); font-weight: 800; font-size: 1.7rem; margin-bottom: 30px; color: var(--navy);
+    section { margin: 72px 0; }
+    h2 { font-family: var(--heading); font-weight: 800; font-size: 1.9rem; margin-bottom: 34px; color: var(--navy);
       text-align: center; letter-spacing: -.01em; }
     h2 .hl { color: var(--teal-dark); }
     h2::after { content: ""; display: block; width: 70px; height: 4px; background: var(--teal); border-radius: 2px; margin: 12px auto 0; }
@@ -272,7 +279,7 @@
     .ag-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,22,121,.12); }
     .ag-card .ico { font-size: 1.5rem; }
     .ag-card h3 { font-family: var(--heading); color: var(--navy); font-size: .95rem; margin: 8px 0 6px; }
-    .ag-card p { font-size: .85rem; color: #3c4358; margin: 0; }
+    .ag-card p { font-size: .9rem; color: #3c4358; margin: 0; line-height: 1.6; }
     .ag-sub { font-family: var(--heading); color: var(--teal-dark, #0a9ba3); font-weight: 800;
       letter-spacing: .08em; text-transform: uppercase; font-size: .8rem; margin: 26px 0 12px; }
     .offers { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; align-items: stretch; }
@@ -285,7 +292,7 @@
     .offer h3 { font-family: var(--heading); color: var(--navy); font-size: 1.05rem; margin: 0; }
     .offer .price { font-family: var(--heading); font-weight: 900; color: var(--navy); font-size: 1.7rem; }
     .offer .price small { font-size: .8rem; font-weight: 700; color: #5b6478; }
-    .offer ul { margin: 0; padding-left: 18px; font-size: .86rem; color: #3c4358; }
+    .offer ul { margin: 0; padding-left: 18px; font-size: .9rem; color: #3c4358; }
     .offer li { margin: 5px 0; }
     .offer .btn-sm { margin-top: auto; text-align: center; }
 
@@ -298,15 +305,23 @@
 <body>
 
 <!-- ==================== BANDEAU LOGO ==================== -->
-<nav class="topbar" aria-label="Marque">
+<header class="topbar" aria-label="Marque">
   <a class="brand" href="#" aria-label="ProcureLab — retour en haut">
     <img src="assets/logo-dark.svg" alt="ProcureLab — Procurement Intelligence, Europe">
   </a>
+  <nav aria-label="Navigation principale">
+    <a href="#chiffres"><span data-lang-sec="fr">Chiffres</span><span data-lang-sec="en" hidden>Figures</span></a>
+    <a href="#domaines"><span data-lang-sec="fr">Domaines</span><span data-lang-sec="en" hidden>Domains</span></a>
+    <a href="#agents"><span data-lang-sec="fr">Agents IA</span><span data-lang-sec="en" hidden>AI agents</span></a>
+    <a href="#offres"><span data-lang-sec="fr">Offres</span><span data-lang-sec="en" hidden>Pricing</span></a>
+    <a href="#outils"><span data-lang-sec="fr">Outils</span><span data-lang-sec="en" hidden>Tools</span></a>
+    <a href="#communaute"><span data-lang-sec="fr">Communauté</span><span data-lang-sec="en" hidden>Community</span></a>
+  </nav>
   <div class="lang-switch" role="tablist" aria-label="Choix de la langue / Language selection">
     <button type="button" class="active" data-lang-btn="fr" aria-pressed="true">FR</button>
     <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
   </div>
-</nav>
+</header>
 
 <!-- ==================== HERO ==================== -->
 <header class="hero">
