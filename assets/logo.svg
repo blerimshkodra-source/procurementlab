@@ -1,6 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 112" role="img" aria-label="ProcureLab">
-  <g transform="translate(12,0) skewX(-8)" font-family="Montserrat, 'Segoe UI', Arial, sans-serif" font-weight="900" font-size="86">
-    <text x="6" y="96" textLength="420" lengthAdjust="spacingAndGlyphs" fill="#001679">PROCURE</text>
-    <text x="438" y="96" textLength="172" lengthAdjust="spacingAndGlyphs" fill="#0a9ba3">LAB</text>
+  <g font-family="Montserrat, 'Segoe UI', Arial, sans-serif" font-weight="900" font-size="86" fill="#001679">
+    <text x="4" y="96" textLength="122" lengthAdjust="spacingAndGlyphs">PR</text>
+    <text x="188" y="96" textLength="444" lengthAdjust="spacingAndGlyphs">CURELAB</text>
+  </g>
+  <!-- Le O : pastille de données -->
+  <circle cx="153" cy="66" r="31" fill="#68ccd1"/>
+  <g fill="#001679">
+    <rect x="139" y="68" width="8" height="14" rx="2.5"/>
+    <rect x="149" y="61" width="8" height="21" rx="2.5"/>
+    <rect x="159" y="52" width="8" height="30" rx="2.5"/>
   </g>
 </svg>
