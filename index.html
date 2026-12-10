@@ -927,25 +927,74 @@
           <p class="note">Repère publié : +40&nbsp;% de temps gagné sur les validations P2P après intégration d'un socle IA (<a href="https://www.corcentric.com/fr/blog/ia-achats/" target="_blank" rel="noopener">Corcentric</a>). Ce calculateur n'utilise que vos données.</p>
         </form>
         <form class="tool audit" onsubmit="return false">
-          <h3>🔍 Audit express de contrat</h3>
-          <p class="desc">Collez le texte (ou les titres de clauses) de votre contrat : l'outil repère les clauses essentielles présentes et celles qui manquent face au socle standard d'un contrat fournisseur.</p>
+          <h3>🔍 Audit de contrat — base légale européenne</h3>
+          <p class="desc">Collez le texte ou les titres de clauses. Chaque clause du socle est confrontée au droit européen applicable, avec détection des clauses à risque et référence légale.</p>
           <label>Texte du contrat ou liste de clauses</label>
-          <textarea name="txt" rows="7" placeholder="Ex. : Article 5 — Prix et révision… / Article 12 — Confidentialité…"></textarea>
+          <textarea name="txt" rows="8" placeholder="Ex. : Article 5 — Prix et révision… / Article 12 — Confidentialité…"></textarea>
+          <div class="two">
+            <div>
+              <label>Droit applicable déclaré du contrat</label>
+              <select name="pays" style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font:inherit;font-size:.92rem;background:#fbfcfe;">
+                <option value="ue">Socle UE (directive 2011/7/UE)</option>
+                <option value="fr">France</option>
+                <option value="de">Allemagne</option>
+                <option value="es">Espagne</option>
+                <option value="it">Italie</option>
+                <option value="be">Belgique</option>
+                <option value="nl">Pays-Bas</option>
+                <option value="pl">Pologne</option>
+                <option value="uk">Royaume-Uni (hors UE)</option>
+                <option value="ch">Suisse (hors UE)</option>
+              </select>
+            </div>
+            <div style="display:flex;flex-direction:column;justify-content:end;gap:6px;font-size:.85rem;">
+              <label style="font-weight:400;margin:0;"><input type="checkbox" name="pd" style="width:auto;accent-color:var(--teal-dark);margin-right:8px;vertical-align:-2px;">Données personnelles échangées</label>
+              <label style="font-weight:400;margin:0;"><input type="checkbox" name="cbam" style="width:auto;accent-color:var(--teal-dark);margin-right:8px;vertical-align:-2px;">Importations hors UE (CBAM)</label>
+              <label style="font-weight:400;margin:0;"><input type="checkbox" name="ia" style="width:auto;accent-color:var(--teal-dark);margin-right:8px;vertical-align:-2px;">Système d'IA fourni / acheté</label>
+            </div>
+          </div>
           <div class="res">
-            <div class="row"><span>Clauses essentielles détectées</span><b class="rN">—</b></div>
-            <div class="row"><span>Clauses manquantes ou non détectées</span><b class="rM">—</b></div>
-            <div class="misslist" style="margin-top:8px;font-size:.85rem;line-height:1.7;color:#c4cff2;"></div>
+            <div class="row"><span>Clauses détectées conformes</span><b class="rN">—</b></div>
+            <div class="row"><span>Clauses à revoir (risque détecté)</span><b class="rR">—</b></div>
+            <div class="row"><span>Clauses manquantes du socle</span><b class="rM">—</b></div>
+            <div class="findings" style="margin-top:10px;font-size:.84rem;line-height:1.8;color:#c4cff2;"></div>
             <div class="verdict verdictAudit">—</div>
           </div>
-          <p class="note">Analyse locale, dans votre navigateur : aucun texte n'est envoyé. Le socle utilisé couvre les 12 clauses attendues d'un contrat fournisseur (prix, résiliation, RGPD, sous-traitance, ESG…). Pour un audit complet avec votre propre référentiel, l'agent Audit de contrats est inclus dans l'offre Pro.</p>
+          <p class="note">Analyse locale, dans votre navigateur : aucun texte n'est envoyé. Références appliquées : <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32011L0007" target="_blank" rel="noopener">directive 2011/7/UE (délais de paiement)</a>, <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32016R0679" target="_blank" rel="noopener">RGPD art. 28</a>, <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32022R2105" target="_blank" rel="noopener">CSRD</a>, <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32023R0956" target="_blank" rel="noopener">CBAM</a>, <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32024R1689" target="_blank" rel="noopener">AI Act</a>, CISG (Vienne 1980), Convention de New York 1958. Ne remplace pas un avis juridique.</p>
         </form>
 
         <form class="tool nego" onsubmit="return false">
-          <h3>🤝 Préparateur de négociation</h3>
-          <p class="desc">Fixez votre objectif, cochez vos leviers : l'outil construit votre ancrage, votre seuil de repli et l'argumentaire de séance.</p>
+          <h3>🤝 Préparateur de négociation — ZOPA &amp; garde-fous légaux</h3>
+          <p class="desc">BATNA, coût de trésorerie, escompte annualisé, plafonds légaux de délais de paiement : la zone d'accord possible se calcule, elle ne s'imagine pas.</p>
           <div class="two">
             <div><label>Dépense actuelle chez le fournisseur (€/an)</label><input name="spend" type="number" value="500000"></div>
             <div><label>Objectif d'économie (%)</label><input name="obj" type="number" value="8" min="0" max="60"></div>
+          </div>
+          <div class="two">
+            <div><label>BATNA — coût annuel de l'alternative crédible (€)</label><input name="batna" type="number" value="470000"></div>
+            <div><label>Coût du capital (WACC %)</label><input name="wacc" type="number" step="0.1" value="8"></div>
+          </div>
+          <div class="two">
+            <div><label>Délai de paiement actuel (jours)</label><input name="d1" type="number" value="30"></div>
+            <div><label>Délai de paiement visé (jours)</label><input name="d2" type="number" value="45"></div>
+          </div>
+          <div class="two">
+            <div><label>Escompte proposé pour paiement à 10 j (%)</label><input name="esc" type="number" step="0.1" value="2" min="0" max="10"></div>
+            <div>
+              <label>Droit applicable (plafonds légaux)</label>
+              <select name="pays" style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font:inherit;font-size:.92rem;background:#fbfcfe;">
+                <option value="ue">Socle UE (directive 2011/7/UE)</option>
+                <option value="fr">France</option>
+                <option value="de">Allemagne</option>
+                <option value="es">Espagne</option>
+                <option value="it">Italie</option>
+                <option value="be">Belgique</option>
+                <option value="nl">Pays-Bas</option>
+                <option value="pl">Pologne</option>
+                <option value="uk">Royaume-Uni (hors UE)</option>
+                <option value="ch">Suisse (hors UE)</option>
+              </select>
+            </div>
           </div>
           <label>Leviers dont vous disposez</label>
           <div class="levers" style="display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;font-size:.85rem;">
@@ -958,12 +1007,15 @@
           </div>
           <div class="res">
             <div class="row"><span>Économie cible (an 1)</span><b class="nTarget">—</b></div>
+            <div class="row"><span>Plafond physique — BATNA (au-delà : sortie de table)</span><b class="nBatna">—</b></div>
             <div class="row"><span>Ancrage d'ouverture (à demander)</span><b class="nOpen">—</b></div>
             <div class="row"><span>Seuil de repli (à ne pas franchir)</span><b class="nFloor">—</b></div>
+            <div class="row"><span>Coût de trésorerie des délais actuels (WACC)</span><b class="nCash">—</b></div>
+            <div class="row"><span>Escompte de paiement anticipé — taux annualisé</span><b class="nEsc">—</b></div>
             <div class="plan" style="margin-top:8px;font-size:.85rem;line-height:1.7;color:#c4cff2;"></div>
             <div class="verdict verdictNego">—</div>
           </div>
-          <p class="note">Règle métier classique : demander environ le double de l'objectif en ouverture pour laisser la place à la concession, et ne jamais dépasser 60&nbsp;% de l'objectif en repli sans contrepartie. L'agent Préparation de négociation (offre Pro) ajoute la décomposition de coûts de votre fournisseur.</p>
+          <p class="note">Calculs : ancrage = objectif × 1,8 ; repli = objectif × 0,6 ; plafond BATNA = dépense − coût de l'alternative ; coût des délais = dépense × WACC × jours/365 ; taux annualisé de l'escompte = e/(1−e) × 365/(délai actuel − 10). Garde-fous : <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32011L0007" target="_blank" rel="noopener">directive 2011/7/UE</a> — 60 jours B2B maximum (défaut 30), intérêts de retard au minimum BCE + 8 points, indemnité forfaitaire de 40 € de recouvrement. Spécificités nationales intégrées au calcul.</p>
         </form>
       </div>
     </div>
@@ -1014,25 +1066,74 @@
           <p class="note">Published benchmark: +40&nbsp;% time saved on P2P approvals with an AI-augmented foundation (<a href="https://www.corcentric.com/fr/blog/ia-achats/" target="_blank" rel="noopener">Corcentric</a>). This calculator only uses your data.</p>
         </form>
         <form class="tool audit" onsubmit="return false">
-          <h3>🔍 Express contract audit</h3>
-          <p class="desc">Paste your contract's text (or clause titles): the tool flags the essential clauses present and the ones missing against a standard supplier-contract baseline.</p>
+          <h3>🔍 Contract audit — European legal baseline</h3>
+          <p class="desc">Paste the text or clause titles. Each baseline clause is checked against applicable European law, with risk detection and legal references.</p>
           <label>Contract text or clause list</label>
-          <textarea name="txt" rows="7" placeholder="e.g. Clause 5 — Price and revision… / Clause 12 — Confidentiality…"></textarea>
+          <textarea name="txt" rows="8" placeholder="e.g. Clause 5 — Price and revision… / Clause 12 — Confidentiality…"></textarea>
+          <div class="two">
+            <div>
+              <label>Declared governing law</label>
+              <select name="pays" style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font:inherit;font-size:.92rem;background:#fbfcfe;">
+                <option value="ue">EU baseline (Directive 2011/7/EU)</option>
+                <option value="fr">France</option>
+                <option value="de">Germany</option>
+                <option value="es">Spain</option>
+                <option value="it">Italy</option>
+                <option value="be">Belgium</option>
+                <option value="nl">Netherlands</option>
+                <option value="pl">Poland</option>
+                <option value="uk">United Kingdom (non-EU)</option>
+                <option value="ch">Switzerland (non-EU)</option>
+              </select>
+            </div>
+            <div style="display:flex;flex-direction:column;justify-content:end;gap:6px;font-size:.85rem;">
+              <label style="font-weight:400;margin:0;"><input type="checkbox" name="pd" style="width:auto;accent-color:var(--teal-dark);margin-right:8px;vertical-align:-2px;">Personal data exchanged</label>
+              <label style="font-weight:400;margin:0;"><input type="checkbox" name="cbam" style="width:auto;accent-color:var(--teal-dark);margin-right:8px;vertical-align:-2px;">Imports from outside the EU (CBAM)</label>
+              <label style="font-weight:400;margin:0;"><input type="checkbox" name="ia" style="width:auto;accent-color:var(--teal-dark);margin-right:8px;vertical-align:-2px;">AI system supplied / purchased</label>
+            </div>
+          </div>
           <div class="res">
-            <div class="row"><span>Essential clauses detected</span><b class="rN">—</b></div>
-            <div class="row"><span>Missing or undetected clauses</span><b class="rM">—</b></div>
-            <div class="misslist" style="margin-top:8px;font-size:.85rem;line-height:1.7;color:#c4cff2;"></div>
+            <div class="row"><span>Compliant clauses detected</span><b class="rN">—</b></div>
+            <div class="row"><span>Clauses to review (risk detected)</span><b class="rR">—</b></div>
+            <div class="row"><span>Baseline clauses missing</span><b class="rM">—</b></div>
+            <div class="findings" style="margin-top:10px;font-size:.84rem;line-height:1.8;color:#c4cff2;"></div>
             <div class="verdict verdictAudit">—</div>
           </div>
-          <p class="note">Runs locally in your browser: no text is sent anywhere. The baseline covers the 12 clauses expected in a supplier contract (price, termination, GDPR, subcontracting, ESG…). For a full audit against your own playbook, the Contract-audit agent is included in the Pro plan.</p>
+          <p class="note">Runs locally in your browser: no text is sent anywhere. Applied references: <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011L0007" target="_blank" rel="noopener">Directive 2011/7/EU (late payment)</a>, <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679" target="_blank" rel="noopener">GDPR art. 28</a>, <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R2105" target="_blank" rel="noopener">CSRD</a>, <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R0956" target="_blank" rel="noopener">CBAM</a>, <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689" target="_blank" rel="noopener">AI Act</a>, CISG (Vienna 1980), New York Convention 1958. Not legal advice.</p>
         </form>
 
         <form class="tool nego" onsubmit="return false">
-          <h3>🤝 Negotiation prep</h3>
-          <p class="desc">Set your target, tick your levers: the tool builds your anchor, your walk-away floor and the meeting playbook.</p>
+          <h3>🤝 Negotiation prep — ZOPA &amp; legal guardrails</h3>
+          <p class="desc">BATNA, cost of cash, annualised early-payment discount, statutory payment-term caps: the zone of possible agreement is computed, not guessed.</p>
           <div class="two">
             <div><label>Current yearly spend with supplier (€)</label><input name="spend" type="number" value="500000"></div>
             <div><label>Saving target (%)</label><input name="obj" type="number" value="8" min="0" max="60"></div>
+          </div>
+          <div class="two">
+            <div><label>BATNA — yearly cost of the credible alternative (€)</label><input name="batna" type="number" value="470000"></div>
+            <div><label>Cost of capital (WACC %)</label><input name="wacc" type="number" step="0.1" value="8"></div>
+          </div>
+          <div class="two">
+            <div><label>Current payment terms (days)</label><input name="d1" type="number" value="30"></div>
+            <div><label>Target payment terms (days)</label><input name="d2" type="number" value="45"></div>
+          </div>
+          <div class="two">
+            <div><label>Early-payment (10-day) discount offered (%)</label><input name="esc" type="number" step="0.1" value="2" min="0" max="10"></div>
+            <div>
+              <label>Governing law (statutory caps)</label>
+              <select name="pays" style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font:inherit;font-size:.92rem;background:#fbfcfe;">
+                <option value="ue">EU baseline (Directive 2011/7/EU)</option>
+                <option value="fr">France</option>
+                <option value="de">Germany</option>
+                <option value="es">Spain</option>
+                <option value="it">Italy</option>
+                <option value="be">Belgium</option>
+                <option value="nl">Netherlands</option>
+                <option value="pl">Poland</option>
+                <option value="uk">United Kingdom (non-EU)</option>
+                <option value="ch">Switzerland (non-EU)</option>
+              </select>
+            </div>
           </div>
           <label>Levers available to you</label>
           <div class="levers" style="display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;font-size:.85rem;">
@@ -1045,12 +1146,15 @@
           </div>
           <div class="res">
             <div class="row"><span>Target saving (year 1)</span><b class="nTarget">—</b></div>
+            <div class="row"><span>Physical ceiling — BATNA (beyond: walk away)</span><b class="nBatna">—</b></div>
             <div class="row"><span>Opening anchor (to ask)</span><b class="nOpen">—</b></div>
             <div class="row"><span>Walk-away floor (never below)</span><b class="nFloor">—</b></div>
+            <div class="row"><span>Cash cost of current payment terms (WACC)</span><b class="nCash">—</b></div>
+            <div class="row"><span>Early-payment discount — annualised rate</span><b class="nEsc">—</b></div>
             <div class="plan" style="margin-top:8px;font-size:.85rem;line-height:1.7;color:#c4cff2;"></div>
             <div class="verdict verdictNego">—</div>
           </div>
-          <p class="note">Classic rule of thumb: ask for about twice your target at the opening to leave room for concessions, and never concede beyond 60&nbsp;% of the target without a trade-off. The Negotiation-prep agent (Pro plan) adds your supplier's cost breakdown.</p>
+          <p class="note">Calculations: anchor = target × 1.8; floor = target × 0.6; BATNA ceiling = spend − alternative cost; terms cash cost = spend × WACC × days/365; annualised discount = e/(1−e) × 365/(current days − 10). Guardrails: <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011L0007" target="_blank" rel="noopener">Directive 2011/7/EU</a> — 60 days B2B maximum (default 30), late-payment interest at least ECB rate + 8 points, €40 statutory recovery fee. National specifics built into the calculation.</p>
         </form>
       </div>
     </div>
@@ -1296,44 +1400,103 @@
       form.addEventListener('input', compute); compute();
     });
 
-    // ---------- AUDIT DE CONTRAT ----------
+    // ---------- AUDIT DE CONTRAT (v2 — base légale) ----------
     var CLAUSES = [
-      { id: 'prix', kw: /(r[eé]vision|indexation|price (adjustment|revision)|prix unitaire|pricing)/i, fr: 'Prix & révision / indexation', en: 'Price & revision / indexation' },
-      { id: 'duree', kw: /(dur[eé]e|tacite|renouvellement|term (of|of the) (contract|agreement)|renewal|expiry)/i, fr: 'Durée & renouvellement', en: 'Term & renewal' },
-      { id: 'resiliation', kw: /(r[eé]siliation|r[eé]silier|termination|terminate)/i, fr: 'Résiliation (préavis, motifs)', en: 'Termination (notice, grounds)' },
-      { id: 'penalites', kw: /(p[eé]nalit|service level|SLA|niveau de service|liquidated damages)/i, fr: 'Pénalités & niveaux de service (SLA)', en: 'Penalties & service levels (SLA)' },
-      { id: 'garanties', kw: /(garantie|warrant)/i, fr: 'Garanties', en: 'Warranties' },
-      { id: 'responsabilite', kw: /(responsabilit|liabilit|indemnif|cap on liability)/i, fr: 'Responsabilité & plafond', en: 'Liability & cap' },
-      { id: 'confidentialite', kw: /(confidentialit|NDA|non-disclosure)/i, fr: 'Confidentialité', en: 'Confidentiality' },
-      { id: 'donnees', kw: /(RGPD|GDPR|donn[eé]es personnelles|data protection|DPA|traitement des donn[eé]es)/i, fr: 'Protection des données (RGPD)', en: 'Data protection (GDPR)' },
-      { id: 'pi', kw: /(propri[eé]t[eé] intellectuelle|intellectual property|copyright|licen[cs]e)/i, fr: 'Propriété intellectuelle', en: 'Intellectual property' },
-      { id: 'soustraitance', kw: /(sous[- ]traitant|subcontract)/i, fr: 'Sous-traitance', en: 'Subcontracting' },
-      { id: 'forcemajeure', kw: /(force majeure|act of god)/i, fr: 'Force majeure', en: 'Force majeure' },
-      { id: 'esg', kw: /(ESG|RSE|durabilit|sustainability|CSRD|devoir de vigilance|carbon)/i, fr: 'ESG / durabilité', en: 'ESG / sustainability' }
+      { kw: /(r[eé]vision|indexation|price (adjustment|revision)|prix unitaire|pricing)/i, fr: 'Prix & révision / indexation', en: 'Price & revision / indexation',
+        risk: /(indexation)[^.\n]{0,80}(non|sans|not applicable|excluded)/i, rfr: 'Clause d\u2019indexation neutralisée : vérifier la formule et la périodicité.', ren: 'Indexation clause neutralised: check formula and frequency.', ref: 'Directive 2011/7/UE (intérêts) · libre négociation' },
+      { kw: /(dur[eé]e|tacite|renouvellement|term (of|of the) (contract|agreement)|renewal|expiry)/i, fr: 'Durée & renouvellement', en: 'Term & renewal',
+        risk: /(tacite reconduction|automatic(al)? renewal|evergreen)/i, rfr: 'Renouvellement tacite : exiger une fenêtre de dénonciation écrite et un rappel calendaire.', ren: 'Auto-renewal: require a written notice window and a calendar reminder.', ref: 'Pratique contractuelle · droit national' },
+      { kw: /(r[eé]siliation|r[eé]silier|termination|terminate)/i, fr: 'Résiliation (préavis, motifs)', en: 'Termination (notice, grounds)',
+        risk: /(r[eé]siliation|r[eé]silier|termination)[^.\n]{0,120}(unilat[eé]ral|unilateral|at any time|discr[eé]tionnaire)/i, rfr: 'Résiliation unilatérale : exiger la réciprocité, un préavis et des motifs définis.', ren: 'Unilateral termination: require reciprocity, notice period and defined grounds.', ref: 'Liberté contractuelle encadrée · abus de droit (art. 1240 C. civ. FR)' },
+      { kw: /(p[eé]nalit|service level|SLA|niveau de service|liquidated damages)/i, fr: 'Pénalités & niveaux de service (SLA)', en: 'Penalties & service levels (SLA)',
+        risk: /(p[eé]nalit|penalt)[^.\n]{0,80}(plafonn|capped|limited)[^.\n]{0,40}(0|absen|none)/i, rfr: 'Pénalités sans plafond clair : fixer un plafond contractuel réciproque.', ren: 'Penalties without a clear cap: set a reciprocal contractual cap.', ref: 'Directive 2011/7/UE — pénalités dues de plein droit' },
+      { kw: /(garantie|warrant)/i, fr: 'Garanties', en: 'Warranties' },
+      { kw: /(responsabilit|liabilit|indemnif)/i, fr: 'Responsabilité & plafond', en: 'Liability & cap',
+        risk: /(responsabilit|liabilit)[^.\n]{0,120}(illimit[eé]e?|sans plafond|unlimited|no cap)/i, rfr: 'Responsabilité illimitée détectée : exiger un plafond (pratique de marché : 12 mois de valeur du contrat), hors faute lourde et dommages corporels.', ren: 'Unlimited liability detected: require a cap (market practice: 12 months of contract value), excluding gross fault and personal injury.', ref: 'Pratique de marché · ordre public (dommages corporels)' },
+      { kw: /(confidentialit|NDA|non-disclosure)/i, fr: 'Confidentialité', en: 'Confidentiality' },
+      { kw: /(RGPD|GDPR|donn[eé]es personnelles|data protection|DPA|traitement des donn[eé]es)/i, fr: 'Protection des données (RGPD art. 28)', en: 'Data protection (GDPR art. 28)' },
+      { kw: /(propri[eé]t[eé] intellectuelle|intellectual property|copyright|licen[cs]e)/i, fr: 'Propriété intellectuelle', en: 'Intellectual property' },
+      { kw: /(sous[- ]traitant|subcontract)/i, fr: 'Sous-traitance', en: 'Subcontracting',
+        risk: /(sous[- ]traitant|subcontract)[^.\n]{0,80}(libre|freely|without consent|sans (accord|approbation))/i, rfr: 'Sous-traitance sans approbation : exiger l\u2019accord préalable et la responsabilité du cocontractant.', ren: 'Subcontracting without approval: require prior consent and prime-party liability.', ref: 'RGPD art. 28 (sous-traitance de données)' },
+      { kw: /(force majeure|act of god)/i, fr: 'Force majeure', en: 'Force majeure' },
+      { kw: /(ESG|RSE|durabilit|sustainability|CSRD|devoir de vigilance|carbon)/i, fr: 'ESG / durabilité', en: 'ESG / sustainability',
+        ref: 'CSRD — dir. (UE) 2022/2464 · CSDDD — dir. (UE) 2024/1760' },
+      { kw: /(loi applicable|governing law|juridiction comp[eé]tente|exclusive jurisdiction)/i, fr: 'Droit applicable & juridictions', en: 'Governing law & jurisdiction',
+        ref: 'CISG (Vienne 1980) — opt-out écrit si non souhaitée · Convention de New York 1958 (arbitrage)' },
+      { kw: /(paiement|payment|facture|invoice|delai de paiement|payment terms)/i, fr: 'Délais & conditions de paiement', en: 'Payment terms',
+        risk: /((9|9?0|1[02]0)\s*(j(ours)?|days?))/i, rfr: 'Délai de paiement de 90+ jours détecté : au-delà de 60 jours B2B, il faut une convention expresse non manifestement abusive — sinon non conforme.', ren: '90+ day payment term detected: beyond 60 days B2B, an express, not grossly unfair agreement is required — otherwise non-compliant.', ref: 'Directive 2011/7/UE · art. L.441-10 C. com. (FR)' }
     ];
+    var PAYCAP = {
+      ue: { cap: 60, fr: 'UE — défaut 30 j, maximum 60 j B2B (dir. 2011/7/UE) ; intérêts : BCE + 8 pts ; indemnité 40 €.', en: 'EU — default 30 days, 60-day B2B maximum (dir. 2011/7/EU); interest: ECB + 8 pts; €40 fee.' },
+      fr: { cap: 60, fr: 'France — 60 j ou 45 j fin de mois (C. com. art. L.441-10) ; pénalités automatiques ; indemnité 40 €.', en: 'France — 60 days or 45 end-of-month (Fr. Commercial Code L.441-10); automatic penalties; €40 fee.' },
+      de: { cap: 60, fr: 'Allemagne — défaut 30 j (BGB §271a), 60 j max en convention expresse.', en: 'Germany — 30-day default (BGB §271a), 60-day maximum by express agreement.' },
+      es: { cap: 60, fr: 'Espagne — 60 j maximum (Ley 3/2004).', en: 'Spain — 60-day maximum (Ley 3/2004).' },
+      it: { cap: 60, fr: 'Italie — 60 j maximum (DL 231/2002).', en: 'Italy — 60-day maximum (DL 231/2002).' },
+      be: { cap: 60, fr: 'Belgique — défaut 30 j, 60 j max (loi du 2 août 2002).', en: 'Belgium — 30-day default, 60-day maximum (law of 2 Aug 2002).' },
+      nl: { cap: 60, fr: 'Pays-Bas — défaut 30 j (art. 6:83 BW).', en: 'Netherlands — 30-day default (art. 6:83 DCC).' },
+      pl: { cap: 60, fr: 'Pologne — défaut 30 j B2B, maximum 60 j sauf convention expresse (loi anti-retards 2019).', en: 'Poland — 30-day B2B default, 60-day maximum absent express agreement (2019 anti-delay act).' },
+      uk: { cap: 60, fr: 'Royaume-Uni — Late Payment Act : défaut 30 j, 60 j max conventionnel ; intérêts base + 8 %.', en: 'UK — Late Payment Act: 30-day default, 60-day contractual maximum; interest base + 8%.' },
+      ch: { cap: null, fr: 'Suisse — pas de plafond B2B strict ; intérêts légaux par défaut 5 % (CO art. 73). Vigilance contractuelle.', en: 'Switzerland — no strict B2B cap; statutory default interest 5% (CO art. 73). Contractual vigilance.' }
+    };
     document.querySelectorAll('form.audit').forEach(function (form) {
       function compute() {
         var txt = form.querySelector('[name="txt"]').value || '';
         var fr = document.documentElement.lang !== 'en';
-        var missing = [];
-        CLAUSES.forEach(function (c) { if (txt && !c.kw.test(txt)) missing.push(fr ? c.fr : c.en); });
-        var found = txt ? CLAUSES.length - missing.length : CLAUSES.length;
-        form.querySelector('.rN').textContent = txt ? (found + ' / ' + CLAUSES.length) : '—';
-        form.querySelector('.rM').textContent = txt ? missing.length + ' / ' + CLAUSES.length : '—';
-        var list = form.querySelector('.misslist');
-        list.textContent = txt && missing.length ? (fr ? 'À faire ajouter : ' : 'To add: ') + missing.join(' · ') : '';
+        var country = form.querySelector('[name="pays"]').value;
+        var wantsPd = form.querySelector('[name="pd"]').checked;
+        var wantsCbam = form.querySelector('[name="cbam"]').checked;
+        var wantsIa = form.querySelector('[name="ia"]').checked;
+        var ok = 0, warn = 0, missing = [], findings = [];
+        function line(icon, text, ref) {
+          findings.push('<div>' + icon + ' <b>' + text + '</b>' + (ref ? ' <span style="opacity:.75;">— ' + ref + '</span>' : '') + '</div>');
+        }
+        if (txt) {
+          CLAUSES.forEach(function (c) {
+            var name = fr ? c.fr : c.en;
+            if (!c.kw.test(txt)) { missing.push(name); line('❌', name, c.ref || ''); return; }
+            if (c.risk && c.risk.test(txt)) {
+              warn++; line('⚠️', name + ' — ' + (fr ? c.rfr : c.ren), c.ref || '');
+            } else { ok++; line('✅', name, c.ref || ''); }
+          });
+          if (wantsPd && !CLAUSES[7].kw.test(txt)) {
+            line('🛑', fr ? 'Données personnelles échangées mais aucune clause RGPD : obligation d\u2019un contrat de traitement (art. 28) avant signature.' : 'Personal data exchanged but no GDPR clause: an art. 28 processing agreement is mandatory before signing.', 'RGPD — règlement (UE) 2016/679, art. 28');
+          }
+          if (wantsCbam) {
+            var hasCarbon = /(CBAM|carbone|carbon|e Mission|emissions?)/i.test(txt);
+            line(hasCarbon ? '✅' : '🛑', hasCarbon
+              ? (fr ? 'Clause carbone/CBAM détectée : vérifier le partage des données d\u2019émissions et le prix du carbone dans la formule de prix.' : 'Carbon/CBAM clause detected: check emission-data sharing and the carbon price in the pricing formula.')
+              : (fr ? 'Importations hors UE sans clause CBAM : prévoir la déclaration, le partage des données d\u2019émissions et la répercussion du coût carbone.' : 'Imports from outside the EU with no CBAM clause: provide for declaration, emission-data sharing and carbon-cost pass-through.'),
+              'CBAM — règlement (UE) 2023/956, en vigueur 1er janvier 2026');
+          }
+          if (wantsIa) {
+            var hasOversight = /(supervision humaine|human oversight|human in the loop|gouvernance de l'IA|AI governance)/i.test(txt);
+            line(hasOversight ? '✅' : '🛑', hasOversight
+              ? (fr ? 'Gouvernance IA détectée : documenter le niveau de risque et la supervision humaine prévus par l\u2019AI Act.' : 'AI governance detected: document the risk level and human oversight required by the AI Act.')
+              : (fr ? 'Système d\u2019IA sans clause de gouvernance : prévoir transparence, niveau de risque, supervision humaine et gestion des données.' : 'AI system with no governance clause: provide transparency, risk level, human oversight and data handling.'),
+              'AI Act — règlement (UE) 2024/1689');
+          }
+          var cap = PAYCAP[country];
+          if (cap) {
+            findings.push('<div style="margin-top:6px;">📍 ' + (fr ? cap.fr : cap.en) + '</div>');
+          }
+        }
+        form.querySelector('.rN').textContent = txt ? ok + ' / ' + CLAUSES.length : '—';
+        form.querySelector('.rR').textContent = txt ? warn : '—';
+        form.querySelector('.rM').textContent = txt ? missing.length : '—';
+        form.querySelector('.findings').innerHTML = findings.join('');
+        var total = ok + warn + missing.length;
         form.querySelector('.verdictAudit').textContent = !txt
-          ? (fr ? '➡️ Collez le texte de votre contrat pour lancer l\u2019analyse.' : '➡️ Paste your contract text to run the analysis.')
-          : missing.length === 0
-            ? (fr ? '✅ Les 12 clauses du socle standard sont repérées. Vérifiez maintenant leur fond, pas seulement leur titre.' : '✅ All 12 baseline clauses detected. Now review their substance, not just their titles.')
-            : found >= 9
-              ? (fr ? '⚠️ Socle presque complet : comblez les ' + missing.length + ' clause(s) manquante(s) avant signature.' : '⚠️ Baseline nearly complete: close the ' + missing.length + ' missing clause(s) before signing.')
-              : (fr ? '🛑 Contrat incomplet au regard du socle standard : ' + missing.length + ' clauses essentielles absentes. À renégocier.' : '🛑 Contract incomplete against the standard baseline: ' + missing.length + ' essential clauses missing. Renegotiate.');
+          ? (fr ? '➡️ Collez le texte de votre contrat pour lancer l\u2019analyse contre le socle légal.' : '➡️ Paste your contract text to run the analysis against the legal baseline.')
+          : (warn + missing.length === 0
+            ? (fr ? '✅ Aucune alerte contre le socle. La conformité formelle n\u2019exonère pas d\u2019une relecture du fond par votre juriste.' : '✅ No alerts against the baseline. Formal compliance does not exempt a substance review by your counsel.')
+            : (missing.length > total / 2
+              ? (fr ? '🛑 Contrat très incomplet : ' + missing.length + ' clauses du socle absentes. Ne pas signer en l\u2019état.' : '🛑 Very incomplete contract: ' + missing.length + ' baseline clauses missing. Do not sign as is.')
+              : (fr ? '⚠️ ' + warn + ' clause(s) à risque et ' + missing.length + ' manquante(s) : points à traiter listés ci-dessus, avec références.' : '⚠️ ' + warn + ' at-risk and ' + missing.length + ' missing clause(s): issues listed above, with references.')));
       }
-      form.addEventListener('input', compute); compute();
+      form.addEventListener('input', compute); form.addEventListener('change', compute); compute();
     });
 
-    // ---------- PRÉPARATEUR DE NÉGOCIATION ----------
+    // ---------- PRÉPARATEUR DE NÉGOCIATION (v2 — ZOPA & garde-fous) ----------
     var LEVIERS = {
       vol:       { fr: 'mettez en avant la hausse de volume ou la consolidation d\u2019autres sites pour justifier une remise sur quantité', en: 'lead with the volume growth or cross-site consolidation to justify a quantity discount' },
       duree:     { fr: 'échangez l\u2019engagement de durée contre un engagement de prix ferme (avec clause de révision)', en: 'trade the multi-year commitment for firm pricing (with a revision clause)' },
@@ -1346,36 +1509,39 @@
       function compute() {
         var fr = document.documentElement.lang !== 'en';
         var spend = num(form, 'spend'), obj = num(form, 'obj') / 100;
-        var target = spend * obj;
+        var batna = num(form, 'batna'), wacc = num(form, 'wacc') / 100;
+        var d1 = num(form, 'd1'), d2 = num(form, 'd2'), esc = num(form, 'esc') / 100;
+        var country = form.querySelector('[name="pays"]').value;
+        var target = spend * obj, ceiling = spend - batna;
         form.querySelector('.nTarget').textContent = fmt(target) + ' €';
+        form.querySelector('.nBatna').textContent = ceiling > 0 ? fmt(ceiling) + ' €' : (fr ? '— (alternative non avantageuse)' : '— (alternative not advantageous)');
         form.querySelector('.nOpen').textContent = '- ' + fmt(spend * obj * 1.8) + ' €';
         form.querySelector('.nFloor').textContent = '- ' + fmt(spend * obj * 0.6) + ' €';
-        var levers = Array.prototype.slice.call(form.querySelectorAll('[name="lev"]:checked')).map(function (el) { return el.value; });
-        var plan = form.querySelector('.plan');
+        form.querySelector('.nCash').textContent = fmt(spend * wacc * d1 / 365) + ' €';
+        var escRate = (d1 > 10 && esc > 0) ? (esc / (1 - esc)) * (365 / (d1 - 10)) : 0;
+        form.querySelector('.nEsc').textContent = escRate ? (Math.round(escRate * 10) / 10) + ' %/an' : '—';
         var lines = [];
-        if (levers.length) {
-          lines.push(fr ? 'Argumentaire de séance :' : 'Meeting playbook:');
-          levers.forEach(function (l, i) { lines.push((i + 1) + '. ' + (fr ? LEVIERS[l].fr : LEVIERS[l].en)); });
-        } else {
-          lines.push(fr ? 'Cochez vos leviers pour générer l\u2019argumentaire de séance.' : 'Tick your levers to generate the meeting playbook.');
+        var cap = PAYCAP[country];
+        if (cap && fr !== null) lines.push('📍 ' + (fr ? cap.fr : cap.en));
+        if (cap && cap.cap && d2 > cap.cap) {
+          lines.push('⚠️ ' + (fr ? 'Délai visé de ' + d2 + ' j > plafond légal de ' + cap.cap + ' j : demandez-le comme ancrage, attendez-vous à devoir revenir sous le plafond.' : 'Target of ' + d2 + ' days > legal cap of ' + cap.cap + ' days: ask for it as an anchor, expect to settle under the cap.'));
         }
-        plan.innerHTML = lines.map(function (t) { return '<div>• ' + t + '</div>'; }).join('');
+        lines.push('⚖️ ' + (fr ? 'En cas de retard de paiement : intérêts au minimum BCE + 8 points + indemnité de 40 € — à inscrire au contrat (dir. 2011/7/UE).' : 'Late payment: interest at least ECB + 8 points + €40 statutory fee — write it into the contract (dir. 2011/7/EU).'));
+        if (escRate) lines.push((escRate >= wacc * 100 ? '✅' : '⚠️') + ' ' + (fr ? 'L\u2019escompte de ' + Math.round(esc * 1000) / 10 + ' % rapporte un taux annualisé de ' + Math.round(escRate * 10) / 10 + ' %, ' + (escRate >= wacc * 100 ? 'au-dessus' : 'en dessous') + ' de votre WACC (' + Math.round(wacc * 1000) / 10 + ' %).' : 'The ' + Math.round(esc * 1000) / 10 + '% discount yields an annualised ' + Math.round(escRate * 10) / 10 + '%, ' + (escRate >= wacc * 100 ? 'above' : 'below') + ' your WACC (' + Math.round(wacc * 1000) / 10 + '%).'));
+        if (batna > 0 && target > ceiling && ceiling > 0) {
+          lines.push('🛑 ' + (fr ? 'Objectif de ' + fmt(target) + ' € au-delà de votre BATNA (' + fmt(ceiling) + ' € max) : baisser l\u2019objectif ou améliorer l\u2019alternative avant la séance.' : 'Target of ' + fmt(target) + ' € beyond your BATNA (' + fmt(ceiling) + ' € max): lower the target or improve the alternative before the meeting.'));
+        }
+        var levers = Array.prototype.slice.call(form.querySelectorAll('[name="lev"]:checked')).map(function (el) { return el.value; });
+        if (levers.length) {
+          lines.push((fr ? 'Argumentaire de séance :' : 'Meeting playbook:'));
+          levers.forEach(function (l, i) { lines.push((i + 1) + '. ' + (fr ? LEVIERS[l].fr : LEVIERS[l].en)); });
+        }
+        form.querySelector('.plan').innerHTML = lines.map(function (t) { return '<div>• ' + t + '</div>'; }).join('');
         form.querySelector('.verdictNego').textContent = fr
-          ? (levers.length >= 3 ? '➡️ Position solide : ' + levers.length + ' leviers actifs. Ouvrez haut, concédez lentement, échangez toujours contre une contrepartie.' : '➡️ Position limitée : ' + levers.length + ' levier(s). Préparez des contreparties non monétaires (reporting, forecast, co-innovation).')
-          : (levers.length >= 3 ? '➡️ Strong position: ' + levers.length + ' active levers. Open high, concede slowly, always trade for something.' : '➡️ Limited position: ' + levers.length + ' lever(s). Prepare non-monetary trade-offs (reporting, forecasts, co-innovation).');
+          ? (levers.length >= 3 ? '➡️ Position solide : ' + levers.length + ' leviers actifs. Ouvrez à -' + fmt(spend * obj * 1.8) + ' €, ne signez jamais sous -' + fmt(spend * obj * 0.6) + ' € sans contrepartie.' : '➡️ Position limitée : ' + levers.length + ' levier(s). Préparez des contreparties non monétaires (reporting, forecast, co-innovation).')
+          : (levers.length >= 3 ? '➡️ Strong position: ' + levers.length + ' active levers. Open at -' + fmt(spend * obj * 1.8) + ' €, never sign below -' + fmt(spend * obj * 0.6) + ' € without a trade-off.' : '➡️ Limited position: ' + levers.length + ' lever(s). Prepare non-monetary trade-offs (reporting, forecasts, co-innovation).');
       }
       form.addEventListener('input', compute); form.addEventListener('change', compute); compute();
-    });
-
-    // ---------- NEWSLETTER (capture d'emails via mailto en attendant Buttondown) ----------
-    document.querySelectorAll('.nl-form').forEach(function (form) {
-      form.addEventListener('submit', function () {
-        var email = form.querySelector('[name="email"]').value || '';
-        window.location.href = 'mailto:contact@procurelab.eu?subject=' + encodeURIComponent('ABONNEMENT newsletter ProcureLab')
-          + '&body=' + encodeURIComponent('Bonjour, je souhaite recevoir la newsletter hebdomadaire ProcureLab.\nEmail : ' + email);
-        var card = form.closest('.c-card');
-        card.querySelectorAll('.nl-ok').forEach(function (el) { el.hidden = false; });
-      });
     });
 
     // ---------- CHECKLIST ----------
