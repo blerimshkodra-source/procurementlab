@@ -1014,6 +1014,41 @@
           </div>
           <p class="note">Calculs : ancrage = objectif × 1,8 ; repli = objectif × 0,6 ; plafond BATNA = dépense − coût de l'alternative ; coût des délais = dépense × WACC × jours/365 ; taux annualisé de l'escompte = e/(1−e) × 365/(délai actuel − 10). Garde-fous : <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32011L0007" target="_blank" rel="noopener noreferrer">directive 2011/7/UE</a> — 60 jours B2B maximum (défaut 30), intérêts de retard au minimum BCE + 8 points, indemnité forfaitaire de 40 € de recouvrement. Spécificités nationales intégrées au calcul.</p>
         </form>
+        <form class="tool warrant">
+          <h3>🛡️ Warrant — la salle des autorisations</h3>
+          <p class="desc">Le superviseur des autorisations : chaque demande d’engagement est confrontée à vos seuils de délégation et à vos obligations légales. Quatre décisions possibles — accordée, accordée sous conditions, escaladée, refusée — toujours tracées.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+            <button type="button" class="w-scen" data-scen="a" style="padding:8px 14px;border:1.5px solid var(--teal-dark);border-radius:999px;background:transparent;color:var(--teal-dark);font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;">Scénario A · renouvellement 48 k€</button>
+            <button type="button" class="w-scen" data-scen="b" style="padding:8px 14px;border:1.5px solid var(--teal-dark);border-radius:999px;background:transparent;color:var(--teal-dark);font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;">Scénario B · import 220 k€</button>
+            <button type="button" class="w-scen" data-scen="c" style="padding:8px 14px;border:1.5px solid var(--teal-dark);border-radius:999px;background:transparent;color:var(--teal-dark);font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;">Scénario C · hors enveloppe</button>
+          </div>
+          <div class="two">
+            <div><label>Montant de l’engagement (€)</label><input name="montant" type="number" value="48000"></div>
+            <div><label>Budget approuvé pour la famille d’achat (€)</label><input name="budget" type="number" value="250000"></div>
+          </div>
+          <div class="two">
+            <div>
+              <label>Nature de l’engagement</label>
+              <select name="nature" style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font:inherit;font-size:.92rem;background:#fbfcfe;">
+                <option value="renew">Renouvellement — fournisseur connu</option>
+                <option value="new">Nouveau fournisseur</option>
+              </select>
+            </div>
+            <div><label>Durée d’engagement (mois)</label><input name="duree" type="number" value="12"></div>
+          </div>
+          <label>Points de conformité</label>
+          <div class="levers" style="display:grid;gap:4px 14px;font-size:.85rem;">
+            <label style="font-weight:400;margin:2px 0;"><input type="checkbox" name="cbam" style="width:auto;accent-color:var(--teal-dark);margin-right:8px;vertical-align:-2px;">Marchandises visées par le CBAM (annexe I, règl. (UE) 2023/956)</label>
+            <label style="font-weight:400;margin:2px 0;"><input type="checkbox" name="perso" style="width:auto;accent-color:var(--teal-dark);margin-right:8px;vertical-align:-2px;">Données personnelles traitées par le fournisseur</label>
+            <label style="font-weight:400;margin:2px 0;"><input type="checkbox" name="tacite" style="width:auto;accent-color:var(--teal-dark);margin-right:8px;vertical-align:-2px;">Reconduction tacite prévue au contrat</label>
+          </div>
+          <div class="res">
+            <div class="row"><span data-w="lvl">—</span></div>
+            <div class="wCond" style="margin:8px 0;font-size:.85rem;line-height:1.7;color:#c4cff2;"></div>
+            <div class="verdict verdictW">—</div>
+          </div>
+          <p class="note">Règles appliquées : seuils de délégation — politique achats paramétrable, ici 10 k€ / 100 k€ à titre d’exemple · émissions réelles exigées pour les marchandises visées par le <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A32023R0956" target="_blank" rel="noopener noreferrer">CBAM (règl. (UE) 2023/956)</a>, en vigueur depuis le 1<sup>er</sup> janvier 2026 · données personnelles : contrat de sous-traitance <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A02016R0679-20160504" target="_blank" rel="noopener noreferrer">RGPD art. 28</a> · reconduction tacite : clause de revue obligatoire. Chaque décision est horodatée et journalisée — elle rejoint le dossier d’achat.</p>
+        </form>
       </div>
     </div>
 
@@ -1152,6 +1187,41 @@
             <div class="verdict verdictNego">—</div>
           </div>
           <p class="note">Calculations: anchor = target × 1.8; floor = target × 0.6; BATNA ceiling = spend − alternative cost; terms cash cost = spend × WACC × days/365; annualised discount = e/(1−e) × 365/(current days − 10). Guardrails: <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011L0007" target="_blank" rel="noopener noreferrer">Directive 2011/7/EU</a> — 60 days B2B maximum (default 30), late-payment interest at least ECB rate + 8 points, €40 statutory recovery fee. National specifics built into the calculation.</p>
+        </form>
+        <form class="tool warrant">
+          <h3>🛡️ Warrant — the authorisation room</h3>
+          <p class="desc">The authorisation supervisor: every commitment request is checked against your delegation thresholds and legal obligations. Four outcomes — granted, granted with conditions, escalated, refused — always logged.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+            <button type="button" class="w-scen" data-scen="a" style="padding:8px 14px;border:1.5px solid var(--teal-dark);border-radius:999px;background:transparent;color:var(--teal-dark);font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;">Scenario A · 48k renewal</button>
+            <button type="button" class="w-scen" data-scen="b" style="padding:8px 14px;border:1.5px solid var(--teal-dark);border-radius:999px;background:transparent;color:var(--teal-dark);font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;">Scenario B · 220k import</button>
+            <button type="button" class="w-scen" data-scen="c" style="padding:8px 14px;border:1.5px solid var(--teal-dark);border-radius:999px;background:transparent;color:var(--teal-dark);font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;">Scenario C · over budget</button>
+          </div>
+          <div class="two">
+            <div><label>Commitment amount (€)</label><input name="montant" type="number" value="48000"></div>
+            <div><label>Approved budget for the spend family (€)</label><input name="budget" type="number" value="250000"></div>
+          </div>
+          <div class="two">
+            <div>
+              <label>Commitment type</label>
+              <select name="nature" style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font:inherit;font-size:.92rem;background:#fbfcfe;">
+                <option value="renew">Renewal — known supplier</option>
+                <option value="new">New supplier</option>
+              </select>
+            </div>
+            <div><label>Commitment length (months)</label><input name="duree" type="number" value="12"></div>
+          </div>
+          <label>Compliance flags</label>
+          <div class="levers" style="display:grid;gap:4px 14px;font-size:.85rem;">
+            <label style="font-weight:400;margin:2px 0;"><input type="checkbox" name="cbam" style="width:auto;accent-color:var(--teal-dark);margin-right:8px;vertical-align:-2px;">Goods in scope of CBAM (Annex I, reg. (EU) 2023/956)</label>
+            <label style="font-weight:400;margin:2px 0;"><input type="checkbox" name="perso" style="width:auto;accent-color:var(--teal-dark);margin-right:8px;vertical-align:-2px;">Personal data processed by the supplier</label>
+            <label style="font-weight:400;margin:2px 0;"><input type="checkbox" name="tacite" style="width:auto;accent-color:var(--teal-dark);margin-right:8px;vertical-align:-2px;">Automatic renewal in the contract</label>
+          </div>
+          <div class="res">
+            <div class="row"><span data-w="lvl">—</span></div>
+            <div class="wCond" style="margin:8px 0;font-size:.85rem;line-height:1.7;color:#c4cff2;"></div>
+            <div class="verdict verdictW">—</div>
+          </div>
+          <p class="note">Rules applied: delegation thresholds — a configurable procurement policy, 10k / 100k shown here as an example · actual emissions required for goods in scope of the <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32023R0956" target="_blank" rel="noopener noreferrer">CBAM (reg. (EU) 2023/956)</a>, in force since 1 January 2026 · personal data: a <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02016R0679-20160504" target="_blank" rel="noopener noreferrer">GDPR art. 28</a> processor agreement · automatic renewal: a review clause is mandatory. Every decision is timestamped and logged — it joins the procurement file.</p>
         </form>
       </div>
     </div>

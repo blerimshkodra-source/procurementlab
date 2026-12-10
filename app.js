@@ -782,3 +782,86 @@
       var fn = DEMOS[key];
       if (fn) { fn(out, fr0()); out.hidden = false; track('demos'); }
     });
+
+    // ---------- WARRANT — SUPERVISEUR DES AUTORISATIONS ----------
+    TRACK_LABELS.warrant = { fr: 'Autorisation évaluée (Warrant)', en: 'Authorisation checked (Warrant)' };
+    var W_TXT = {
+      fr: {
+        buyer: 'Acheteur — seuil ≤ 10 k€', dual: 'Double validation — ≤ 100 k€', com: 'Comité achats — > 100 k€',
+        sentinel: 'Fournisseur nouveau : diligence requise avant signature (fiche de veille complète).',
+        cbam: 'Marchandises visées par le CBAM : émissions réelles exigées du fournisseur (règl. (UE) 2023/956, en vigueur depuis le 1er janvier 2026).',
+        rgpd: 'Données personnelles : contrat de sous-traitance art. 28 RGPD obligatoire avant tout traitement.',
+        tacite: 'Reconduction tacite : clause de revue et date de sortie à inscrire au contrat.',
+        duree: 'Engagement > 36 mois : clause de revoyure des prix recommandée.',
+        over: 'Hors enveloppe budgétaire approuvée : escalade au budget owner — décision hors du périmètre acheteur.',
+        ok: '\u2705 ACCORDÉE — aucune condition. Décision horodatée et journalisée.',
+        okc: '\u26A0\uFE0F ACCORDÉE SOUS CONDITIONS — compléter les points ci-dessus avant signature.',
+        esc: '\uD83D\uDED1 ESCALADE — la demande remonte : hors du périmètre acheteur.'
+      },
+      en: {
+        buyer: 'Buyer — up to €10k', dual: 'Dual approval — up to €100k', com: 'Procurement committee — above €100k',
+        sentinel: 'New supplier: due diligence required before signature (full watch brief).',
+        cbam: 'Goods in scope of CBAM: actual emissions required from the supplier (reg. (EU) 2023/956, in force since 1 January 2026).',
+        rgpd: 'Personal data: a GDPR art. 28 processor agreement is mandatory before any processing.',
+        tacite: 'Automatic renewal: review clause and exit date must be written into the contract.',
+        duree: 'Commitment over 36 months: a price-review clause is recommended.',
+        over: 'Beyond the approved budget envelope: escalate to the budget owner — outside the buyer\u2019s authority.',
+        ok: '\u2705 GRANTED — no conditions. Decision timestamped and logged.',
+        okc: '\u26A0\uFE0F GRANTED WITH CONDITIONS — complete the points above before signature.',
+        esc: '\uD83D\uDED1 ESCALATED — the request goes up: outside the buyer\u2019s authority.'
+      }
+    };
+    function computeWarrant(f) {
+      var wrap = f.closest('[data-lang]');
+      var T = W_TXT[wrap && wrap.getAttribute('data-lang') === 'en' ? 'en' : 'fr'];
+      function g(n) { var el = f.querySelector('[name="' + n + '"]'); return el ? el.value : ''; }
+      function c(n) { var el = f.querySelector('[name="' + n + '"]'); return !!(el && el.checked); }
+      var montant = parseFloat(g('montant')) || 0;
+      var budget = parseFloat(g('budget')) || 0;
+      var duree = parseFloat(g('duree')) || 0;
+      var lvl = montant <= 10000 ? 'buyer' : (montant <= 100000 ? 'dual' : 'com');
+      f.querySelector('[data-w="lvl"]').textContent = T[lvl];
+      var conds = [];
+      if (g('nature') === 'new') conds.push(T.sentinel);
+      if (c('cbam')) conds.push(T.cbam);
+      if (c('perso')) conds.push(T.rgpd);
+      if (c('tacite')) conds.push(T.tacite);
+      if (duree > 36) conds.push(T.duree);
+      var box = f.querySelector('.wCond');
+      box.innerHTML = conds.length
+        ? '<ul style="margin:0;padding-left:18px;">' + conds.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'
+        : '';
+      var v = f.querySelector('.verdictW');
+      if (budget > 0 && montant > budget) v.textContent = T.esc;
+      else if (conds.length) v.textContent = T.okc;
+      else v.textContent = T.ok;
+    }
+    var W_SCEN = {
+      a: { montant: '48000', budget: '250000', nature: 'renew', duree: '12' },
+      b: { montant: '220000', budget: '400000', nature: 'new', duree: '24' },
+      c: { montant: '95000', budget: '60000', nature: 'renew', duree: '48' }
+    };
+    (function () {
+      document.querySelectorAll('form.warrant').forEach(function (f) {
+        f.addEventListener('input', function () { computeWarrant(f); });
+        computeWarrant(f);
+      });
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest ? e.target.closest('.w-scen') : null;
+        if (!btn) return;
+        var f = btn.closest('form.warrant');
+        if (!f) return;
+        var scen = btn.getAttribute('data-scen');
+        var s = W_SCEN[scen];
+        Object.keys(s).forEach(function (n) {
+          var el = f.querySelector('[name="' + n + '"]');
+          if (el) el.value = s[n];
+        });
+        var checks = { b: ['cbam', 'perso'], c: ['tacite'] }[scen] || [];
+        f.querySelectorAll('[type="checkbox"]').forEach(function (cb) {
+          cb.checked = checks.indexOf(cb.name) !== -1;
+        });
+        computeWarrant(f);
+        track('warrant');
+      });
+    })();
