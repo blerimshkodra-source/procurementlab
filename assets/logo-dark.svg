@@ -1,11 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 108" role="img" aria-label="ProcureLab — European procurement intelligence">
-  <!-- Wordmark (fond sombre) -->
-  <text x="6" y="64" textLength="252" lengthAdjust="spacingAndGlyphs"
-        font-family="Montserrat, 'Segoe UI', Arial, sans-serif" font-weight="800"
-        font-size="52" letter-spacing="0.5" fill="#F4F5FB">procure</text>
-  <text x="266" y="64" font-family="Montserrat, 'Segoe UI', Arial, sans-serif" font-weight="800"
-        font-size="52" letter-spacing="0.5" fill="#68ccd1">lab</text>
-
-  <text x="8" y="92" font-family="Montserrat, 'Segoe UI', Arial, sans-serif" font-weight="700" font-size="10.5"
-        letter-spacing="2.6" fill="#9fb0e0">PROCUREMENT INTELLIGENCE · VERIFIED WEEKLY</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 112" role="img" aria-label="ProcureLab">
+  <g transform="translate(12,0) skewX(-8)" font-family="Montserrat, 'Segoe UI', Arial, sans-serif" font-weight="900" font-size="86">
+    <text x="6" y="96" textLength="420" lengthAdjust="spacingAndGlyphs" fill="#F4F5FB">PROCURE</text>
+    <text x="438" y="96" textLength="172" lengthAdjust="spacingAndGlyphs" fill="#68ccd1">LAB</text>
+  </g>
 </svg>
