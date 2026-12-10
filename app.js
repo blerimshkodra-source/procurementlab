@@ -378,3 +378,179 @@
         progress.style.width = (p * 100).toFixed(2) + '%';
       }, { passive: true });
     }
+
+    // ---------- FICHES SPÉCIALISTES (100 % local) ----------
+    var SPECS = {
+      blueprint: {
+        ico: '📋', fr: { name: 'Blueprint', role: 'Cahier des charges',
+          input: 'Votre besoin, même flou : une phrase, un cahier des charges existant, ou une liste de contraintes.',
+          method: ['Critères pondérés : la somme des pondérations est vérifiée = 100 %, sinon Blueprint refuse de livrer.',
+                   'Échelle de notation 0-4 avec descripteurs par niveau (pas de note libre, donc pas de biais).',
+                   'Grilles prêtes pour l\u2019AI Act (niveau de risque, supervision humaine) et le RGPD art. 28 si données personnelles.',
+                   'Exigence d\u2019émissions intégrée quand le besoin relève du CBAM.'],
+          sources: 'Directive marchés publics 2014/24/UE (art. 69 pour les offres anormalement basses) · RGPD art. 28 · Règlement CBAM 2023/956 · AI Act 2024/1689.',
+          output: 'Un cahier des charges structuré + une grille de scoring pondérée, prêts à lancer en consultation.',
+          avail: 'Inclus dans l\u2019offre Pro' },
+        en: { name: 'Blueprint', role: 'Specifications (RFP)',
+          input: 'Your need, even vague: one sentence, an existing spec, or a list of constraints.',
+          method: ['Weighted criteria: the sum of weights is checked to equal 100%, otherwise Blueprint refuses to deliver.',
+                   '0-4 rating scale with descriptors per level (no free-form scores, so no bias).',
+                   'Ready-made grids for the AI Act (risk level, human oversight) and GDPR art. 28 when personal data is involved.',
+                   'Emissions requirement built in when the need falls under CBAM.'],
+          sources: 'Public procurement directive 2014/24/EU (art. 69 on abnormally low tenders) · GDPR art. 28 · CBAM regulation 2023/956 · AI Act 2024/1689.',
+          output: 'A structured specification pack + a weighted scoring grid, ready to launch your consultation.',
+          avail: 'Included in the Pro plan' } },
+      verdict: {
+        ico: '\u2696\uFE0F', fr: { name: 'Verdict', role: 'Analyse d\u2019offres',
+          input: 'Les réponses fournisseurs + votre grille Blueprint (pondérations et échelle).',
+          method: ['Score = somme de (note × poids) sur chaque critère — calcul transparent, reproductible.',
+                   'Normalisation du prix pour comparer des volumes ou périmètres différents.',
+                   'TCO carbone intégré au score quand des émissions sont fournies.',
+                   'Détection des offres anormalement basses et des offres déséquilibrées.'],
+          sources: 'Directive 2014/24/UE, art. 69 (offres anormalement basses) · méthode de scoring de votre grille.',
+          output: 'Matrice notée + rapport d\u2019analyse prêt à présenter en comité d\u2019attribution.',
+          avail: 'Inclus dans l\u2019offre Pro' },
+        en: { name: 'Verdict', role: 'Bid analysis',
+          input: 'Supplier responses + your Blueprint grid (weights and scale).',
+          method: ['Score = sum of (rating × weight) per criterion — transparent, reproducible maths.',
+                   'Price normalisation to compare different volumes or scopes.',
+                   'Carbon TCO built into the score when emissions data is provided.',
+                   'Detection of abnormally low and unbalanced bids.'],
+          sources: 'Directive 2014/24/EU art. 69 (abnormally low tenders) · the scoring method of your grid.',
+          output: 'A scored matrix + analysis report ready for your award committee.',
+          avail: 'Included in the Pro plan' } },
+      distiller: {
+        ico: '🧹', fr: { name: 'Distiller', role: 'Nettoyeur de dépenses',
+          input: 'Un export de vos données de dépenses (CSV, Excel) — traité localement, jamais envoyé.',
+          method: ['Classification par familles d\u2019achat et détection des doublons.',
+                   'Achats sauvages : dépenses hors contrats identifiées par les libellés fournisseurs.',
+                   'Pareto ABC : concentration de la dépense pour prioriser vos efforts.',
+                   'DPO (délai moyen de paiement) comparé au plafond légal de votre pays.',
+                   'Exposition CBAM : importations concernées selon l\u2019annexe I du règlement.'],
+          sources: 'Directive 2011/7/UE (délais de paiement) + plafonds nationaux FR/DE/ES/IT/BE/NL/PL/UK/CH · Règlement CBAM 2023/956, annexe I.',
+          output: 'CSV classé + rapport d\u2019anomalies avec recommandations de consolidation.',
+          avail: 'Inclus dans l\u2019offre Pro' },
+        en: { name: 'Distiller', role: 'Spend cleaner',
+          input: 'An export of your spend data (CSV, Excel) — processed locally, never sent.',
+          method: ['Category classification and duplicate detection.',
+                   'Maverick buying: off-contract spend flagged via supplier names.',
+                   'Pareto ABC: spend concentration to prioritise your effort.',
+                   'DPO (average payment terms) checked against your country\u2019s legal cap.',
+                   'CBAM exposure: in-scope imports per the regulation\u2019s Annex I.'],
+          sources: 'Directive 2011/7/EU (late payment) + national caps FR/DE/ES/IT/BE/NL/PL/UK/CH · CBAM regulation 2023/956, Annex I.',
+          output: 'A classified CSV + anomaly report with consolidation recommendations.',
+          avail: 'Included in the Pro plan' } },
+      sentinel: {
+        ico: '📡', fr: { name: 'Sentinel', role: 'Veille fournisseurs',
+          input: 'Le nom d\u2019un fournisseur critique — Sentinel construit sa fiche complète.',
+          method: ['Santé financière : registres officiels par pays (Infogreffe, Handelsregister, Companies House, KVK…).',
+                   'Listes de sanctions de l\u2019UE vérifiées systématiquement.',
+                   'Actualités, risques géopolitiques et signaux ESG — chaque fait est daté et lié.',
+                   'Règle d\u2019or : ce qui n\u2019est pas confirmé est marqué « à confirmer », jamais présenté comme un fait.'],
+          sources: 'Registres officiels nationaux · sanctions UE (EUR-Lex) · presse et sources citées article par article.',
+          output: 'Une fiche de veille sourcée, prête pour votre revue fournisseurs.',
+          avail: 'Inclus dans l\u2019offre Pro' },
+        en: { name: 'Sentinel', role: 'Supplier watch',
+          input: 'The name of a critical supplier — Sentinel builds the full brief.',
+          method: ['Financial health: official registries per country (Infogreffe, Handelsregister, Companies House, KVK…).',
+                   'EU sanctions lists checked systematically.',
+                   'News, geopolitical risk and ESG signals — every fact is dated and linked.',
+                   'Golden rule: anything unconfirmed is marked "to be confirmed", never presented as fact.'],
+          sources: 'National official registries · EU sanctions (EUR-Lex) · press and sources cited item by item.',
+          output: 'A sourced supplier brief, ready for your supplier review.',
+          avail: 'Included in the Pro plan' } },
+      leverage: {
+        ico: '\U0001F91D', fr: { name: 'Leverage', role: 'Préparation de négociation',
+          input: 'La dépense annuelle, votre objectif de gain, le coût de votre alternative (BATNA), vos délais de paiement.',
+          method: ['ZOPA : ancrage = objectif × 1,8 · repli = objectif × 0,6 · plafond = dépense − coût de l\u2019alternative.',
+                   'Coût de trésorerie des délais = dépense × WACC × jours / 365.',
+                   'Taux annualisé de l\u2019escompte = e/(1−e) × 365/(délai − 10) — comparé à votre WACC.',
+                   'Garde-fous légaux : alerte si le délai visé dépasse le plafond de votre pays.',
+                   'L\u2019outil gratuit de la page applique exactement ces formules — testez-le.'],
+          sources: 'Directive 2011/7/UE (60 j B2B max, intérêts BCE + 8 pts, indemnité 40 €) + spécificités nationales · WACC à votre taux.',
+          output: 'Plan de négociation : ouverture, cible, repli, plafond BATNA + mémo 1 page et argumentaire de séance.',
+          avail: 'Inclus dans l\u2019offre Pro — outil de calcul gratuit sur la page' },
+        en: { name: 'Leverage', role: 'Negotiation prep',
+          input: 'Annual spend, your savings target, the cost of your alternative (BATNA), your payment terms.',
+          method: ['ZOPA: anchor = target × 1.8 · fallback = target × 0.6 · ceiling = spend − alternative cost.',
+                   'Cash cost of terms = spend × WACC × days / 365.',
+                   'Annualised discount rate = e/(1−e) × 365/(days − 10) — compared to your WACC.',
+                   'Legal guardrails: alert if the target terms exceed your country\u2019s cap.',
+                   'The free tool on this page applies exactly these formulas — try it.'],
+          sources: 'Directive 2011/7/EU (60-day B2B cap, ECB + 8 pts interest, €40 fee) + national specifics · WACC at your rate.',
+          output: 'Negotiation plan: opening, target, fallback, BATNA ceiling + 1-page memo and meeting playbook.',
+          avail: 'Included in the Pro plan — free calculator on the page' } },
+      bastion: {
+        ico: '\U0001F50D', fr: { name: 'Bastion', role: 'Audit de contrats',
+          input: 'Le texte de votre contrat — collé dans l\u2019outil ou l\u2019offre Pro. Rien ne quitte votre machine.',
+          method: ['Socle de 14 clauses confrontées à votre texte : prix & révision, durée & reconduction, résiliation, SLA, garanties, responsabilité, confidentialité, RGPD, PI, sous-traitance, force majeure, ESG, droit applicable, paiement.',
+                   '8 détections de risque : indexation neutralisée, reconduction tacite, résiliation unilatérale, pénalités sans plafond, responsabilité illimitée, sous-traitance libre, délai 90 j+, absence de clause RGPD.',
+                   'Garde-fous pays : plafond de délai et régime d\u2019intérêts de chaque juridiction.',
+                   'Score calculé par famille — pas d\u2019interprétation libre.'],
+          sources: 'Dir. 2011/7/UE + caps nationaux · RGPD art. 28 · CSRD 2022/2464 · CSDDD 2024/1760 · CBAM 2023/956 · AI Act 2024/1689 · CISG · Convention de New York 1958 · Incoterms 2020.',
+          output: 'Rapport d\u2019audit : clauses OK / à risque / manquantes, avec références légales et avenants à négocier.',
+          avail: 'Outil d\u2019audit gratuit sur la page — version Pro avec votre socle mémorisé' },
+        en: { name: 'Bastion', role: 'Contract audit',
+          input: 'Your contract text — pasted into the tool or in the Pro plan. Nothing leaves your machine.',
+          method: ['A 14-clause baseline checked against your text: price & revision, term & renewal, termination, SLAs, warranties, liability, confidentiality, GDPR, IP, subcontracting, force majeure, ESG, governing law, payment.',
+                   '8 risk detections: neutralised indexation, auto-renewal, unilateral termination, uncapped penalties, unlimited liability, free subcontracting, 90-day terms, missing GDPR clause.',
+                   'Country guardrails: payment cap and interest regime per jurisdiction.',
+                   'Score computed per family — no free interpretation.'],
+          sources: 'Dir. 2011/7/EU + national caps · GDPR art. 28 · CSRD 2022/2464 · CSDDD 2024/1760 · CBAM 2023/956 · AI Act 2024/1689 · CISG · New York Convention 1958 · Incoterms 2020.',
+          output: 'Audit report: OK / at-risk / missing clauses, with legal references and clauses to renegotiate.',
+          avail: 'Free audit tool on the page — Pro version with your saved baseline' } },
+      balance: {
+        ico: '🌍', fr: { name: 'Balance', role: 'TCO carbone & CBAM',
+          input: 'Deux scénarios fournisseurs : prix unitaire, logistique, émissions (à obtenir de vos fournisseurs — c\u2019est l\u2019exigence CBAM).',
+          method: ['TCO = (prix unitaire + logistique + émissions × prix du carbone) × volume, par fournisseur.',
+                   'Prix du carbone : le vôtre (prix interne) ou une référence de marché — vous le fixez.',
+                   'Sensibilité ±20 % sur le prix du carbone pour tester la robustesse de la décision.',
+                   'Actualisation financière au WACC pour les engagements pluriannuels.'],
+          sources: 'Règlement CBAM 2023/956 (en vigueur 1er janvier 2026) · prix EU ETS de référence · Incoterms 2020 pour la composante logistique.',
+          output: 'Note comparative : fournisseur le moins cher en coût total carbone inclus, avec sensibilité.',
+          avail: 'Outil gratuit sur la page — version Pro avec historique de vos comparaisons' },
+        en: { name: 'Balance', role: 'Carbon & CBAM TCO',
+          input: 'Two supplier scenarios: unit price, logistics, emissions (to obtain from suppliers — exactly what CBAM requires).',
+          method: ['TCO = (unit price + logistics + emissions × carbon price) × volume, per supplier.',
+                   'Carbon price: yours (internal price) or a market reference — you set it.',
+                   '±20% sensitivity on the carbon price to test how robust the decision is.',
+                   'Financial discounting at your WACC for multi-year commitments.'],
+          sources: 'CBAM regulation 2023/956 (in force 1 January 2026) · EU ETS reference price · Incoterms 2020 for the logistics component.',
+          output: 'Comparison note: the cheapest supplier on total cost including carbon, with sensitivity.',
+          avail: 'Free tool on the page — Pro version with your comparison history' } }
+    };
+    (function () {
+      var overlay = document.getElementById('specOverlay');
+      if (!overlay) return;
+      var dlg = document.getElementById('specDialog'), body = document.getElementById('specBody');
+      function fr() { return document.documentElement.lang !== 'en'; }
+      function esc(x) { var d = document.createElement('div'); d.textContent = x; return d.innerHTML; }
+      function open(key) {
+        var sp = SPECS[key]; if (!sp) return;
+        var L = fr() ? sp.fr : sp.en;
+        document.getElementById('specIco').textContent = sp.ico;
+        document.getElementById('specTitle').textContent = L.name;
+        document.getElementById('specRole').textContent = L.role;
+        var h = '<h5>' + (fr() ? 'Ce que vous fournissez' : 'What you provide') + '</h5><p>' + esc(L.input) + '</p>'
+          + '<h5>' + (fr() ? 'Sa méthode — des calculs, pas des impressions' : 'Its method — calculations, not impressions') + '</h5><ul>'
+          + L.method.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>'
+          + '<h5>' + (fr() ? 'Ses sources' : 'Its sources') + '</h5><p>' + esc(L.sources) + '</p>'
+          + '<h5>' + (fr() ? 'Livrable' : 'Deliverable') + '</h5><p>' + esc(L.output) + '</p>'
+          + '<span class="spec-tag">' + esc(L.avail) + '</span>';
+        body.innerHTML = h;
+        body.scrollTop = 0;
+        overlay.hidden = false;
+        document.getElementById('specClose').focus();
+      }
+      function close() { overlay.hidden = true; }
+      document.querySelectorAll('.ag-card.spec').forEach(function (card) {
+        var key = card.getAttribute('data-spec');
+        card.addEventListener('click', function () { open(key); });
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(key); }
+        });
+      });
+      document.getElementById('specClose').addEventListener('click', close);
+      overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !overlay.hidden) close(); });
+    })();
