@@ -20,40 +20,69 @@
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      /* Charte inspirée de www.synera.ch */
+      /* Charte ProcureLab — marine & turquoise */
       --navy: #001679; --navy-deep: #000a3d; --navy-mid: #0120a8;
-      --teal: #68ccd1; --teal-dark: #2ea6ad;
-      --bg: #f4f6fb; --card: #ffffff; --ink: #1c2340; --muted: #5b6478; --border: #e6eaf3;
+      --teal: #68ccd1; --teal-dark: #2ea6ad; --teal-soft: rgba(104,204,209,.14);
+      --bg: #f4f6fb; --card: #ffffff; --ink: #1c2340; --muted: #5b6478; --border: #e3e8f4;
       --heading: 'Montserrat', -apple-system, 'Segoe UI', Arial, sans-serif;
       --body: 'Lato', -apple-system, 'Segoe UI', Arial, sans-serif;
-      /* Couleur d'accent de chaque domaine */
       --c-transfo: #68ccd1; --c-capex: #f0a63a; --c-digital: #5b7bff; --c-direct: #e46a6a; --c-indirect: #9a6ae4;
+      --shadow-sm: 0 2px 10px rgba(0,22,121,.06);
+      --shadow-md: 0 14px 34px rgba(0,22,121,.13);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body { font-family: var(--body); background: var(--bg); color: var(--ink); line-height: 1.7; font-size: 17px; }
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+    ::selection { background: var(--teal); color: var(--navy-deep); }
+    :focus-visible { outline: 3px solid var(--teal-dark); outline-offset: 2px; border-radius: 4px; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
     [hidden] { display: none !important; }
+    a { color: var(--navy); text-decoration: none; font-weight: 600; }
+    a:hover { color: var(--teal-dark); text-decoration: underline; }
 
-    /* ---------- HERO ---------- */
-    .hero { position: relative; overflow: hidden; color: #fff; text-align: center;
+    /* ---------- BARRE DE PROGRESSION DE LECTURE ---------- */
+    #progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 100;
+      background: linear-gradient(90deg, var(--teal), var(--navy-mid)); transition: width .1s linear; }
+
+    /* ---------- TOPBAR ---------- */
+    .topbar { position: sticky; top: 0; z-index: 60; display: flex; align-items: center;
+      justify-content: space-between; gap: 16px; padding: 10px 26px;
+      background: rgba(0,10,61,.92); backdrop-filter: blur(10px);
+      box-shadow: 0 2px 16px rgba(0,10,61,.35); }
+    .topbar a.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .topbar img { height: 46px; display: block; }
+    .topbar .lang-switch { margin-top: 0; }
+    .topbar .lang-switch button { padding: 4px 16px; font-size: .72rem; }
+    .topbar nav { display: flex; gap: 2px; flex-wrap: wrap; justify-content: center; align-items: center; }
+    .topbar nav a { font-family: var(--heading); font-weight: 700; font-size: .78rem; letter-spacing: .02em;
+      color: #dbe4ff; text-decoration: none; padding: 7px 13px; border-radius: 999px; transition: background .15s, color .15s; }
+    .topbar nav a:hover { background: var(--teal-soft); color: #fff; text-decoration: none; }
+    #navScout { color: var(--teal) !important; }
+    @media (max-width: 900px) { .topbar { flex-wrap: wrap; } .topbar nav { order: 3; width: 100%; padding-top: 6px; } }
+    @media (max-width: 560px) { .topbar nav a { padding: 6px 9px; font-size: .72rem; } }
+    @media (max-width: 640px) { .topbar { padding: 8px 16px; } .topbar img { height: 34px; } }
+    section { scroll-margin-top: 96px; }
+
+    /* ---------- HERO ÉDITION ---------- */
+    .hero { position: relative; overflow: hidden; color: #fff;
       background: linear-gradient(150deg, var(--navy-deep) 0%, var(--navy) 45%, var(--navy-mid) 100%);
-      padding: 80px 0 116px; }
-    .hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; filter: blur(70px); opacity: .35;
+      padding: 84px 0 120px; }
+    .hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; filter: blur(80px); opacity: .32;
       animation: float 9s ease-in-out infinite alternate; }
-    .hero::before { width: 420px; height: 420px; background: var(--teal); top: -140px; left: -120px; }
-    .hero::after { width: 380px; height: 380px; background: #3555ff; bottom: -160px; right: -100px; animation-delay: 3s; }
+    .hero::before { width: 460px; height: 460px; background: var(--teal); top: -160px; left: -140px; }
+    .hero::after { width: 420px; height: 420px; background: #3555ff; bottom: -180px; right: -120px; animation-delay: 3s; }
     @keyframes float { from { transform: translateY(0) scale(1); } to { transform: translateY(40px) scale(1.15); } }
-    .hero .wrap { position: relative; z-index: 2; }
-    .hero .kicker { display: inline-block; background: rgba(104,204,209,.16); border: 1px solid var(--teal); color: var(--teal);
+    .hero::after { content: ""; }
+    .hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.25fr .85fr; gap: 46px; align-items: center; }
+    .hero .kicker { display: inline-block; background: var(--teal-soft); border: 1px solid var(--teal); color: var(--teal);
       font-family: var(--heading); font-weight: 700; font-size: .74rem; letter-spacing: .16em; text-transform: uppercase;
       border-radius: 999px; padding: 7px 20px; margin-bottom: 24px; animation: drop .7s ease both; }
-    .hero h1 { font-family: var(--heading); font-weight: 900; font-size: 2.7rem; line-height: 1.16; max-width: 860px;
-      margin: 0 auto; letter-spacing: -.01em; animation: drop .7s .1s ease both; }
+    .hero h1 { font-family: var(--heading); font-weight: 900; font-size: 3.3rem; line-height: 1.1; letter-spacing: -.015em;
+      animation: drop .7s .1s ease both; }
     .hero h1 .hl { color: var(--teal); }
-    .hero .sub { margin: 20px auto 0; max-width: 660px; color: #c4cff2; font-size: 1.06rem; animation: drop .7s .2s ease both; }
+    .hero .sub { margin: 22px 0 0; max-width: 580px; color: #c4cff2; font-size: 1.08rem; animation: drop .7s .2s ease both; }
     @keyframes drop { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-    .hero-cta { margin-top: 32px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; animation: drop .7s .3s ease both; }
+    .hero-cta { margin-top: 32px; display: flex; gap: 14px; flex-wrap: wrap; animation: drop .7s .3s ease both; }
     .btn { font-family: var(--heading); font-weight: 700; font-size: .92rem; padding: 13px 30px; border-radius: 999px;
       cursor: pointer; border: 2px solid transparent; transition: transform .15s, box-shadow .15s, background .15s;
       text-decoration: none; display: inline-block; }
@@ -61,34 +90,30 @@
     .btn-teal:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(104,204,209,.4); text-decoration: none; }
     .btn-ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.5); }
     .btn-ghost:hover { background: rgba(255,255,255,.12); text-decoration: none; }
-    .lang-switch { margin-top: 38px; display: flex; gap: 10px; justify-content: center; }
+    .hero .lang-switch { margin-top: 30px; display: flex; gap: 10px; }
     .lang-switch button { font-family: var(--heading); font-size: .8rem; font-weight: 800; letter-spacing: .1em;
       background: transparent; color: #fff; border: 2px solid var(--teal); border-radius: 999px; padding: 6px 22px;
       cursor: pointer; transition: background .15s, color .15s; }
     .lang-switch button.active { background: var(--teal); color: var(--navy-deep); }
-    .lang-switch button:not(.active):hover { background: rgba(104,204,209,.2); }
-
-    /* Bandeau logo (haut gauche) */
-    .topbar { position: sticky; top: 0; z-index: 60; display: flex; align-items: center;
-      justify-content: space-between; gap: 16px; padding: 10px 26px;
-      background: rgba(0,22,121,.95); backdrop-filter: blur(8px);
-      box-shadow: 0 2px 16px rgba(0,10,61,.3); }
-    .topbar a.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-    .topbar img { height: 46px; display: block; }
-    .topbar .lang-switch { margin-top: 0; }
-    .topbar .lang-switch button { padding: 4px 16px; font-size: .72rem; }
-    .topbar nav { display: flex; gap: 2px; flex-wrap: wrap; justify-content: center; }
-    .topbar nav a { font-family: var(--heading); font-weight: 700; font-size: .78rem; letter-spacing: .02em;
-      color: #dbe4ff; text-decoration: none; padding: 7px 13px; border-radius: 999px; transition: background .15s, color .15s; }
-    .topbar nav a:hover { background: rgba(104,204,209,.16); color: #fff; }
-    @media (max-width: 860px) { .topbar { flex-wrap: wrap; } .topbar nav { order: 3; width: 100%; padding-top: 6px; } }
-    @media (max-width: 560px) { .topbar nav a { padding: 6px 9px; font-size: .72rem; } }
-    section { scroll-margin-top: 96px; }
-    @media (max-width: 640px) { .topbar { padding: 8px 16px; } .topbar img { height: 34px; } }
-
+    .lang-switch button:not(.active):hover { background: var(--teal-soft); }
+    /* Carte édition (colonne droite) */
+    .hero-card { background: rgba(255,255,255,.07); border: 1px solid rgba(104,204,209,.35); border-radius: 22px;
+      padding: 26px 28px; backdrop-filter: blur(6px); box-shadow: 0 24px 60px rgba(0,10,61,.4);
+      animation: drop .7s .25s ease both; }
+    .hero-card .hc-head { font-family: var(--heading); font-weight: 800; font-size: .78rem; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--teal); border-bottom: 1px solid rgba(104,204,209,.3); padding-bottom: 12px; }
+    .hero-card ul { list-style: none; margin-top: 6px; }
+    .hero-card li { border-bottom: 1px solid rgba(255,255,255,.08); }
+    .hero-card li:last-child { border-bottom: none; }
+    .hero-card li a { display: flex; align-items: center; gap: 12px; padding: 12px 2px; color: #e8edff; font-weight: 600;
+      font-size: .92rem; text-decoration: none; transition: color .15s, transform .15s; }
+    .hero-card li a:hover { color: var(--teal); transform: translateX(4px); text-decoration: none; }
+    .hero-card li .n { font-family: var(--heading); font-weight: 900; font-size: 1.25rem; color: var(--teal); min-width: 34px; }
+    .hero-card .hc-foot { margin-top: 10px; font-size: .76rem; color: #9fb0e0; letter-spacing: .04em; }
+    @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; } .hero h1 { font-size: 2.4rem; } }
 
     /* ---------- TICKER ---------- */
-    .ticker { position: relative; z-index: 3; margin-top: -44px; background: var(--navy-deep); color: #dbe4ff;
+    .ticker { position: relative; z-index: 3; margin-top: -48px; background: var(--navy-deep); color: #dbe4ff;
       border-top: 3px solid var(--teal); border-bottom: 3px solid var(--teal); overflow: hidden; padding: 11px 0; }
     .ticker-inner { display: inline-flex; white-space: nowrap; animation: ticker 38s linear infinite; }
     .ticker:hover .ticker-inner { animation-play-state: paused; }
@@ -97,30 +122,48 @@
     .ticker-item strong { color: var(--teal); }
     @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
-    /* ---------- COMPTEURS ---------- */
+    /* ---------- COMPTEURS (métriques clés) ---------- */
     .counters { margin-top: 34px; position: relative; z-index: 3; }
-    .counters .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
-    .counter { background: var(--card); border-radius: 14px; padding: 24px 18px 20px; text-align: center;
-      border: 1px solid var(--border); box-shadow: 0 14px 34px rgba(0,22,121,.12); transition: transform .2s; }
+    .counters .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+    .counter { background: var(--card); border-radius: 16px; padding: 26px 18px 20px; text-align: center;
+      border: 1px solid var(--border); box-shadow: var(--shadow-md); transition: transform .2s; position: relative; overflow: hidden; }
+    .counter::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--teal), var(--navy-mid)); }
     .counter:hover { transform: translateY(-4px); }
-    .counter .n { font-family: var(--heading); font-weight: 900; font-size: 2.4rem; color: var(--navy); line-height: 1; }
+    .counter .n { font-family: var(--heading); font-weight: 900; font-size: 2.5rem; color: var(--navy); line-height: 1; }
     .counter .n small { font-size: 1.3rem; color: var(--teal-dark); }
     .counter .l { font-size: .83rem; color: var(--muted); margin-top: 8px; }
 
     main { padding: 20px 0 70px; }
-    section { margin: 72px 0; }
-    h2 { font-family: var(--heading); font-weight: 800; font-size: 1.9rem; margin-bottom: 34px; color: var(--navy);
-      text-align: center; letter-spacing: -.01em; }
+    section { margin: 76px 0; }
+    h2 { font-family: var(--heading); font-weight: 800; font-size: 2.1rem; margin-bottom: 34px; color: var(--navy);
+      text-align: center; letter-spacing: -.012em; }
     h2 .hl { color: var(--teal-dark); }
-    h2::after { content: ""; display: block; width: 70px; height: 4px; background: var(--teal); border-radius: 2px; margin: 12px auto 0; }
+    h2::after { content: ""; display: block; width: 64px; height: 4px; border-radius: 2px; margin: 14px auto 0;
+      background: linear-gradient(90deg, var(--teal), var(--navy-mid)); }
+    .eyebrow { display: block; text-align: center; font-family: var(--heading); font-weight: 800; font-size: .72rem;
+      letter-spacing: .22em; text-transform: uppercase; color: var(--teal-dark); margin-bottom: 12px; }
     .intro { text-align: center; color: var(--muted); max-width: 700px; margin: -12px auto 30px; font-size: .98rem; }
 
+    /* ---------- HUB ---------- */
+    .hub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 34px 0 8px; }
+    .hub-card { display: flex; gap: 16px; align-items: flex-start; background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 24px; text-decoration: none; color: var(--ink); border-top: 4px solid var(--teal);
+      transition: transform .15s, box-shadow .15s; }
+    .hub-card.hub-news { border-top-color: var(--navy); }
+    .hub-card.hub-tools { border-top-color: var(--teal); }
+    .hub-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); text-decoration: none; }
+    .hub-ico { font-size: 1.9rem; line-height: 1; }
+    .hub-card h3 { font-family: var(--heading); font-size: 1.08rem; color: var(--navy); margin-bottom: 6px; }
+    .hub-card p { font-size: .9rem; color: var(--muted); margin-bottom: 8px; }
+    .hub-go { font-family: var(--heading); font-weight: 800; font-size: .82rem; color: var(--teal-dark); }
+
     /* ---------- CHIFFRES VERIFIES ---------- */
-    .vgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .vgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
     .vcard { background: var(--card); border: 1px solid var(--border); border-top: 5px solid var(--teal);
-      border-radius: 14px; padding: 26px 26px 22px; box-shadow: 0 4px 16px rgba(0,22,121,.07);
+      border-radius: 16px; padding: 28px 26px 22px; box-shadow: var(--shadow-sm);
       display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
-    .vcard:hover { transform: translateY(-4px); box-shadow: 0 14px 34px rgba(0,22,121,.13); }
+    .vcard:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
     .vcard[data-d="transfo"]  { border-top-color: var(--c-transfo); }
     .vcard[data-d="capex"]    { border-top-color: var(--c-capex); }
     .vcard[data-d="digital"]  { border-top-color: var(--c-digital); }
@@ -133,11 +176,11 @@
     .vcard[data-d="digital"] .dom  { color: var(--c-digital); }
     .vcard[data-d="direct"] .dom   { color: var(--c-direct); }
     .vcard[data-d="indirect"] .dom { color: var(--c-indirect); }
-    .vcard .big { font-family: var(--heading); font-weight: 900; font-size: 2.6rem; color: var(--navy); line-height: 1.05; }
+    .vcard .big { font-family: var(--heading); font-weight: 900; font-size: 2.7rem; color: var(--navy); line-height: 1.05; }
     .vcard .what { color: var(--muted); font-size: .9rem; margin: 10px 0 14px; flex: 1; }
     .vcard .src { font-size: .78rem; color: var(--muted); }
     .method { text-align: center; color: var(--muted); font-size: .84rem; max-width: 760px; margin: 26px auto 0;
-      background: rgba(104,204,209,.1); border: 1px dashed var(--teal); border-radius: 10px; padding: 14px 22px; }
+      background: var(--teal-soft); border: 1px dashed var(--teal); border-radius: 12px; padding: 14px 22px; }
 
     /* ---------- DOMAINES (ONGLETS) ---------- */
     .tabs { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 26px; }
@@ -158,7 +201,8 @@
     .domain-head h3 { font-family: var(--heading); font-weight: 800; font-size: 1.25rem; color: var(--navy); }
     .domain-head .state { font-size: .84rem; color: var(--muted); }
     .trend { background: var(--card); border: 1px solid var(--border); border-left: 5px solid var(--teal);
-      border-radius: 12px; padding: 20px 24px; margin-bottom: 14px; box-shadow: 0 4px 14px rgba(0,22,121,.06); transition: transform .2s, box-shadow .2s; }
+      border-radius: 12px; padding: 20px 24px; margin-bottom: 14px; box-shadow: var(--shadow-sm);
+      transition: transform .2s, box-shadow .2s; }
     .trend:hover { transform: translateX(4px); box-shadow: 0 10px 26px rgba(0,22,121,.12); }
     .trend h4 { font-family: var(--heading); font-weight: 700; font-size: 1rem; color: var(--navy); margin-bottom: 6px; }
     .trend p { color: var(--muted); font-size: .93rem; }
@@ -175,49 +219,17 @@
     .panel .kfig b { font-family: var(--heading); font-weight: 900; font-size: 1.6rem; color: var(--teal); }
     .panel .kfig span { font-size: .84rem; color: #c4cff2; }
 
-    /* ---------- DEBAT ---------- */
-    .debate { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .side { border-radius: 16px; padding: 30px 28px; color: #fff; position: relative; overflow: hidden; }
-    .side.pro { background: linear-gradient(140deg, #0120a8, var(--navy)); }
-    .side.con { background: linear-gradient(140deg, #0b4f56, #062e33); }
-    .side .pos { font-family: var(--heading); font-weight: 800; font-size: .7rem; letter-spacing: .14em;
-      text-transform: uppercase; color: var(--teal); margin-bottom: 12px; }
-    .side h3 { font-family: var(--heading); font-weight: 800; font-size: 1.15rem; margin-bottom: 10px; }
-    .side p { color: #dbe4ff; font-size: .92rem; }
-    .debate-title { text-align: center; font-family: var(--heading); font-weight: 800; font-size: 1.3rem;
-      color: var(--navy); margin-bottom: 22px; }
-    .debate-cta { text-align: center; margin-top: 22px; }
-    @media (max-width: 760px) { .debate { grid-template-columns: 1fr; } }
-
-    /* ---------- TEMOIGNAGES ---------- */
-    .voices { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
-    .voice { background: var(--navy); color: #fff; border-radius: 14px; padding: 28px 26px;
-      box-shadow: 0 12px 30px rgba(0,22,121,.2); position: relative; transition: transform .2s; }
-    .voice:hover { transform: translateY(-4px); }
-    .voice::before { content: "“"; position: absolute; top: 4px; left: 18px; font-family: Georgia, serif;
-      font-size: 4.6rem; color: var(--teal); opacity: .55; line-height: 1; }
-    .voice p { font-size: .95rem; color: #dbe2f8; margin-top: 26px; font-style: italic; }
-    .voice .who { margin-top: 16px; font-family: var(--heading); font-weight: 700; font-size: .85rem; color: var(--teal); }
-    .voice .who span { display: block; font-weight: 400; font-size: .76rem; color: #9fb0e0; margin-top: 2px; }
-
-    /* ---------- COMMUNAUTE ---------- */
-    .community { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
-    .c-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 30px 26px;
-      text-align: center; transition: transform .2s, box-shadow .2s; }
-    .c-card:hover { transform: translateY(-5px); box-shadow: 0 16px 38px rgba(0,22,121,.14); }
-    .c-card .ico { font-size: 2rem; margin-bottom: 12px; }
-    .c-card h3 { font-family: var(--heading); font-weight: 800; color: var(--navy); font-size: 1.05rem; margin-bottom: 8px; }
-    .c-card p { color: var(--muted); font-size: .88rem; margin-bottom: 16px; }
-    .c-card .btn-sm, .offer .btn-sm { display: inline-block; font-family: var(--heading); font-weight: 700; font-size: .8rem;
-      padding: 9px 22px; border-radius: 999px; background: var(--teal); color: var(--navy-deep); text-decoration: none; }
-    .c-card .btn-sm:hover, .offer .btn-sm:hover { filter: brightness(1.08); text-decoration: none; }
-    section .sub { text-align: center; max-width: 680px; margin: 0 auto 24px; color: #3c4358; font-size: 1rem; }
-
-    /* ---------- OUTILS ---------- */
+    /* ---------- OUTILS (bandeau sombre) ---------- */
+    #outils { background: linear-gradient(160deg, var(--navy-deep) 0%, var(--navy) 70%, var(--navy-mid) 100%);
+      border-radius: 28px; padding: 52px 40px 46px; box-shadow: 0 30px 70px rgba(0,10,61,.35); }
+    #outils h2 { color: #fff; }
+    #outils h2::after { background: var(--teal); }
+    #outils .intro { color: #c4cff2; }
+    #outils .eyebrow { color: var(--teal); }
     .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
     @media (max-width: 800px) { .tools { grid-template-columns: 1fr; } }
     .tool { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 28px 28px 24px;
-      box-shadow: 0 4px 16px rgba(0,22,121,.07); }
+      box-shadow: 0 4px 16px rgba(0,22,121,.2); }
     .tool h3 { font-family: var(--heading); font-weight: 800; color: var(--navy); font-size: 1.12rem; margin-bottom: 4px; }
     .tool .desc { color: var(--muted); font-size: .86rem; margin-bottom: 18px; }
     .tool label { display: block; font-size: .8rem; font-weight: 700; color: var(--ink); margin: 12px 0 4px; }
@@ -233,9 +245,47 @@
       font-family: var(--heading); font-weight: 700; font-size: .92rem; color: #fff; }
     .tool .note { font-size: .74rem; color: var(--muted); margin-top: 12px; }
 
+    /* ---------- DEBAT ---------- */
+    .debate { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .side { border-radius: 18px; padding: 32px 30px; color: #fff; position: relative; overflow: hidden; }
+    .side.pro { background: linear-gradient(140deg, #0120a8, var(--navy)); }
+    .side.con { background: linear-gradient(140deg, #0b4f56, #062e33); }
+    .side .pos { font-family: var(--heading); font-weight: 800; font-size: .7rem; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--teal); margin-bottom: 12px; }
+    .side h3 { font-family: var(--heading); font-weight: 800; font-size: 1.15rem; margin-bottom: 10px; }
+    .side p { color: #dbe4ff; font-size: .92rem; }
+    .debate-title { text-align: center; font-family: var(--heading); font-weight: 800; font-size: 1.35rem;
+      color: var(--navy); margin-bottom: 22px; }
+    .debate-cta { text-align: center; margin-top: 22px; }
+    @media (max-width: 760px) { .debate { grid-template-columns: 1fr; } }
+
+    /* ---------- TEMOIGNAGES ---------- */
+    .voices { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .voice { background: var(--navy); color: #fff; border-radius: 16px; padding: 28px 26px;
+      box-shadow: 0 12px 30px rgba(0,22,121,.2); position: relative; transition: transform .2s; }
+    .voice:hover { transform: translateY(-4px); }
+    .voice::before { content: "“"; position: absolute; top: 4px; left: 18px; font-family: Georgia, serif;
+      font-size: 4.6rem; color: var(--teal); opacity: .55; line-height: 1; }
+    .voice p { font-size: .95rem; color: #dbe2f8; margin-top: 26px; font-style: italic; }
+    .voice .who { margin-top: 16px; font-family: var(--heading); font-weight: 700; font-size: .85rem; color: var(--teal); }
+    .voice .who span { display: block; font-weight: 400; font-size: .76rem; color: #9fb0e0; margin-top: 2px; }
+
+    /* ---------- COMMUNAUTE ---------- */
+    .community { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .c-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 30px 26px;
+      text-align: center; transition: transform .2s, box-shadow .2s; }
+    .c-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+    .c-card .ico { font-size: 2rem; margin-bottom: 12px; }
+    .c-card h3 { font-family: var(--heading); font-weight: 800; color: var(--navy); font-size: 1.05rem; margin-bottom: 8px; }
+    .c-card p { color: var(--muted); font-size: .88rem; margin-bottom: 16px; }
+    .c-card .btn-sm, .offer .btn-sm { display: inline-block; font-family: var(--heading); font-weight: 700; font-size: .8rem;
+      padding: 9px 22px; border-radius: 999px; background: var(--teal); color: var(--navy-deep); text-decoration: none; }
+    .c-card .btn-sm:hover, .offer .btn-sm:hover { filter: brightness(1.08); text-decoration: none; }
+    section .sub { text-align: center; max-width: 680px; margin: 0 auto 24px; color: #3c4358; font-size: 1rem; }
+
     /* ---------- CHECKLIST ---------- */
-    .check-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 30px 32px; box-shadow: 0 4px 16px rgba(0,22,121,.07); max-width: 760px; margin: 0 auto; }
+    .check-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 30px 32px; box-shadow: var(--shadow-sm); max-width: 760px; margin: 0 auto; }
     .check-wrap .progress { height: 10px; background: #edf0f8; border-radius: 99px; overflow: hidden; margin: 14px 0 22px; }
     .check-wrap .progress i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--teal), var(--navy));
       border-radius: 99px; transition: width .3s; }
@@ -248,87 +298,73 @@
 
     /* ---------- GLOSSAIRE / BIBLIOTHEQUE ---------- */
     .gloss { max-width: 760px; margin: 0 auto; }
-    .gloss details { background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    .gloss details { background: var(--card); border: 1px solid var(--border); border-radius: 12px;
       padding: 14px 20px; margin-bottom: 10px; }
     .gloss summary { cursor: pointer; font-family: var(--heading); font-weight: 700; color: var(--navy); font-size: .95rem; }
     .gloss details p { color: var(--muted); font-size: .9rem; margin-top: 10px; }
     .library { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
-    .lib-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px;
+    .lib-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
       transition: transform .2s, box-shadow .2s; }
-    .lib-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,22,121,.12); }
+    .lib-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
     .lib-card h4 { font-family: var(--heading); font-weight: 800; color: var(--navy); font-size: .98rem; margin-bottom: 8px; }
     .lib-card p { color: var(--muted); font-size: .86rem; margin-bottom: 12px; }
     .lib-card a { font-size: .82rem; }
 
-    /* ---------- SOURCES / FOOTER ---------- */
-    details.sources { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px 26px; }
-    details.sources summary { cursor: pointer; font-family: var(--heading); font-weight: 700; color: var(--navy); }
-    details.sources ul { margin: 16px 0 4px 4px; font-size: .88rem; list-style: none; }
-    details.sources li { margin-bottom: 8px; padding-left: 18px; position: relative; }
-    details.sources li::before { content: "›"; position: absolute; left: 0; color: var(--teal-dark); font-weight: 800; }
-    a { color: var(--navy); text-decoration: none; font-weight: 600; }
-    a:hover { color: var(--teal-dark); text-decoration: underline; }
-    footer.site { background: var(--navy-deep); color: #c4cff2; padding: 40px 0; font-size: .88rem; text-align: center; }
-    footer.site strong { color: #fff; }
-    footer.site .socials { margin-top: 16px; }
-    footer.site .socials a { display: inline-block; background: var(--teal); color: var(--navy-deep);
-      font-family: var(--heading); font-weight: 800; font-size: .8rem; padding: 9px 24px; border-radius: 999px; }
-    footer.site .socials a:hover { text-decoration: none; filter: brightness(1.08); }
-
-    /* Agents & offres */
+    /* ---------- EQUIPE / OFFRES ---------- */
     .ag-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
-    .ag-card { background: #fff; border: 1px solid #e3e6f0; border-radius: 14px; padding: 18px;
-      box-shadow: 0 2px 10px rgba(0,22,121,.05); transition: transform .15s, box-shadow .15s; }
-    .ag-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,22,121,.12); }
+    .ag-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+      box-shadow: var(--shadow-sm); transition: transform .15s, box-shadow .15s; }
+    .ag-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
     .ag-card .ico { font-size: 1.5rem; }
     .ag-card h3 { font-family: var(--heading); color: var(--navy); font-size: .95rem; margin: 8px 0 6px; }
     .ag-card p { font-size: .9rem; color: #3c4358; margin: 0; line-height: 1.6; }
-    .ag-sub { font-family: var(--heading); color: var(--teal-dark, #0a9ba3); font-weight: 800;
+    .ag-sub { font-family: var(--heading); color: var(--teal-dark); font-weight: 800;
       letter-spacing: .08em; text-transform: uppercase; font-size: .8rem; margin: 26px 0 12px; }
-    .offers { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; align-items: stretch; }
-    .offer { background: #fff; border: 1px solid #e3e6f0; border-radius: 16px; padding: 24px;
-      display: flex; flex-direction: column; gap: 10px; box-shadow: 0 2px 10px rgba(0,22,121,.05); position: relative; }
-    .offer.pro { border: 2px solid var(--teal); box-shadow: 0 14px 34px rgba(10,155,163,.18); }
+    .team-sign { text-align: center; color: var(--muted); font-size: .88rem; margin: 14px auto 0; max-width: 780px; }
+    .team-sign b { color: var(--navy); font-family: var(--heading); }
+    .offers { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; align-items: stretch; }
+    .offer { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 26px;
+      display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow-sm); position: relative; }
+    .offer.pro { border: 2px solid var(--teal); box-shadow: 0 18px 44px rgba(10,155,163,.22); }
+    @media (min-width: 901px) { .offer.pro { transform: scale(1.035); } }
     .offer .badge { position: absolute; top: -12px; left: 20px; background: var(--teal); color: var(--navy-deep);
       font-family: var(--heading); font-weight: 800; font-size: .68rem; letter-spacing: .08em;
       padding: 4px 12px; border-radius: 999px; text-transform: uppercase; }
     .offer h3 { font-family: var(--heading); color: var(--navy); font-size: 1.05rem; margin: 0; }
-    .offer .price { font-family: var(--heading); font-weight: 900; color: var(--navy); font-size: 1.7rem; }
+    .offer .price { font-family: var(--heading); font-weight: 900; color: var(--navy); font-size: 1.8rem; }
     .offer .price small { font-size: .8rem; font-weight: 700; color: #5b6478; }
     .offer ul { margin: 0; padding-left: 18px; font-size: .9rem; color: #3c4358; }
     .offer li { margin: 5px 0; }
     .offer .btn-sm { margin-top: auto; text-align: center; }
 
-    [data-lang] { display: none; }
-    [data-lang].active { display: block; }
-    @media (max-width: 640px) { .hero h1 { font-size: 1.7rem; } .counter .n { font-size: 2rem; } }
-    @media print { .hero { background: var(--navy); } }
-
-    /* ---------- HUB / NAV SEPS / ÉQUIPE / DONNÉES / SCOUT ---------- */
-    .nav-sep { font-family: var(--heading); font-size: .62rem; font-weight: 800; letter-spacing: .14em;
-      text-transform: uppercase; color: rgba(104,204,209,.75); padding: 7px 10px 2px; align-self: center; }
-    .hub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 34px 0 8px; }
-    .hub-card { display: flex; gap: 16px; align-items: flex-start; background: var(--card); border: 1px solid var(--border);
-      border-radius: 18px; padding: 22px; text-decoration: none; color: var(--ink);
-      transition: transform .15s, box-shadow .15s, border-color .15s; border-top: 4px solid var(--teal); }
-    .hub-card.hub-news { border-top-color: var(--navy); }
-    .hub-card.hub-tools { border-top-color: var(--teal); }
-    .hub-card:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(0,22,121,.14); text-decoration: none; }
-    .hub-ico { font-size: 1.9rem; line-height: 1; }
-    .hub-card h3 { font-family: var(--heading); font-size: 1.05rem; color: var(--navy); margin-bottom: 6px; }
-    .hub-card p { font-size: .9rem; color: var(--muted); margin-bottom: 8px; }
-    .hub-go { font-family: var(--heading); font-weight: 800; font-size: .82rem; color: var(--teal-dark); }
-    .team-sign { text-align: center; color: var(--muted); font-size: .88rem; margin: 14px auto 0; max-width: 760px; }
-    .team-sign b { color: var(--navy); font-family: var(--heading); }
+    /* ---------- DONNEES ---------- */
     .don-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 26px; }
-    .don-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px; }
+    .don-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
     .don-card h4 { font-family: var(--heading); font-size: .95rem; color: var(--navy); margin: 8px 0 6px; }
     .don-card p { font-size: .84rem; color: var(--muted); }
     .don-card code { background: var(--bg); border-radius: 6px; padding: 1px 6px; font-size: .78rem; }
     .don-ico { font-size: 1.4rem; }
+
+    /* ---------- SOURCES / FOOTER ---------- */
+    details.sources { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px 26px; }
+    details.sources summary { cursor: pointer; font-family: var(--heading); font-weight: 700; color: var(--navy); }
+    details.sources ul { margin: 16px 0 4px 4px; font-size: .88rem; list-style: none; }
+    details.sources li { margin-bottom: 8px; padding-left: 18px; position: relative; }
+    details.sources li::before { content: "›"; position: absolute; left: 0; color: var(--teal-dark); font-weight: 800; }
+    footer.site { background: var(--navy-deep); color: #c4cff2; padding: 44px 0; font-size: .88rem; text-align: center; }
+    footer.site strong { color: #fff; }
+    footer.site .socials { margin-top: 16px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    footer.site .socials a { display: inline-block; background: var(--teal); color: var(--navy-deep);
+      font-family: var(--heading); font-weight: 800; font-size: .8rem; padding: 9px 24px; border-radius: 999px; }
+    footer.site .socials a:hover { text-decoration: none; filter: brightness(1.08); }
+
+    .nav-sep { font-family: var(--heading); font-size: .62rem; font-weight: 800; letter-spacing: .14em;
+      text-transform: uppercase; color: rgba(104,204,209,.75); padding: 7px 10px 2px; align-self: center; }
+
+    /* ---------- SCOUT ---------- */
     #scoutFab { position: fixed; right: 22px; bottom: 22px; z-index: 90; width: 58px; height: 58px; border-radius: 50%;
       border: none; background: var(--navy); color: var(--teal); font-size: 1.5rem; cursor: pointer;
-      box-shadow: 0 10px 28px rgba(0,10,61,.45); transition: transform .15s, box-shadow .15s; }
+      box-shadow: 0 10px 28px rgba(0,10,61,.45); transition: transform .15s; }
     #scoutFab:hover { transform: translateY(-3px) scale(1.05); }
     #scoutPanel { position: fixed; right: 22px; bottom: 92px; z-index: 91; width: min(370px, calc(100vw - 44px));
       background: var(--card); border: 1px solid var(--border); border-radius: 18px; overflow: hidden;
@@ -350,10 +386,20 @@
     #scoutInput { flex: 1; border: 1px solid var(--border); border-radius: 999px; padding: 9px 14px; font-size: .85rem; font-family: var(--body); }
     #scoutForm button { width: 40px; height: 40px; border-radius: 50%; border: none; background: var(--teal); color: var(--navy-deep);
       font-size: 1.05rem; cursor: pointer; }
-    @media (max-width: 760px) { .hub-grid, .don-grid { grid-template-columns: 1fr; } }
+
+    [data-lang] { display: none; }
+    [data-lang].active { display: block; }
+    @media (max-width: 640px) { .hero h1 { font-size: 1.8rem; } .counter .n { font-size: 2rem; }
+      #outils { padding: 36px 18px; } .hub-grid, .don-grid { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      html { scroll-behavior: auto; } }
+    @media print { .hero { background: var(--navy); } #scoutFab, #scoutPanel, .topbar { display: none; } }
+
   </style>
 </head>
 <body>
+<div id="progress" aria-hidden="true"></div>
 
 <!-- ==================== BANDEAU LOGO ==================== -->
 <header class="topbar" aria-label="Marque">
@@ -379,25 +425,39 @@
   </div>
 </header>
 
-<!-- ==================== HERO ==================== -->
+<!-- ==================== HERO ÉDITION ==================== -->
 <header class="hero">
-  <div class="wrap">
-    <span class="kicker" data-lang-badge="fr">Édition hebdomadaire · Semaine 50 · 10 décembre 2026</span>
-    <span class="kicker" data-lang-badge="en" hidden>Weekly edition · Week 50 · 10 December 2026</span>
-    <h1 data-lang-h="fr">Le pouls de l'achats européen, <span class="hl">en 5 domaines</span>.</h1>
-    <h1 data-lang-h="en" hidden>Europe's procurement pulse, <span class="hl">across 5 domains</span>.</h1>
-    <p class="sub" data-lang-p="fr">Transformation, CAPEX, digitalisation, achats directs et indirects : chaque semaine, la dynamique de la fonction achats en Europe, en chiffres vérifiés et sourcés. L'essentiel en 3 minutes.</p>
-    <p class="sub" data-lang-p="en" hidden>Transformation, CAPEX, digitalisation, direct and indirect procurement: every week, the momentum of procurement across Europe, in verified and sourced figures. The essentials in 3 minutes.</p>
-    <div class="hero-cta">
-      <a class="btn btn-teal" href="#chiffres" data-lang-cta="fr">Voir les chiffres ↓</a>
-      <a class="btn btn-teal" href="#chiffres" data-lang-cta="en" hidden>See the figures ↓</a>
-      <a class="btn btn-ghost share" href="#" data-lang-cta2="fr">Partager sur LinkedIn</a>
-      <a class="btn btn-ghost share" href="#" hidden data-lang-cta2="en">Share on LinkedIn</a>
+  <div class="hero-grid wrap">
+    <div class="hero-copy">
+      <span class="kicker" data-lang-badge="fr">Édition hebdomadaire · Semaine 50 · 10 décembre 2026</span>
+      <span class="kicker" data-lang-badge="en" hidden>Weekly edition · Week 50 · 10 December 2026</span>
+      <h1 data-lang-h="fr">Le pouls de l'achats européen, <span class="hl">en 5 domaines</span>.</h1>
+      <h1 data-lang-h="en" hidden>Europe's procurement pulse, <span class="hl">across 5 domains</span>.</h1>
+      <p class="sub" data-lang-p="fr">Transformation, CAPEX, digitalisation, achats directs et indirects : chaque semaine, la dynamique de la fonction achats en Europe, en chiffres vérifiés et sourcés. L'essentiel en 3 minutes.</p>
+      <p class="sub" data-lang-p="en" hidden>Transformation, CAPEX, digitalisation, direct and indirect procurement: every week, the momentum of procurement across Europe, in verified and sourced figures. The essentials in 3 minutes.</p>
+      <div class="hero-cta">
+        <a class="btn btn-teal" href="#chiffres" data-lang-cta="fr">Explorer l'édition ↓</a>
+        <a class="btn btn-teal" href="#chiffres" data-lang-cta="en" hidden>Explore the edition ↓</a>
+        <a class="btn btn-ghost" href="#outils" data-lang-cta2="fr">Essayer les outils</a>
+        <a class="btn btn-ghost" href="#outils" hidden data-lang-cta2="en">Try the tools</a>
+        <a class="btn btn-ghost share" href="#" data-lang-v="fr">Partager sur LinkedIn</a>
+        <a class="btn btn-ghost share" href="#" hidden data-lang-v="en">Share on LinkedIn</a>
+      </div>
+      <div class="lang-switch" role="tablist" aria-label="Choix de la langue / Language selection">
+        <button type="button" class="active" data-lang-btn="fr" aria-pressed="true">FR</button>
+        <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+      </div>
     </div>
-    <div class="lang-switch" role="tablist" aria-label="Choix de la langue / Language selection">
-      <button type="button" class="active" data-lang-btn="fr" aria-pressed="true">FR</button>
-      <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
-    </div>
+    <aside class="hero-card" aria-label="Contenu de l'édition">
+      <div class="hc-head"><span data-lang-sec="fr">Dans cette édition</span><span data-lang-sec="en" hidden>In this edition</span></div>
+      <ul>
+        <li><a href="#chiffres"><span class="n">6</span><span data-lang-sec="fr">chiffres clés vérifiés, chaque source liée</span><span data-lang-sec="en" hidden>verified key figures, every source linked</span></a></li>
+        <li><a href="#domaines"><span class="n">5</span><span data-lang-sec="fr">domaines analysés : transfo, CAPEX, digital, direct, indirect</span><span data-lang-sec="en" hidden>domains analysed: transformation, CAPEX, digital, direct, indirect</span></a></li>
+        <li><a href="#outils"><span class="n">4</span><span data-lang-sec="fr">outils immédiats : TCO carbone, ROI, audit contrats, négociation</span><span data-lang-sec="en" hidden>instant tools: carbon TCO, ROI, contract audit, negotiation</span></a></li>
+        <li><a href="#debat"><span class="n">1</span><span data-lang-sec="fr">débat de la semaine — donnez votre position</span><span data-lang-sec="en" hidden>weekly debate — take a position</span></a></li>
+      </ul>
+      <div class="hc-foot"><span data-lang-sec="fr">Gratuit · Sans compte · 100 % dans votre navigateur</span><span data-lang-sec="en" hidden>Free · No account · 100% in your browser</span></div>
+    </aside>
   </div>
 </header>
 
@@ -406,6 +466,7 @@
   <div class="ticker-inner" data-lang-t="fr" id="tickerFr"></div>
   <div class="ticker-inner" data-lang-t="en" id="tickerEn" hidden></div>
 </div>
+
 
 <!-- ==================== COMPTEURS ==================== -->
 <div class="counters">
@@ -426,6 +487,7 @@
     </div>
   </div>
 </div>
+
 
 <main class="wrap">
 
@@ -451,8 +513,10 @@
     </div>
   </section>
 
-  <!-- ==================== CHIFFRES VERIFIES ==================== -->
+
+<!-- ==================== CHIFFRES VERIFIES ==================== -->
   <section id="chiffres">
+        <span class="eyebrow"><span data-lang-sec="fr">Chiffres clés · Sources liées</span><span data-lang-sec="en" hidden>Key figures · Sources linked</span></span>
     <h2 data-lang-sec="fr">Les chiffres de la semaine, <span class="hl">vérifiés et sourcés</span></h2>
     <h2 data-lang-sec="en" hidden>This week's figures, <span class="hl">verified and sourced</span></h2>
 
@@ -541,8 +605,10 @@
     </div>
   </section>
 
-  <!-- ==================== DOMAINES ==================== -->
+  
+<!-- ==================== DOMAINES ==================== -->
   <section id="domaines">
+        <span class="eyebrow"><span data-lang-sec="fr">Le pouls par domaine</span><span data-lang-sec="en" hidden>Momentum by domain</span></span>
     <h2 data-lang-sec="fr">5 domaines, <span class="hl">5 dynamiques</span></h2>
     <h2 data-lang-sec="en" hidden>5 domains, <span class="hl">5 momentum stories</span></h2>
 
@@ -739,228 +805,10 @@
     </div>
   </section>
 
-  <!-- ==================== DEBAT ==================== -->
-  <section id="debat">
-    <h2 data-lang-sec="fr">Le débat de la <span class="hl">semaine</span></h2>
-    <h2 data-lang-sec="en" hidden>This week's <span class="hl">debate</span></h2>
-    <div data-lang="fr" class="active">
-      <p class="debate-title">Faut-il industrialiser l'IA achats avant d'avoir assaini ses données ?</p>
-      <div class="debate">
-        <div class="side pro">
-          <div class="pos">Camp Oui</div>
-          <h3>La vitesse d'abord</h3>
-          <p>Les gains sont déjà mesurables (+40&nbsp;% sur les validations P2P) et les agents IA produisent eux-mêmes de la donnée propre en cours de route. Attendre, c'est creuser l'écart avec les 15&nbsp;% d'entreprises qui investissent massivement — et qui ont déjà 3&nbsp;× d'avance en industrialisation technologique.</p>
-        </div>
-        <div class="side con">
-          <div class="pos">Camp Non</div>
-          <h3>Les fondations d'abord</h3>
-          <p>Pour 77&nbsp;% des CPO européens, les données sont le frein n°1. Industrialiser sur des données sales, c'est automatiser ses erreurs : les agents IA exécuteront vite… des processus défaillants. La gouvernance d'abord — c'est aussi l'exigence de l'AI Act.</p>
-        </div>
-      </div>
-      <div class="debate-cta">
-        <a class="btn btn-teal share" href="#">🗳️ Voter en commentaire sur LinkedIn</a>
-        <p class="method" style="margin-top:20px">📚 Arguments sourcés : 77&nbsp;% données frein n°1 (<a href="https://www.gep.com/research-reports/the-2026-european-cpo-report" target="_blank" rel="noopener noreferrer">GEP 2026</a>) · +40&nbsp;% P2P (<a href="https://www.corcentric.com/fr/blog/ia-achats/" target="_blank" rel="noopener noreferrer">Corcentric</a>) · l'avance des 15&nbsp;% de gros investisseurs en industrialisation technologique (<a href="https://www.integritynext.com/resources/blog/article/supply-chain-risk-management-in-europe-insights-from-the-2026-risk-resilience-study" target="_blank" rel="noopener noreferrer">IntegrityNext 2026</a>).</p>
-      </div>
-    </div>
-    <div data-lang="en">
-      <p class="debate-title">Should procurement industrialise AI before cleaning up its data?</p>
-      <div class="debate">
-        <div class="side pro">
-          <div class="pos">Team Yes</div>
-          <h3>Speed first</h3>
-          <p>The gains are already measurable (+40% on P2P approvals) and AI agents generate clean data along the way. Waiting widens the gap with the top 15% of heavy investors — who already hold a 3× lead in technology industrialisation.</p>
-        </div>
-        <div class="side con">
-          <div class="pos">Team No</div>
-          <h3>Foundations first</h3>
-          <p>For 77% of European CPOs, data is the #1 barrier. Industrialising on dirty data means automating your mistakes: agents will run fast… failing processes. Governance first — that is also what the AI Act demands.</p>
-        </div>
-      </div>
-      <div class="debate-cta">
-        <a class="btn btn-teal share" href="#">🗳️ Vote in the comments on LinkedIn</a>
-        <p class="method" style="margin-top:20px">📚 Sourced arguments: 77% data as #1 barrier (<a href="https://www.gep.com/research-reports/the-2026-european-cpo-report" target="_blank" rel="noopener noreferrer">GEP 2026</a>) · +40% P2P (<a href="https://www.corcentric.com/fr/blog/ia-achats/" target="_blank" rel="noopener noreferrer">Corcentric</a>) · the lead of the top 15% investors in technology industrialisation (<a href="https://www.integritynext.com/resources/blog/article/supply-chain-risk-management-in-europe-insights-from-the-2026-risk-resilience-study" target="_blank" rel="noopener noreferrer">IntegrityNext 2026</a>).</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== TEMOIGNAGES ==================== -->
-  <section id="temoignages">
-    <h2 data-lang-sec="fr">Ils l'ont <span class="hl">dit</span></h2>
-    <h2 data-lang-sec="en" hidden>In their <span class="hl">own words</span></h2>
-    <div class="voices">
-      <div class="voice">
-        <p>Stop asking for a seat at the table — bring your own table.</p>
-        <div class="who">Ard Verboon <span>CPO, Schneider Electric — <a href="https://procurementmag.com/interviews/the-procurement-interview-ard-verboon" target="_blank" rel="noopener noreferrer">Procurement Magazine</a></span></div>
-      </div>
-      <div class="voice">
-        <p data-lang-v="fr">« En 2026, un CPO se fera — ou se défera — sur une seule capacité : convertir l'incertitude en valeur pilotée, mesurable et rapide. »</p>
-        <p data-lang-v="en" hidden>“In 2026, a CPO will be made — or broken — by one capability: converting uncertainty into governed, measurable value at speed.”</p>
-        <div class="who"><em>Digital Transformation in Procurement</em>, Kogan Page <span><a href="https://cpostrategy.media/blog/2026/05/27/what-will-make-or-break-todays-cpo/" target="_blank" rel="noopener noreferrer">CPOstrategy</a></span></div>
-      </div>
-      <div class="voice">
-        <p data-lang-v2="fr">« Le temps de recoder l'achats, c'est maintenant. » — message entendu par les 2&nbsp;200+ participants de DPW Amsterdam 2026.</p>
-        <p data-lang-v2="en" hidden>“The time to RECODE procurement is now.” — the message heard by the 2,200+ attendees of DPW Amsterdam 2026.</p>
-        <div class="who">Cyril Wasem <span>CPO, The Vita Group — DPW Amsterdam 2026</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== AGENTS IA ==================== -->
-  <section id="agents">
-    <h2 data-lang-sec="fr">Une <span class="hl">équipe</span> qui travaille pour vous</h2>
-    <h2 data-lang-sec="en" hidden>A <span class="hl">team</span> that works for you</h2>
-    <p class="sub" data-lang-sec="fr">ProcureLab n'est pas seulement une veille : c'est une équipe de spécialistes achats dopés à l'IA, prêts à exécuter vos tâches récurrentes. Chaque spécialiste produit un livrable structuré — jamais une réponse au hasard.</p>
-    <p class="sub" data-lang-sec="en" hidden>ProcureLab is more than a watch: it's a team of AI-powered procurement specialists, ready to run your recurring tasks. Every specialist delivers a structured output — never a random answer.</p>
-
-    <p class="ag-sub" data-lang-sec="fr">Vos spécialistes achats, au quotidien</p>
-    <p class="ag-sub" data-lang-sec="en" hidden>Your everyday procurement specialists</p>
-    <p class="team-sign" data-lang-sec="fr"><b>7</b> spécialistes achats · <b>13</b> pilotes de plateforme · <b>5</b> superviseurs par domaine · <b>1</b> académie — chacun a un nom, un livrable, une responsabilité.</p>
-    <p class="team-sign" data-lang-sec="en" hidden><b>7</b> procurement specialists · <b>13</b> platform pilots · <b>5</b> domain supervisors · <b>1</b> academy — each with a name, a deliverable, an accountability.</p>
-    <div class="ag-grid">
-      <div class="ag-card"><div class="ico">📋</div><h3 data-lang-sec="fr">Blueprint · Cahier des charges</h3><h3 data-lang-sec="en" hidden>Blueprint · Specifications (RFP)</h3><p data-lang-sec="fr">Transforme un besoin flou en consultation structurée : critères pondérés, grille de scoring, prêt à lancer.</p><p data-lang-sec="en" hidden>Turns a vague need into a structured consultation: weighted criteria, scoring grid, ready to launch.</p></div>
-      <div class="ag-card"><div class="ico">⚖️</div><h3 data-lang-sec="fr">Analyse d'offres</h3><h3 data-lang-sec="en" hidden>Verdict · Bid analysis</h3><p data-lang-sec="fr">Compare les réponses fournisseurs à votre grille, détecte les anomalies et rédige le rapport d'analyse.</p><p data-lang-sec="en" hidden>Compares supplier bids against your grid, flags anomalies and writes the analysis report.</p></div>
-      <div class="ag-card"><div class="ico">🧹</div><h3 data-lang-sec="fr">Distiller · Nettoyeur de dépenses</h3><h3 data-lang-sec="en" hidden>Distiller · Spend cleaner</h3><p data-lang-sec="fr">Classe vos dépenses par familles, détecte achats sauvages et doublons, recommande des consolidations.</p><p data-lang-sec="en" hidden>Classifies spend by category, spots maverick buying and duplicates, recommends consolidation.</p></div>
-      <div class="ag-card"><div class="ico">📡</div><h3 data-lang-sec="fr">Sentinel · Veille fournisseurs</h3><h3 data-lang-sec="en" hidden>Sentinel · Supplier watch</h3><p data-lang-sec="fr">Santé financière, actualités, ESG, risques géopolitiques : la fiche complète de votre fournisseur, sourcée.</p><p data-lang-sec="en" hidden>Financial health, news, ESG, geopolitical risk: the full supplier brief, with sources.</p></div>
-      <div class="ag-card"><div class="ico">🤝</div><h3 data-lang-sec="fr">Préparation négociation</h3><h3 data-lang-sec="en" hidden>Leverage · Negotiation prep</h3><p data-lang-sec="fr">Décode la structure de coûts, fixe ouverture/cible/repli et construit votre scénario de séance.</p><p data-lang-sec="en" hidden>Decodes cost structures, sets opening/target/fallback and builds your meeting playbook.</p></div>
-      <div class="ag-card"><div class="ico">🔍</div><h3 data-lang-sec="fr">Bastion · Audit de contrats</h3><h3 data-lang-sec="en" hidden>Bastion · Contract audit</h3><p data-lang-sec="fr">Extrait les clauses clés, signale les absences face au socle standard et les avenants à négocier.</p><p data-lang-sec="en" hidden>Extracts key clauses, flags gaps against your standard and clauses to renegotiate.</p></div>
-      <div class="ag-card"><div class="ico">🌍</div><h3 data-lang-sec="fr">Balance · TCO carbone &amp; CBAM</h3><h3 data-lang-sec="en" hidden>Balance · Carbon &amp; CBAM TCO</h3><p data-lang-sec="fr">Compare des scénarios fournisseurs prix + logistique + carbone, avec sensibilité au prix du carbone.</p><p data-lang-sec="en" hidden>Compares supplier scenarios on price + logistics + carbon, with carbon-price sensitivity.</p></div>
-    </div>
-
-    <p class="ag-sub" data-lang-sec="fr">Les spécialistes qui font tourner la plateforme</p>
-    <p class="ag-sub" data-lang-sec="en" hidden>The specialists that run the platform</p>
-    <div class="ag-grid">
-      <div class="ag-card"><div class="ico">📰</div><h3 data-lang-sec="fr">Éditeur en chef</h3><h3 data-lang-sec="en" hidden>Masthead · Editor-in-chief</h3><p data-lang-sec="fr">Orchestre le cycle hebdomadaire complet : veille, mise à jour, contrôle qualité, publication.</p><p data-lang-sec="en" hidden>Runs the full weekly cycle: watch, update, quality control, publication.</p></div>
-      <div class="ag-card"><div class="ico">✅</div><h3 data-lang-sec="fr">Contrôle qualité</h3><h3 data-lang-sec="en" hidden>Gatekeeper · Quality control</h3><p data-lang-sec="fr">Vérifie chaque chiffre, chaque lien, chaque langue. Publication bloquée si non conforme.</p><p data-lang-sec="en" hidden>Checks every figure, link and language. Publication blocked if anything fails.</p></div>
-      <div class="ag-card"><div class="ico">✉️</div><h3 data-lang-sec="fr">Echo · Newsletter</h3><h3 data-lang-sec="en" hidden>Echo · Newsletter</h3><p data-lang-sec="fr">Transforme l'édition en newsletter prête à envoyer, objet et accroche inclus, en FR et EN.</p><p data-lang-sec="en" hidden>Turns the edition into a ready-to-send newsletter, subject line included, in FR and EN.</p></div>
-      <div class="ag-card"><div class="ico">🔎</div><h3 data-lang-sec="fr">Rédacteur SEO</h3><h3 data-lang-sec="en" hidden>Beacon · SEO writer</h3><p data-lang-sec="fr">Écrit chaque semaine un article de blog optimisé Google pour attirer les acheteurs européens.</p><p data-lang-sec="en" hidden>Writes a weekly Google-optimised blog article to attract European buyers.</p></div>
-      <div class="ag-card"><div class="ico">🌱</div><h3 data-lang-sec="fr">Compass · Croissance &amp; partenariats</h3><h3 data-lang-sec="en" hidden>Compass · Growth &amp; partnerships</h3><p data-lang-sec="fr">Repère communautés, podcasts et événements achats en Europe, et construit les campagnes d'acquisition.</p><p data-lang-sec="en" hidden>Finds procurement communities, podcasts and events across Europe, and builds acquisition campaigns.</p></div>
-      <div class="ag-card"><div class="ico">🔁</div><h3 data-lang-sec="fr">Fidélisation</h3><h3 data-lang-sec="en" hidden>Anchor · Retention</h3><p data-lang-sec="fr">Onboarding des nouveaux lecteurs, réactivation des inactifs, digest personnalisé par profil.</p><p data-lang-sec="en" hidden>Onboards new readers, re-engages inactive ones, sends personalised digests.</p></div>
-      <div class="ag-card"><div class="ico">💬</div><h3 data-lang-sec="fr">Animateur de communauté</h3><h3 data-lang-sec="en" hidden>Agora · Community</h3><p data-lang-sec="fr">Répond aux commentaires, lance les débats et les sondages, entretient l'engagement sur LinkedIn.</p><p data-lang-sec="en" hidden>Replies to comments, launches debates and polls, keeps LinkedIn engagement alive.</p></div>
-      <div class="ag-card"><div class="ico">📊</div><h3 data-lang-sec="fr">Gauge · Mesure &amp; pilotage</h3><h3 data-lang-sec="en" hidden>Gauge · Analytics &amp; steering</h3><p data-lang-sec="fr">Tableau de bord hebdo : trafic réel, funnel visiteurs → abonnés → demandes, alertes aux seuils.</p><p data-lang-sec="en" hidden>Weekly dashboard: real traffic, visitor → subscriber → request funnel, threshold alerts.</p></div>
-      <div class="ag-card"><div class="ico">🎧</div><h3 data-lang-sec="fr">Concierge · Support &amp; prospects</h3><h3 data-lang-sec="en" hidden>Concierge · Support &amp; prospects</h3><p data-lang-sec="fr">Traite chaque demande en FR ou EN sous 24 h ouvrées, qualifie et oriente vers la bonne offre.</p><p data-lang-sec="en" hidden>Handles every request in FR or EN within 24 business hours, qualifies and routes to the right plan.</p></div>
-      <div class="ag-card"><div class="ico">🧭</div><h3 data-lang-sec="fr">Forge · Produit &amp; roadmap</h3><h3 data-lang-sec="en" hidden>Forge · Product &amp; roadmap</h3><p data-lang-sec="fr">Recueille les retours, priorise le backlog et tient le carnet de versions de la plateforme.</p><p data-lang-sec="en" hidden>Collects feedback, prioritises the backlog and keeps the platform's version log.</p></div>
-      <div class="ag-card"><div class="ico">🛡️</div><h3 data-lang-sec="fr">Légal &amp; conformité</h3><h3 data-lang-sec="en" hidden>Shield · Legal &amp; compliance</h3><p data-lang-sec="fr">RGPD, AI Act, mentions légales et CGV : la plateforme applique à elle-même les règles qu'elle vend.</p><p data-lang-sec="en" hidden>GDPR, AI Act, legal notice and terms: the platform applies to itself the rules it sells.</p></div>
-      <div class="ag-card"><div class="ico">⚙️</div><h3 data-lang-sec="fr">Santé technique</h3><h3 data-lang-sec="en" hidden>Watchtower · Technical health</h3><p data-lang-sec="fr">Contrôle chaque publication (pages, liens, JS), surveille les incidents, versionne les releases.</p><p data-lang-sec="en" hidden>Checks every release (pages, links, JS), monitors incidents, tags releases.</p></div>
-      <div class="ag-card"><div class="ico">💶</div><h3 data-lang-sec="fr">Monétisation</h3><h3 data-lang-sec="en" hidden>Yield · Monetisation</h3><p data-lang-sec="fr">Pipeline prospects, pricing, unit economics et rétention — avec des chiffres réels, jamais projetés.</p><p data-lang-sec="en" hidden>Prospect pipeline, pricing, unit economics and retention — real figures, never projections.</p></div>
-      <div class="ag-card"><div class="ico">🎓</div><h3 data-lang-sec="fr">Catalyst · Keystone · Circuit · Anvil · Meridian · Lumen</h3><h3 data-lang-sec="en" hidden>Catalyst · Keystone · Circuit · Anvil · Meridian · Lumen</h3><p data-lang-sec="fr">Un superviseur par domaine d'achat (direct, indirect, CAPEX, tech, transformation) valide chaque livrable contre un socle dédié — et l'Académie (Lumen) entraîne toute l'équipe en continu, à partir des corrections réelles, version par version.</p><p data-lang-sec="en" hidden>One supervisor per procurement domain (direct, indirect, CAPEX, tech, transformation) validates every deliverable against a dedicated baseline — and the Academy (Lumen) continuously trains the whole team from real corrections, version by version.</p></div>
-    </div>
-  </section>
-
-  <!-- ==================== OFFRES ==================== -->
-  <section id="offres">
-    <h2 data-lang-sec="fr">Choisissez votre <span class="hl">formule</span></h2>
-    <h2 data-lang-sec="en" hidden>Choose your <span class="hl">plan</span></h2>
-    <div class="offers">
-      <div class="offer">
-        <h3 data-lang-sec="fr">Veille</h3><h3 data-lang-sec="en" hidden>Watch</h3>
-        <div class="price" data-lang-sec="fr">0 €<small> / pour toujours</small></div>
-        <div class="price" data-lang-sec="en" hidden>€0<small> / forever</small></div>
-        <ul>
-          <li data-lang-sec="fr">La veille hebdomadaire FR/EN, chiffres vérifiés et sourcés</li>
-          <li data-lang-sec="fr">La newsletter et l'article SEO de la semaine</li>
-          <li data-lang-sec="fr">Les outils : calculateur TCO carbone, ROI digitalisation, checklist fournisseur IA</li>
-          <li data-lang-sec="fr">La communauté et le débat hebdomadaire</li>
-          <li data-lang-sec="en" hidden>The weekly FR/EN watch, verified and sourced figures</li>
-          <li data-lang-sec="en" hidden>Weekly newsletter and SEO article</li>
-          <li data-lang-sec="en" hidden>The tools: carbon TCO calculator, digitalisation ROI, AI supplier checklist</li>
-          <li data-lang-sec="en" hidden>Community and weekly debate</li>
-        </ul>
-        <a class="btn-sm share" href="#" data-lang-sec="fr">Rejoindre sur LinkedIn</a>
-        <a class="btn-sm share" href="#" hidden data-lang-sec="en">Join on LinkedIn</a>
-      </div>
-      <div class="offer pro">
-        <span class="badge" data-lang-sec="fr">Recommandé</span>
-        <span class="badge" data-lang-sec="en" hidden>Recommended</span>
-        <h3 data-lang-sec="fr">Acheteur Pro</h3><h3 data-lang-sec="en" hidden>Pro Buyer</h3>
-        <div class="price" data-lang-sec="fr">49 €<small> / mois / acheteur</small></div>
-        <div class="price" data-lang-sec="en" hidden>€49<small> / month / buyer</small></div>
-        <ul>
-          <li data-lang-sec="fr">Les 7 spécialistes achats en illimité : Blueprint, Verdict, Distiller, Sentinel, Leverage, Bastion, Balance</li>
-          <li data-lang-sec="fr">Livrables exportables (cahier des charges, rapport d'analyse, fiche fournisseur…)</li>
-          <li data-lang-sec="fr">Vos grilles et votre socle contractuel mémorisés d'une session à l'autre</li>
-          <li data-lang-sec="fr">Accès anticipé aux nouveaux spécialistes</li>
-          <li data-lang-sec="en" hidden>Unlimited access to the 7 procurement specialists: Blueprint, Verdict, Distiller, Sentinel, Leverage, Bastion, Balance</li>
-          <li data-lang-sec="en" hidden>Exportable deliverables (spec pack, analysis report, supplier brief…)</li>
-          <li data-lang-sec="en" hidden>Your grids and contract baseline remembered across sessions</li>
-          <li data-lang-sec="en" hidden>Early access to new specialists</li>
-        </ul>
-        <a class="btn-sm" href="mailto:contact@procurelab.eu?subject=Acc%C3%A8s%20anticip%C3%A9%20Pro" data-lang-sec="fr">Demander l'accès anticipé</a>
-        <a class="btn-sm" href="mailto:contact@procurelab.eu?subject=Pro%20early%20access" hidden data-lang-sec="en">Request early access</a>
-      </div>
-      <div class="offer">
-        <h3 data-lang-sec="fr">Équipe &amp; Entreprise</h3><h3 data-lang-sec="en" hidden>Team &amp; Enterprise</h3>
-        <div class="price" data-lang-sec="fr">Sur devis</div>
-        <div class="price" data-lang-sec="en" hidden>Custom</div>
-        <ul>
-          <li data-lang-sec="fr">Tout Pro, pour toute la direction achats</li>
-          <li data-lang-sec="fr">Spécialistes dédiés : Masthead, Gatekeeper, Echo, Beacon, Compass, Anchor, Agora, Gauge, Concierge, Forge, Shield, Watchtower, Yield</li>
-          <li data-lang-sec="fr">Intégration à vos données (ERP, e-sourcing) et marque blanche</li>
-          <li data-lang-sec="fr">Accompagnement par un acheteur senior</li>
-          <li data-lang-sec="en" hidden>Everything in Pro, for the whole procurement team</li>
-          <li data-lang-sec="en" hidden>Dedicated specialists: Masthead, Gatekeeper, Echo, Beacon, Compass, Anchor, Agora, Gauge, Concierge, Forge, Shield, Watchtower, Yield</li>
-          <li data-lang-sec="en" hidden>Integration with your data (ERP, e-sourcing) and white labelling</li>
-          <li data-lang-sec="en" hidden>Senior buyer support</li>
-        </ul>
-        <a class="btn-sm" href="mailto:contact@procurelab.eu?subject=Offre%20%C3%89quipe%20%26%20Entreprise" data-lang-sec="fr">Parler à un humain</a>
-        <a class="btn-sm" href="mailto:contact@procurelab.eu?subject=Team%20%26%20Enterprise%20plan" hidden data-lang-sec="en">Talk to a human</a>
-      </div>
-    </div>
-    <p class="sub" style="font-size:.8rem;margin-top:14px;" data-lang-sec="fr">Prix de lancement indicatifs, hors taxes — susceptibles d'évoluer pendant la phase d'accès anticipé.</p>
-    <p class="sub" style="font-size:.8rem;margin-top:14px;" data-lang-sec="en" hidden>Indicative launch prices, excl. VAT — subject to change during the early-access phase.</p>
-  </section>
-
-  <!-- ==================== COMMUNAUTE ==================== -->
-  <section id="communaute">
-    <h2 data-lang-sec="fr">Créons la dynamique <span class="hl">ensemble</span></h2>
-    <h2 data-lang-sec="en" hidden>Let's build the momentum <span class="hl">together</span></h2>
-    <div class="community">
-      <div class="c-card">
-        <div class="ico">🗳️</div>
-        <h3 data-lang-sec="fr">Réagissez au débat</h3>
-        <h3 data-lang-sec="en" hidden>Join the debate</h3>
-        <p data-lang-sec="fr">Chaque semaine, une question tranchée. Votre avis en commentaire nourrit la suivante.</p>
-        <p data-lang-sec="en" hidden>Every week, one sharp question. Your comment feeds the next edition.</p>
-        <a class="btn-sm share" href="#" data-lang-sec="fr">Réagir sur LinkedIn</a>
-        <a class="btn-sm share" href="#" hidden data-lang-sec="en">React on LinkedIn</a>
-      </div>
-      <div class="c-card">
-        <div class="ico">📡</div>
-        <h3 data-lang-sec="fr">Suggérez un sujet</h3>
-        <h3 data-lang-sec="en" hidden>Suggest a topic</h3>
-        <p data-lang-sec="fr">Une tendance à décrypter, un signal faible repéré ? Proposez-le pour la prochaine édition.</p>
-        <p data-lang-sec="en" hidden>A trend to decode, a weak signal spotted? Suggest it for the next edition.</p>
-        <a class="btn-sm share" href="#" data-lang-sec="fr">Proposer via LinkedIn</a>
-        <a class="btn-sm share" href="#" hidden data-lang-sec="en">Suggest via LinkedIn</a>
-      </div>
-      <div class="c-card">
-        <div class="ico">🚀</div>
-        <h3 data-lang-sec="fr">Diffusez la veille</h3>
-        <h3 data-lang-sec="en" hidden>Spread the watch</h3>
-        <p data-lang-sec="fr">Cette page est faite pour être partagée : envoyez-la à vos réseaux achats en un clic.</p>
-        <p data-lang-sec="en" hidden>This page is made to be shared: send it to your procurement network in one click.</p>
-        <a class="btn-sm share" href="#" data-lang-sec="fr">Partager la page</a>
-        <a class="btn-sm share" href="#" hidden data-lang-sec="en">Share the page</a>
-      </div>
-      <div class="c-card">
-        <div class="ico">✉️</div>
-        <h3 data-lang-sec="fr">Recevez l'édition chaque jeudi</h3>
-        <h3 data-lang-sec="en" hidden>Get the edition every Thursday</h3>
-        <p data-lang-sec="fr">La newsletter ProcureLab, en FR et EN : les chiffres vérifiés de la semaine, sans bruit. Désinscription en un clic.</p>
-        <p data-lang-sec="en" hidden>The ProcureLab newsletter, FR and EN: the week's verified figures, no noise. Unsubscribe in one click.</p>
-        <form class="nl-form" style="display:flex;gap:8px;margin-top:4px;">
-          <input type="email" name="email" required placeholder="votre@email.fr"
-                 style="flex:1;min-width:0;padding:9px 12px;border:1.5px solid var(--border);border-radius:999px;font:inherit;font-size:.85rem;">
-          <button type="submit" class="btn-sm" style="border:none;cursor:pointer;" data-lang-sec="fr">S'inscrire</button>
-          <button type="submit" class="btn-sm" style="border:none;cursor:pointer;" hidden data-lang-sec="en">Subscribe</button>
-        </form>
-        <p class="nl-ok" hidden style="font-size:.82rem;color:var(--teal-dark);font-weight:700;margin-top:8px;" data-lang-sec="fr">✔ Votre logiciel mail s'ouvre : envoyez le message pré-rempli pour valider l'inscription.</p>
-        <p class="nl-ok" hidden style="font-size:.82rem;color:var(--teal-dark);font-weight:700;margin-top:8px;" data-lang-sec="en">✔ Your mail app opens: send the pre-filled message to confirm your subscription.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== OUTILS ==================== -->
+  
+<!-- ==================== OUTILS ==================== -->
   <section id="outils">
+        <span class="eyebrow"><span data-lang-sec="fr">Passez à l'action</span><span data-lang-sec="en" hidden>Take action</span></span>
     <h2 data-lang-sec="fr">La boîte à outils de <span class="hl">l'acheteur</span></h2>
     <h2 data-lang-sec="en" hidden>The buyer's <span class="hl">toolbox</span></h2>
     <p class="intro" data-lang-sec="fr">Des calculateurs qui travaillent avec vos propres données. Tout est calculé dans votre navigateur : rien n'est envoyé, rien n'est stocké.</p>
@@ -1245,8 +1093,240 @@
     </div>
   </section>
 
-  <!-- ==================== CHECKLIST ==================== -->
+  
+<!-- ==================== DEBAT ==================== -->
+  <section id="debat">
+        <span class="eyebrow"><span data-lang-sec="fr">Grand angle</span><span data-lang-sec="en" hidden>The big question</span></span>
+    <h2 data-lang-sec="fr">Le débat de la <span class="hl">semaine</span></h2>
+    <h2 data-lang-sec="en" hidden>This week's <span class="hl">debate</span></h2>
+    <div data-lang="fr" class="active">
+      <p class="debate-title">Faut-il industrialiser l'IA achats avant d'avoir assaini ses données ?</p>
+      <div class="debate">
+        <div class="side pro">
+          <div class="pos">Camp Oui</div>
+          <h3>La vitesse d'abord</h3>
+          <p>Les gains sont déjà mesurables (+40&nbsp;% sur les validations P2P) et les agents IA produisent eux-mêmes de la donnée propre en cours de route. Attendre, c'est creuser l'écart avec les 15&nbsp;% d'entreprises qui investissent massivement — et qui ont déjà 3&nbsp;× d'avance en industrialisation technologique.</p>
+        </div>
+        <div class="side con">
+          <div class="pos">Camp Non</div>
+          <h3>Les fondations d'abord</h3>
+          <p>Pour 77&nbsp;% des CPO européens, les données sont le frein n°1. Industrialiser sur des données sales, c'est automatiser ses erreurs : les agents IA exécuteront vite… des processus défaillants. La gouvernance d'abord — c'est aussi l'exigence de l'AI Act.</p>
+        </div>
+      </div>
+      <div class="debate-cta">
+        <a class="btn btn-teal share" href="#">🗳️ Voter en commentaire sur LinkedIn</a>
+        <p class="method" style="margin-top:20px">📚 Arguments sourcés : 77&nbsp;% données frein n°1 (<a href="https://www.gep.com/research-reports/the-2026-european-cpo-report" target="_blank" rel="noopener noreferrer">GEP 2026</a>) · +40&nbsp;% P2P (<a href="https://www.corcentric.com/fr/blog/ia-achats/" target="_blank" rel="noopener noreferrer">Corcentric</a>) · l'avance des 15&nbsp;% de gros investisseurs en industrialisation technologique (<a href="https://www.integritynext.com/resources/blog/article/supply-chain-risk-management-in-europe-insights-from-the-2026-risk-resilience-study" target="_blank" rel="noopener noreferrer">IntegrityNext 2026</a>).</p>
+      </div>
+    </div>
+    <div data-lang="en">
+      <p class="debate-title">Should procurement industrialise AI before cleaning up its data?</p>
+      <div class="debate">
+        <div class="side pro">
+          <div class="pos">Team Yes</div>
+          <h3>Speed first</h3>
+          <p>The gains are already measurable (+40% on P2P approvals) and AI agents generate clean data along the way. Waiting widens the gap with the top 15% of heavy investors — who already hold a 3× lead in technology industrialisation.</p>
+        </div>
+        <div class="side con">
+          <div class="pos">Team No</div>
+          <h3>Foundations first</h3>
+          <p>For 77% of European CPOs, data is the #1 barrier. Industrialising on dirty data means automating your mistakes: agents will run fast… failing processes. Governance first — that is also what the AI Act demands.</p>
+        </div>
+      </div>
+      <div class="debate-cta">
+        <a class="btn btn-teal share" href="#">🗳️ Vote in the comments on LinkedIn</a>
+        <p class="method" style="margin-top:20px">📚 Sourced arguments: 77% data as #1 barrier (<a href="https://www.gep.com/research-reports/the-2026-european-cpo-report" target="_blank" rel="noopener noreferrer">GEP 2026</a>) · +40% P2P (<a href="https://www.corcentric.com/fr/blog/ia-achats/" target="_blank" rel="noopener noreferrer">Corcentric</a>) · the lead of the top 15% investors in technology industrialisation (<a href="https://www.integritynext.com/resources/blog/article/supply-chain-risk-management-in-europe-insights-from-the-2026-risk-resilience-study" target="_blank" rel="noopener noreferrer">IntegrityNext 2026</a>).</p>
+      </div>
+    </div>
+  </section>
+
+  
+<!-- ==================== AGENTS IA ==================== -->
+  <section id="agents">
+        <span class="eyebrow"><span data-lang-sec="fr">Le Lab</span><span data-lang-sec="en" hidden>The Lab</span></span>
+    <h2 data-lang-sec="fr">Une <span class="hl">équipe</span> qui travaille pour vous</h2>
+    <h2 data-lang-sec="en" hidden>A <span class="hl">team</span> that works for you</h2>
+    <p class="sub" data-lang-sec="fr">ProcureLab n'est pas seulement une veille : c'est une équipe de spécialistes achats dopés à l'IA, prêts à exécuter vos tâches récurrentes. Chaque spécialiste produit un livrable structuré — jamais une réponse au hasard.</p>
+    <p class="sub" data-lang-sec="en" hidden>ProcureLab is more than a watch: it's a team of AI-powered procurement specialists, ready to run your recurring tasks. Every specialist delivers a structured output — never a random answer.</p>
+
+    <p class="ag-sub" data-lang-sec="fr">Vos spécialistes achats, au quotidien</p>
+    <p class="ag-sub" data-lang-sec="en" hidden>Your everyday procurement specialists</p>
+    <p class="team-sign" data-lang-sec="fr"><b>7</b> spécialistes achats · <b>13</b> pilotes de plateforme · <b>5</b> superviseurs par domaine · <b>1</b> académie — chacun a un nom, un livrable, une responsabilité.</p>
+    <p class="team-sign" data-lang-sec="en" hidden><b>7</b> procurement specialists · <b>13</b> platform pilots · <b>5</b> domain supervisors · <b>1</b> academy — each with a name, a deliverable, an accountability.</p>
+    <div class="ag-grid">
+      <div class="ag-card"><div class="ico">📋</div><h3 data-lang-sec="fr">Blueprint · Cahier des charges</h3><h3 data-lang-sec="en" hidden>Blueprint · Specifications (RFP)</h3><p data-lang-sec="fr">Transforme un besoin flou en consultation structurée : critères pondérés, grille de scoring, prêt à lancer.</p><p data-lang-sec="en" hidden>Turns a vague need into a structured consultation: weighted criteria, scoring grid, ready to launch.</p></div>
+      <div class="ag-card"><div class="ico">⚖️</div><h3 data-lang-sec="fr">Analyse d'offres</h3><h3 data-lang-sec="en" hidden>Verdict · Bid analysis</h3><p data-lang-sec="fr">Compare les réponses fournisseurs à votre grille, détecte les anomalies et rédige le rapport d'analyse.</p><p data-lang-sec="en" hidden>Compares supplier bids against your grid, flags anomalies and writes the analysis report.</p></div>
+      <div class="ag-card"><div class="ico">🧹</div><h3 data-lang-sec="fr">Distiller · Nettoyeur de dépenses</h3><h3 data-lang-sec="en" hidden>Distiller · Spend cleaner</h3><p data-lang-sec="fr">Classe vos dépenses par familles, détecte achats sauvages et doublons, recommande des consolidations.</p><p data-lang-sec="en" hidden>Classifies spend by category, spots maverick buying and duplicates, recommends consolidation.</p></div>
+      <div class="ag-card"><div class="ico">📡</div><h3 data-lang-sec="fr">Sentinel · Veille fournisseurs</h3><h3 data-lang-sec="en" hidden>Sentinel · Supplier watch</h3><p data-lang-sec="fr">Santé financière, actualités, ESG, risques géopolitiques : la fiche complète de votre fournisseur, sourcée.</p><p data-lang-sec="en" hidden>Financial health, news, ESG, geopolitical risk: the full supplier brief, with sources.</p></div>
+      <div class="ag-card"><div class="ico">🤝</div><h3 data-lang-sec="fr">Préparation négociation</h3><h3 data-lang-sec="en" hidden>Leverage · Negotiation prep</h3><p data-lang-sec="fr">Décode la structure de coûts, fixe ouverture/cible/repli et construit votre scénario de séance.</p><p data-lang-sec="en" hidden>Decodes cost structures, sets opening/target/fallback and builds your meeting playbook.</p></div>
+      <div class="ag-card"><div class="ico">🔍</div><h3 data-lang-sec="fr">Bastion · Audit de contrats</h3><h3 data-lang-sec="en" hidden>Bastion · Contract audit</h3><p data-lang-sec="fr">Extrait les clauses clés, signale les absences face au socle standard et les avenants à négocier.</p><p data-lang-sec="en" hidden>Extracts key clauses, flags gaps against your standard and clauses to renegotiate.</p></div>
+      <div class="ag-card"><div class="ico">🌍</div><h3 data-lang-sec="fr">Balance · TCO carbone &amp; CBAM</h3><h3 data-lang-sec="en" hidden>Balance · Carbon &amp; CBAM TCO</h3><p data-lang-sec="fr">Compare des scénarios fournisseurs prix + logistique + carbone, avec sensibilité au prix du carbone.</p><p data-lang-sec="en" hidden>Compares supplier scenarios on price + logistics + carbon, with carbon-price sensitivity.</p></div>
+    </div>
+
+    <p class="ag-sub" data-lang-sec="fr">Les spécialistes qui font tourner la plateforme</p>
+    <p class="ag-sub" data-lang-sec="en" hidden>The specialists that run the platform</p>
+    <div class="ag-grid">
+      <div class="ag-card"><div class="ico">📰</div><h3 data-lang-sec="fr">Éditeur en chef</h3><h3 data-lang-sec="en" hidden>Masthead · Editor-in-chief</h3><p data-lang-sec="fr">Orchestre le cycle hebdomadaire complet : veille, mise à jour, contrôle qualité, publication.</p><p data-lang-sec="en" hidden>Runs the full weekly cycle: watch, update, quality control, publication.</p></div>
+      <div class="ag-card"><div class="ico">✅</div><h3 data-lang-sec="fr">Contrôle qualité</h3><h3 data-lang-sec="en" hidden>Gatekeeper · Quality control</h3><p data-lang-sec="fr">Vérifie chaque chiffre, chaque lien, chaque langue. Publication bloquée si non conforme.</p><p data-lang-sec="en" hidden>Checks every figure, link and language. Publication blocked if anything fails.</p></div>
+      <div class="ag-card"><div class="ico">✉️</div><h3 data-lang-sec="fr">Echo · Newsletter</h3><h3 data-lang-sec="en" hidden>Echo · Newsletter</h3><p data-lang-sec="fr">Transforme l'édition en newsletter prête à envoyer, objet et accroche inclus, en FR et EN.</p><p data-lang-sec="en" hidden>Turns the edition into a ready-to-send newsletter, subject line included, in FR and EN.</p></div>
+      <div class="ag-card"><div class="ico">🔎</div><h3 data-lang-sec="fr">Rédacteur SEO</h3><h3 data-lang-sec="en" hidden>Beacon · SEO writer</h3><p data-lang-sec="fr">Écrit chaque semaine un article de blog optimisé Google pour attirer les acheteurs européens.</p><p data-lang-sec="en" hidden>Writes a weekly Google-optimised blog article to attract European buyers.</p></div>
+      <div class="ag-card"><div class="ico">🌱</div><h3 data-lang-sec="fr">Compass · Croissance &amp; partenariats</h3><h3 data-lang-sec="en" hidden>Compass · Growth &amp; partnerships</h3><p data-lang-sec="fr">Repère communautés, podcasts et événements achats en Europe, et construit les campagnes d'acquisition.</p><p data-lang-sec="en" hidden>Finds procurement communities, podcasts and events across Europe, and builds acquisition campaigns.</p></div>
+      <div class="ag-card"><div class="ico">🔁</div><h3 data-lang-sec="fr">Fidélisation</h3><h3 data-lang-sec="en" hidden>Anchor · Retention</h3><p data-lang-sec="fr">Onboarding des nouveaux lecteurs, réactivation des inactifs, digest personnalisé par profil.</p><p data-lang-sec="en" hidden>Onboards new readers, re-engages inactive ones, sends personalised digests.</p></div>
+      <div class="ag-card"><div class="ico">💬</div><h3 data-lang-sec="fr">Animateur de communauté</h3><h3 data-lang-sec="en" hidden>Agora · Community</h3><p data-lang-sec="fr">Répond aux commentaires, lance les débats et les sondages, entretient l'engagement sur LinkedIn.</p><p data-lang-sec="en" hidden>Replies to comments, launches debates and polls, keeps LinkedIn engagement alive.</p></div>
+      <div class="ag-card"><div class="ico">📊</div><h3 data-lang-sec="fr">Gauge · Mesure &amp; pilotage</h3><h3 data-lang-sec="en" hidden>Gauge · Analytics &amp; steering</h3><p data-lang-sec="fr">Tableau de bord hebdo : trafic réel, funnel visiteurs → abonnés → demandes, alertes aux seuils.</p><p data-lang-sec="en" hidden>Weekly dashboard: real traffic, visitor → subscriber → request funnel, threshold alerts.</p></div>
+      <div class="ag-card"><div class="ico">🎧</div><h3 data-lang-sec="fr">Concierge · Support &amp; prospects</h3><h3 data-lang-sec="en" hidden>Concierge · Support &amp; prospects</h3><p data-lang-sec="fr">Traite chaque demande en FR ou EN sous 24 h ouvrées, qualifie et oriente vers la bonne offre.</p><p data-lang-sec="en" hidden>Handles every request in FR or EN within 24 business hours, qualifies and routes to the right plan.</p></div>
+      <div class="ag-card"><div class="ico">🧭</div><h3 data-lang-sec="fr">Forge · Produit &amp; roadmap</h3><h3 data-lang-sec="en" hidden>Forge · Product &amp; roadmap</h3><p data-lang-sec="fr">Recueille les retours, priorise le backlog et tient le carnet de versions de la plateforme.</p><p data-lang-sec="en" hidden>Collects feedback, prioritises the backlog and keeps the platform's version log.</p></div>
+      <div class="ag-card"><div class="ico">🛡️</div><h3 data-lang-sec="fr">Légal &amp; conformité</h3><h3 data-lang-sec="en" hidden>Shield · Legal &amp; compliance</h3><p data-lang-sec="fr">RGPD, AI Act, mentions légales et CGV : la plateforme applique à elle-même les règles qu'elle vend.</p><p data-lang-sec="en" hidden>GDPR, AI Act, legal notice and terms: the platform applies to itself the rules it sells.</p></div>
+      <div class="ag-card"><div class="ico">⚙️</div><h3 data-lang-sec="fr">Santé technique</h3><h3 data-lang-sec="en" hidden>Watchtower · Technical health</h3><p data-lang-sec="fr">Contrôle chaque publication (pages, liens, JS), surveille les incidents, versionne les releases.</p><p data-lang-sec="en" hidden>Checks every release (pages, links, JS), monitors incidents, tags releases.</p></div>
+      <div class="ag-card"><div class="ico">💶</div><h3 data-lang-sec="fr">Monétisation</h3><h3 data-lang-sec="en" hidden>Yield · Monetisation</h3><p data-lang-sec="fr">Pipeline prospects, pricing, unit economics et rétention — avec des chiffres réels, jamais projetés.</p><p data-lang-sec="en" hidden>Prospect pipeline, pricing, unit economics and retention — real figures, never projections.</p></div>
+      <div class="ag-card"><div class="ico">🎓</div><h3 data-lang-sec="fr">Catalyst · Keystone · Circuit · Anvil · Meridian · Lumen</h3><h3 data-lang-sec="en" hidden>Catalyst · Keystone · Circuit · Anvil · Meridian · Lumen</h3><p data-lang-sec="fr">Un superviseur par domaine d'achat (direct, indirect, CAPEX, tech, transformation) valide chaque livrable contre un socle dédié — et l'Académie (Lumen) entraîne toute l'équipe en continu, à partir des corrections réelles, version par version.</p><p data-lang-sec="en" hidden>One supervisor per procurement domain (direct, indirect, CAPEX, tech, transformation) validates every deliverable against a dedicated baseline — and the Academy (Lumen) continuously trains the whole team from real corrections, version by version.</p></div>
+    </div>
+  </section>
+
+  
+<!-- ==================== OFFRES ==================== -->
+  <section id="offres">
+        <span class="eyebrow"><span data-lang-sec="fr">Tarifs</span><span data-lang-sec="en" hidden>Pricing</span></span>
+    <h2 data-lang-sec="fr">Choisissez votre <span class="hl">formule</span></h2>
+    <h2 data-lang-sec="en" hidden>Choose your <span class="hl">plan</span></h2>
+    <div class="offers">
+      <div class="offer">
+        <h3 data-lang-sec="fr">Veille</h3><h3 data-lang-sec="en" hidden>Watch</h3>
+        <div class="price" data-lang-sec="fr">0 €<small> / pour toujours</small></div>
+        <div class="price" data-lang-sec="en" hidden>€0<small> / forever</small></div>
+        <ul>
+          <li data-lang-sec="fr">La veille hebdomadaire FR/EN, chiffres vérifiés et sourcés</li>
+          <li data-lang-sec="fr">La newsletter et l'article SEO de la semaine</li>
+          <li data-lang-sec="fr">Les outils : calculateur TCO carbone, ROI digitalisation, checklist fournisseur IA</li>
+          <li data-lang-sec="fr">La communauté et le débat hebdomadaire</li>
+          <li data-lang-sec="en" hidden>The weekly FR/EN watch, verified and sourced figures</li>
+          <li data-lang-sec="en" hidden>Weekly newsletter and SEO article</li>
+          <li data-lang-sec="en" hidden>The tools: carbon TCO calculator, digitalisation ROI, AI supplier checklist</li>
+          <li data-lang-sec="en" hidden>Community and weekly debate</li>
+        </ul>
+        <a class="btn-sm share" href="#" data-lang-sec="fr">Rejoindre sur LinkedIn</a>
+        <a class="btn-sm share" href="#" hidden data-lang-sec="en">Join on LinkedIn</a>
+      </div>
+      <div class="offer pro">
+        <span class="badge" data-lang-sec="fr">Recommandé</span>
+        <span class="badge" data-lang-sec="en" hidden>Recommended</span>
+        <h3 data-lang-sec="fr">Acheteur Pro</h3><h3 data-lang-sec="en" hidden>Pro Buyer</h3>
+        <div class="price" data-lang-sec="fr">49 €<small> / mois / acheteur</small></div>
+        <div class="price" data-lang-sec="en" hidden>€49<small> / month / buyer</small></div>
+        <ul>
+          <li data-lang-sec="fr">Les 7 spécialistes achats en illimité : Blueprint, Verdict, Distiller, Sentinel, Leverage, Bastion, Balance</li>
+          <li data-lang-sec="fr">Livrables exportables (cahier des charges, rapport d'analyse, fiche fournisseur…)</li>
+          <li data-lang-sec="fr">Vos grilles et votre socle contractuel mémorisés d'une session à l'autre</li>
+          <li data-lang-sec="fr">Accès anticipé aux nouveaux spécialistes</li>
+          <li data-lang-sec="en" hidden>Unlimited access to the 7 procurement specialists: Blueprint, Verdict, Distiller, Sentinel, Leverage, Bastion, Balance</li>
+          <li data-lang-sec="en" hidden>Exportable deliverables (spec pack, analysis report, supplier brief…)</li>
+          <li data-lang-sec="en" hidden>Your grids and contract baseline remembered across sessions</li>
+          <li data-lang-sec="en" hidden>Early access to new specialists</li>
+        </ul>
+        <a class="btn-sm" href="mailto:contact@procurelab.eu?subject=Acc%C3%A8s%20anticip%C3%A9%20Pro" data-lang-sec="fr">Demander l'accès anticipé</a>
+        <a class="btn-sm" href="mailto:contact@procurelab.eu?subject=Pro%20early%20access" hidden data-lang-sec="en">Request early access</a>
+      </div>
+      <div class="offer">
+        <h3 data-lang-sec="fr">Équipe &amp; Entreprise</h3><h3 data-lang-sec="en" hidden>Team &amp; Enterprise</h3>
+        <div class="price" data-lang-sec="fr">Sur devis</div>
+        <div class="price" data-lang-sec="en" hidden>Custom</div>
+        <ul>
+          <li data-lang-sec="fr">Tout Pro, pour toute la direction achats</li>
+          <li data-lang-sec="fr">Spécialistes dédiés : Masthead, Gatekeeper, Echo, Beacon, Compass, Anchor, Agora, Gauge, Concierge, Forge, Shield, Watchtower, Yield</li>
+          <li data-lang-sec="fr">Intégration à vos données (ERP, e-sourcing) et marque blanche</li>
+          <li data-lang-sec="fr">Accompagnement par un acheteur senior</li>
+          <li data-lang-sec="en" hidden>Everything in Pro, for the whole procurement team</li>
+          <li data-lang-sec="en" hidden>Dedicated specialists: Masthead, Gatekeeper, Echo, Beacon, Compass, Anchor, Agora, Gauge, Concierge, Forge, Shield, Watchtower, Yield</li>
+          <li data-lang-sec="en" hidden>Integration with your data (ERP, e-sourcing) and white labelling</li>
+          <li data-lang-sec="en" hidden>Senior buyer support</li>
+        </ul>
+        <a class="btn-sm" href="mailto:contact@procurelab.eu?subject=Offre%20%C3%89quipe%20%26%20Entreprise" data-lang-sec="fr">Parler à un humain</a>
+        <a class="btn-sm" href="mailto:contact@procurelab.eu?subject=Team%20%26%20Enterprise%20plan" hidden data-lang-sec="en">Talk to a human</a>
+      </div>
+    </div>
+    <p class="sub" style="font-size:.8rem;margin-top:14px;" data-lang-sec="fr">Prix de lancement indicatifs, hors taxes — susceptibles d'évoluer pendant la phase d'accès anticipé.</p>
+    <p class="sub" style="font-size:.8rem;margin-top:14px;" data-lang-sec="en" hidden>Indicative launch prices, excl. VAT — subject to change during the early-access phase.</p>
+  </section>
+
+  
+<!-- ==================== TEMOIGNAGES ==================== -->
+  <section id="temoignages">
+        <span class="eyebrow"><span data-lang-sec="fr">Ils suivent l'édition</span><span data-lang-sec="en" hidden>Readers on the edition</span></span>
+    <h2 data-lang-sec="fr">Ils l'ont <span class="hl">dit</span></h2>
+    <h2 data-lang-sec="en" hidden>In their <span class="hl">own words</span></h2>
+    <div class="voices">
+      <div class="voice">
+        <p>Stop asking for a seat at the table — bring your own table.</p>
+        <div class="who">Ard Verboon <span>CPO, Schneider Electric — <a href="https://procurementmag.com/interviews/the-procurement-interview-ard-verboon" target="_blank" rel="noopener noreferrer">Procurement Magazine</a></span></div>
+      </div>
+      <div class="voice">
+        <p data-lang-v="fr">« En 2026, un CPO se fera — ou se défera — sur une seule capacité : convertir l'incertitude en valeur pilotée, mesurable et rapide. »</p>
+        <p data-lang-v="en" hidden>“In 2026, a CPO will be made — or broken — by one capability: converting uncertainty into governed, measurable value at speed.”</p>
+        <div class="who"><em>Digital Transformation in Procurement</em>, Kogan Page <span><a href="https://cpostrategy.media/blog/2026/05/27/what-will-make-or-break-todays-cpo/" target="_blank" rel="noopener noreferrer">CPOstrategy</a></span></div>
+      </div>
+      <div class="voice">
+        <p data-lang-v2="fr">« Le temps de recoder l'achats, c'est maintenant. » — message entendu par les 2&nbsp;200+ participants de DPW Amsterdam 2026.</p>
+        <p data-lang-v2="en" hidden>“The time to RECODE procurement is now.” — the message heard by the 2,200+ attendees of DPW Amsterdam 2026.</p>
+        <div class="who">Cyril Wasem <span>CPO, The Vita Group — DPW Amsterdam 2026</span></div>
+      </div>
+    </div>
+  </section>
+
+  
+<!-- ==================== COMMUNAUTE ==================== -->
+  <section id="communaute">
+        <span class="eyebrow"><span data-lang-sec="fr">Communauté</span><span data-lang-sec="en" hidden>Community</span></span>
+    <h2 data-lang-sec="fr">Créons la dynamique <span class="hl">ensemble</span></h2>
+    <h2 data-lang-sec="en" hidden>Let's build the momentum <span class="hl">together</span></h2>
+    <div class="community">
+      <div class="c-card">
+        <div class="ico">🗳️</div>
+        <h3 data-lang-sec="fr">Réagissez au débat</h3>
+        <h3 data-lang-sec="en" hidden>Join the debate</h3>
+        <p data-lang-sec="fr">Chaque semaine, une question tranchée. Votre avis en commentaire nourrit la suivante.</p>
+        <p data-lang-sec="en" hidden>Every week, one sharp question. Your comment feeds the next edition.</p>
+        <a class="btn-sm share" href="#" data-lang-sec="fr">Réagir sur LinkedIn</a>
+        <a class="btn-sm share" href="#" hidden data-lang-sec="en">React on LinkedIn</a>
+      </div>
+      <div class="c-card">
+        <div class="ico">📡</div>
+        <h3 data-lang-sec="fr">Suggérez un sujet</h3>
+        <h3 data-lang-sec="en" hidden>Suggest a topic</h3>
+        <p data-lang-sec="fr">Une tendance à décrypter, un signal faible repéré ? Proposez-le pour la prochaine édition.</p>
+        <p data-lang-sec="en" hidden>A trend to decode, a weak signal spotted? Suggest it for the next edition.</p>
+        <a class="btn-sm share" href="#" data-lang-sec="fr">Proposer via LinkedIn</a>
+        <a class="btn-sm share" href="#" hidden data-lang-sec="en">Suggest via LinkedIn</a>
+      </div>
+      <div class="c-card">
+        <div class="ico">🚀</div>
+        <h3 data-lang-sec="fr">Diffusez la veille</h3>
+        <h3 data-lang-sec="en" hidden>Spread the watch</h3>
+        <p data-lang-sec="fr">Cette page est faite pour être partagée : envoyez-la à vos réseaux achats en un clic.</p>
+        <p data-lang-sec="en" hidden>This page is made to be shared: send it to your procurement network in one click.</p>
+        <a class="btn-sm share" href="#" data-lang-sec="fr">Partager la page</a>
+        <a class="btn-sm share" href="#" hidden data-lang-sec="en">Share the page</a>
+      </div>
+      <div class="c-card">
+        <div class="ico">✉️</div>
+        <h3 data-lang-sec="fr">Recevez l'édition chaque jeudi</h3>
+        <h3 data-lang-sec="en" hidden>Get the edition every Thursday</h3>
+        <p data-lang-sec="fr">La newsletter ProcureLab, en FR et EN : les chiffres vérifiés de la semaine, sans bruit. Désinscription en un clic.</p>
+        <p data-lang-sec="en" hidden>The ProcureLab newsletter, FR and EN: the week's verified figures, no noise. Unsubscribe in one click.</p>
+        <form class="nl-form" style="display:flex;gap:8px;margin-top:4px;">
+          <input type="email" name="email" required placeholder="votre@email.fr"
+                 style="flex:1;min-width:0;padding:9px 12px;border:1.5px solid var(--border);border-radius:999px;font:inherit;font-size:.85rem;">
+          <button type="submit" class="btn-sm" style="border:none;cursor:pointer;" data-lang-sec="fr">S'inscrire</button>
+          <button type="submit" class="btn-sm" style="border:none;cursor:pointer;" hidden data-lang-sec="en">Subscribe</button>
+        </form>
+        <p class="nl-ok" hidden style="font-size:.82rem;color:var(--teal-dark);font-weight:700;margin-top:8px;" data-lang-sec="fr">✔ Votre logiciel mail s'ouvre : envoyez le message pré-rempli pour valider l'inscription.</p>
+        <p class="nl-ok" hidden style="font-size:.82rem;color:var(--teal-dark);font-weight:700;margin-top:8px;" data-lang-sec="en">✔ Your mail app opens: send the pre-filled message to confirm your subscription.</p>
+      </div>
+    </div>
+  </section>
+
+  
+<!-- ==================== CHECKLIST ==================== -->
   <section id="checklist">
+        <span class="eyebrow"><span data-lang-sec="fr">Ressource</span><span data-lang-sec="en" hidden>Resource</span></span>
     <h2 data-lang-sec="fr">Checklist : évaluer un fournisseur <span class="hl">d'IA agentique</span></h2>
     <h2 data-lang-sec="en" hidden>Checklist: assess an <span class="hl">agentic AI supplier</span></h2>
     <div class="check-wrap">
@@ -1283,8 +1363,10 @@
     </div>
   </section>
 
-  <!-- ==================== GLOSSAIRE ==================== -->
+  
+<!-- ==================== GLOSSAIRE ==================== -->
   <section id="glossaire">
+        <span class="eyebrow"><span data-lang-sec="fr">Ressource</span><span data-lang-sec="en" hidden>Resource</span></span>
     <h2 data-lang-sec="fr">Le glossaire de <span class="hl">l'acheteur augmenté</span></h2>
     <h2 data-lang-sec="en" hidden>The augmented buyer's <span class="hl">glossary</span></h2>
     <div class="gloss active" data-lang="fr">
@@ -1317,8 +1399,10 @@
     </div>
   </section>
 
-  <!-- ==================== BIBLIOTHEQUE ==================== -->
+  
+<!-- ==================== BIBLIOTHEQUE ==================== -->
   <section id="bibliotheque">
+        <span class="eyebrow"><span data-lang-sec="fr">Aller plus loin</span><span data-lang-sec="en" hidden>Go further</span></span>
     <h2 data-lang-sec="fr">La bibliothèque de <span class="hl">l'acheteur</span></h2>
     <h2 data-lang-sec="en" hidden>The buyer's <span class="hl">library</span></h2>
     <div class="library active" data-lang="fr">
@@ -1341,28 +1425,9 @@
     </div>
   </section>
 
-  <!-- ==================== SOURCES ==================== -->
-  <section id="sources">
-    <details class="sources">
-      <summary>Sources · Sources (10)</summary>
-      <ul>
-        <li><a href="https://www.gep.com/research-reports/the-2026-european-cpo-report" target="_blank" rel="noopener noreferrer">GEP — The 2026 European CPO Report</a></li>
-        <li><a href="https://www.integritynext.com/resources/blog/article/supply-chain-risk-management-in-europe-insights-from-the-2026-risk-resilience-study" target="_blank" rel="noopener noreferrer">IntegrityNext — Supply Chain Risk &amp; Resilience Study 2026</a></li>
-        <li><a href="https://keystoneprocurement.eu/procurement-in-2026-from-ai-experimentation-to-selective-industrialisation-in-private-sector-practice/" target="_blank" rel="noopener noreferrer">Keystone Procurement — Procurement in 2026</a></li>
-        <li><a href="https://www.oliverwyman.com/our-expertise/insights/2026/feb/eu-supply-chain-tech-report-2026-ai-startups.html" target="_blank" rel="noopener noreferrer">Oliver Wyman — EU Supply Chain Tech Report 2026</a></li>
-        <li><a href="https://www.francesupplychain.org/france-supply-chain-et-citwell-devoilent-leur-etude-sur-la-resilience-2026-52-des-entreprises-placent-la-geopolitique-en-tete-de-leurs-risques-supply-chain" target="_blank" rel="noopener noreferrer">France Supply Chain / Citwell — Baromètre 2026</a></li>
-        <li><a href="https://provigis.com/blog/conformite/tendances-achats-2026/" target="_blank" rel="noopener noreferrer">Provigis — Tendances achats 2026</a></li>
-        <li><a href="https://www.corcentric.com/fr/blog/ia-achats/" target="_blank" rel="noopener noreferrer">Corcentric — IA &amp; Achats 2026</a></li>
-        <li><a href="https://artofprocurement.com/blog/state-of-ai-in-procurement/" target="_blank" rel="noopener noreferrer">Art of Procurement — State of AI 2026</a></li>
-        <li><a href="https://cpostrategy.media/blog/2026/05/27/what-will-make-or-break-todays-cpo/" target="_blank" rel="noopener noreferrer">CPOstrategy — What will make or break today's CPO?</a></li>
-        <li><a href="https://procurementmag.com/interviews/the-procurement-interview-ard-verboon" target="_blank" rel="noopener noreferrer">Procurement Magazine — Interview Ard Verboon</a></li>
-      </ul>
-    </details>
-  </section>
-
-</main>
-
+  
 <section id="donnees">
+        <span class="eyebrow"><span data-lang-sec="fr">Transparence</span><span data-lang-sec="en" hidden>Transparency</span></span>
     <h2 data-lang-sec="fr">Vos données : <span class="hl">où elles vivent, comment elles sont traitées</span></h2>
     <h2 data-lang-sec="en" hidden>Your data: <span class="hl">where it lives, how it is processed</span></h2>
     <p class="sub" data-lang-sec="fr">Transparence totale, par construction : la plateforme ne possède pas vos données, parce qu'elle ne les collecte pas.</p>
@@ -1389,7 +1454,30 @@
     </div>
   </section>
 
-  <footer class="site">
+
+<!-- ==================== SOURCES ==================== -->
+  <section id="sources">
+    <details class="sources">
+      <summary>Sources · Sources (10)</summary>
+      <ul>
+        <li><a href="https://www.gep.com/research-reports/the-2026-european-cpo-report" target="_blank" rel="noopener noreferrer">GEP — The 2026 European CPO Report</a></li>
+        <li><a href="https://www.integritynext.com/resources/blog/article/supply-chain-risk-management-in-europe-insights-from-the-2026-risk-resilience-study" target="_blank" rel="noopener noreferrer">IntegrityNext — Supply Chain Risk &amp; Resilience Study 2026</a></li>
+        <li><a href="https://keystoneprocurement.eu/procurement-in-2026-from-ai-experimentation-to-selective-industrialisation-in-private-sector-practice/" target="_blank" rel="noopener noreferrer">Keystone Procurement — Procurement in 2026</a></li>
+        <li><a href="https://www.oliverwyman.com/our-expertise/insights/2026/feb/eu-supply-chain-tech-report-2026-ai-startups.html" target="_blank" rel="noopener noreferrer">Oliver Wyman — EU Supply Chain Tech Report 2026</a></li>
+        <li><a href="https://www.francesupplychain.org/france-supply-chain-et-citwell-devoilent-leur-etude-sur-la-resilience-2026-52-des-entreprises-placent-la-geopolitique-en-tete-de-leurs-risques-supply-chain" target="_blank" rel="noopener noreferrer">France Supply Chain / Citwell — Baromètre 2026</a></li>
+        <li><a href="https://provigis.com/blog/conformite/tendances-achats-2026/" target="_blank" rel="noopener noreferrer">Provigis — Tendances achats 2026</a></li>
+        <li><a href="https://www.corcentric.com/fr/blog/ia-achats/" target="_blank" rel="noopener noreferrer">Corcentric — IA &amp; Achats 2026</a></li>
+        <li><a href="https://artofprocurement.com/blog/state-of-ai-in-procurement/" target="_blank" rel="noopener noreferrer">Art of Procurement — State of AI 2026</a></li>
+        <li><a href="https://cpostrategy.media/blog/2026/05/27/what-will-make-or-break-todays-cpo/" target="_blank" rel="noopener noreferrer">CPOstrategy — What will make or break today's CPO?</a></li>
+        <li><a href="https://procurementmag.com/interviews/the-procurement-interview-ard-verboon" target="_blank" rel="noopener noreferrer">Procurement Magazine — Interview Ard Verboon</a></li>
+      </ul>
+    </details>
+  </section>
+
+
+</main>
+
+<footer class="site">
   <div class="wrap">
     <p data-lang-f="fr">ProcureLab — le laboratoire des achats. La veille hebdomadaire de la transformation achats en Europe, maintenue par l’équipe du Lab. Dernière actualisation : <strong>10 décembre 2026</strong>.</p>
     <p data-lang-f="en" hidden>ProcureLab — the procurement lab. The weekly watch on procurement transformation across Europe, maintained by the Lab team. Last update: <strong>10 December 2026</strong>.</p>

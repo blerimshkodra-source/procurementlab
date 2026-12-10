@@ -368,3 +368,13 @@
         input.value = ''; ask(q);
       });
     })();
+
+    // ---------- BARRE DE PROGRESSION DE LECTURE ----------
+    var progress = document.getElementById('progress');
+    if (progress) {
+      window.addEventListener('scroll', function () {
+        var h = document.documentElement;
+        var p = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
+        progress.style.width = (p * 100).toFixed(2) + '%';
+      }, { passive: true });
+    }
