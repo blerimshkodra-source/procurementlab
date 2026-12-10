@@ -290,12 +290,13 @@
         { k: /(chiffre|statistique|donn[ée]e de march[ée]|source)/i, a: 'Les <a href="#chiffres">chiffres de la semaine</a> sont repris tels quels d\u2019études publiées, avec le lien vers chaque source. Aucun chiffre inventé, aucune agrégation.' },
         { k: /(domaine|transformation|capex|digital|direct|indirect)/i, a: 'La plateforme couvre <a href="#domaines">5 domaines</a> : transformation achats, CAPEX, digitalisation, achats directs et indirects — chacun avec ses onglets dédiés.' },
         { k: /[ée]quipe|sp[ée]cialiste|blueprint|verdict|distiller|sentinel|masthead|gatekeeper|echo|beacon|compass|anchor|agora|gauge|concierge|forge|shield|watchtower|yield|catalyst|keystone|circuit|anvil|meridian|lumen/i, a: 'Découvrez <a href="#agents">l\u2019équipe du Lab</a> : 7 spécialistes achats, 5 superviseurs par domaine et l\u2019Académie (Lumen). Chacun a un nom et un livrable.' },
-        { k: /(prix|tarif|offre|abonnement|pro|entreprise|gratuit)/i, a: 'Trois <a href="#offres">offres</a> : la veille gratuite, l\u2019offre Pro à 49 €/mois/acheteur (spécialistes illimités, grilles mémorisées) et l\u2019offre Équipe &amp; Entreprise.' },
+        { k: /(prix|tarif|offre|abonnement|pro|entreprise|gratuit)/i, a: 'Pas d\u2019abonnement ici : <a href="#offres">payez à l\u2019usage</a>. 1 crédit = 1 livrable d\u2019un spécialiste. Pack Starter : 30 crédits à 29 € HT, valables 12 mois, changeables à tout moment. Les outils restent gratuits.' },
         { k: /(newsletter|email|abonn|r[ée]cevoir)/i, a: 'Recevez l\u2019édition chaque jeudi : <a href="#communaute">inscription à la newsletter</a> en un clic, FR et EN.' },
         { k: /(donn[ée]e|confidentialit|rgpd|gdpr|stock|cookie|traceur|s[ée]curit|rgpd)/i, a: 'Tout est expliqué dans <a href="#donnees">Vos données</a> : stockage local dans votre navigateur, traitement 100 % local, aucun cookie ni traceur, statistiques d\u2019audience agrégées uniquement.' },
         { k: /(blog|article|guide)/i, a: 'Le <a href="blog/ia-achats-2026-europe.html">blog</a> publie un article de fond chaque semaine, optimisé pour la recherche et sourcé.' },
         { k: /(checklist|fournisseur ia|ia agentique|gouvernance)/i, a: 'La <a href="#checklist">checklist d\u2019évaluation d\u2019un fournisseur d\u2019IA agentique</a> couvre gouvernance, traçabilité et cadre de délégation. Elle reste dans votre navigateur.' },
         { k: /(communaut[ée]|linkedin|d[ée]bat|partager)/i, a: 'Réagissez au <a href="#debat">débat de la semaine</a>, rejoignez la <a href="#communaute">communauté</a> et partagez l\u2019édition sur LinkedIn en un clic.' },
+        { k: /(dashboard|tableau de bord|utilisation|suivi|usage|cr[ée]dit)/i, a: fr0() ? 'Votre <a href="#dashboard">tableau de bord</a> compte chaque action en temps réel — localement, dans votre navigateur.' : 'Your <a href="#dashboard">dashboard</a> counts every action in real time — locally, in your browser.' },
         { k: /(contact|aide|support|question)/i, a: 'Une question précise ? <a href="mailto:contact@procurelab.eu">contact@procurelab.eu</a> — réponse en FR ou EN sous 24 h ouvrées.' }
       ],
       en: [
@@ -306,7 +307,7 @@
         { k: /(figure|statistic|market data|source)/i, a: 'The <a href="#chiffres">week\u2019s figures</a> are taken as published, with a link to every source. No invented numbers, no aggregation.' },
         { k: /(domain|transformation|capex|digital|direct|indirect)/i, a: 'The platform covers <a href="#domaines">5 domains</a>: procurement transformation, CAPEX, digitalisation, direct and indirect procurement — each with its own tabs.' },
         { k: /team|specialist|blueprint|verdict|distiller|sentinel|masthead|gatekeeper|echo|beacon|compass|anchor|agora|gauge|concierge|forge|shield|watchtower|yield|catalyst|keystone|circuit|anvil|meridian|lumen/i, a: 'Meet <a href="#agents">the Lab team</a>: 7 procurement specialists, 5 domain supervisors and the Academy (Lumen). Each has a name and a deliverable.' },
-        { k: /(price|pricing|plan|subscription|pro|enterprise|free)/i, a: 'Three <a href="#offres">plans</a>: the free watch, Pro at €49/month/buyer (unlimited specialists, saved grids) and Team &amp; Enterprise.' },
+        { k: /(price|pricing|plan|subscription|pro|enterprise|free)/i, a: 'No subscription here: <a href="#offres">pay as you go</a>. 1 credit = 1 specialist deliverable. Starter pack: 30 credits for €29 excl. VAT, valid 12 months, switchable anytime. The tools stay free.' },
         { k: /(newsletter|email|subscri|receive)/i, a: 'Get the edition every Thursday: <a href="#communaute">one-click newsletter signup</a>, FR and EN.' },
         { k: /(data|privacy|gdpr|storage|cookie|tracker|securit)/i, a: 'Everything is explained in <a href="#donnees">Your data</a>: local browser storage, 100% local processing, no cookies or trackers, aggregated audience stats only.' },
         { k: /(blog|article|guide)/i, a: 'The <a href="blog/ia-achats-2026-europe.html">blog</a> publishes an in-depth article every week, search-optimised and sourced.' },
@@ -315,6 +316,7 @@
         { k: /(contact|help|support|question)/i, a: 'A specific question? <a href="mailto:contact@procurelab.eu">contact@procurelab.eu</a> — answered in FR or EN within 24 business hours.' }
       ]
     };
+    function fr0() { return document.documentElement.lang !== 'en'; }
     var SCOUT_CHIPS = {
       fr: ['Outils', 'Tarifs', 'Vos données', 'L\u2019équipe'],
       en: ['Tools', 'Pricing', 'Your data', 'The team']
@@ -390,7 +392,7 @@
                    'Exigence d\u2019émissions intégrée quand le besoin relève du CBAM.'],
           sources: 'Directive marchés publics 2014/24/UE (art. 69 pour les offres anormalement basses) · RGPD art. 28 · Règlement CBAM 2023/956 · AI Act 2024/1689.',
           output: 'Un cahier des charges structuré + une grille de scoring pondérée, prêts à lancer en consultation.',
-          avail: 'Inclus dans l\u2019offre Pro' },
+          avail: 'Par crédits — dès le pack Starter (29 € HT)' },
         en: { name: 'Blueprint', role: 'Specifications (RFP)',
           input: 'Your need, even vague: one sentence, an existing spec, or a list of constraints.',
           method: ['Weighted criteria: the sum of weights is checked to equal 100%, otherwise Blueprint refuses to deliver.',
@@ -399,7 +401,7 @@
                    'Emissions requirement built in when the need falls under CBAM.'],
           sources: 'Public procurement directive 2014/24/EU (art. 69 on abnormally low tenders) · GDPR art. 28 · CBAM regulation 2023/956 · AI Act 2024/1689.',
           output: 'A structured specification pack + a weighted scoring grid, ready to launch your consultation.',
-          avail: 'Included in the Pro plan' } },
+          avail: 'By credits — from the Starter pack (€29 excl. VAT)' } },
       verdict: {
         ico: '\u2696\uFE0F', fr: { name: 'Verdict', role: 'Analyse d\u2019offres',
           input: 'Les réponses fournisseurs + votre grille Blueprint (pondérations et échelle).',
@@ -409,7 +411,7 @@
                    'Détection des offres anormalement basses et des offres déséquilibrées.'],
           sources: 'Directive 2014/24/UE, art. 69 (offres anormalement basses) · méthode de scoring de votre grille.',
           output: 'Matrice notée + rapport d\u2019analyse prêt à présenter en comité d\u2019attribution.',
-          avail: 'Inclus dans l\u2019offre Pro' },
+          avail: 'Par crédits — dès le pack Starter (29 € HT)' },
         en: { name: 'Verdict', role: 'Bid analysis',
           input: 'Supplier responses + your Blueprint grid (weights and scale).',
           method: ['Score = sum of (rating × weight) per criterion — transparent, reproducible maths.',
@@ -418,7 +420,7 @@
                    'Detection of abnormally low and unbalanced bids.'],
           sources: 'Directive 2014/24/EU art. 69 (abnormally low tenders) · the scoring method of your grid.',
           output: 'A scored matrix + analysis report ready for your award committee.',
-          avail: 'Included in the Pro plan' } },
+          avail: 'By credits — from the Starter pack (€29 excl. VAT)' } },
       distiller: {
         ico: '🧹', fr: { name: 'Distiller', role: 'Nettoyeur de dépenses',
           input: 'Un export de vos données de dépenses (CSV, Excel) — traité localement, jamais envoyé.',
@@ -429,7 +431,7 @@
                    'Exposition CBAM : importations concernées selon l\u2019annexe I du règlement.'],
           sources: 'Directive 2011/7/UE (délais de paiement) + plafonds nationaux FR/DE/ES/IT/BE/NL/PL/UK/CH · Règlement CBAM 2023/956, annexe I.',
           output: 'CSV classé + rapport d\u2019anomalies avec recommandations de consolidation.',
-          avail: 'Inclus dans l\u2019offre Pro' },
+          avail: 'Par crédits — dès le pack Starter (29 € HT)' },
         en: { name: 'Distiller', role: 'Spend cleaner',
           input: 'An export of your spend data (CSV, Excel) — processed locally, never sent.',
           method: ['Category classification and duplicate detection.',
@@ -439,7 +441,7 @@
                    'CBAM exposure: in-scope imports per the regulation\u2019s Annex I.'],
           sources: 'Directive 2011/7/EU (late payment) + national caps FR/DE/ES/IT/BE/NL/PL/UK/CH · CBAM regulation 2023/956, Annex I.',
           output: 'A classified CSV + anomaly report with consolidation recommendations.',
-          avail: 'Included in the Pro plan' } },
+          avail: 'By credits — from the Starter pack (€29 excl. VAT)' } },
       sentinel: {
         ico: '📡', fr: { name: 'Sentinel', role: 'Veille fournisseurs',
           input: 'Le nom d\u2019un fournisseur critique — Sentinel construit sa fiche complète.',
@@ -449,7 +451,7 @@
                    'Règle d\u2019or : ce qui n\u2019est pas confirmé est marqué « à confirmer », jamais présenté comme un fait.'],
           sources: 'Registres officiels nationaux · sanctions UE (EUR-Lex) · presse et sources citées article par article.',
           output: 'Une fiche de veille sourcée, prête pour votre revue fournisseurs.',
-          avail: 'Inclus dans l\u2019offre Pro' },
+          avail: 'Par crédits — dès le pack Starter (29 € HT)' },
         en: { name: 'Sentinel', role: 'Supplier watch',
           input: 'The name of a critical supplier — Sentinel builds the full brief.',
           method: ['Financial health: official registries per country (Infogreffe, Handelsregister, Companies House, KVK…).',
@@ -458,7 +460,7 @@
                    'Golden rule: anything unconfirmed is marked "to be confirmed", never presented as fact.'],
           sources: 'National official registries · EU sanctions (EUR-Lex) · press and sources cited item by item.',
           output: 'A sourced supplier brief, ready for your supplier review.',
-          avail: 'Included in the Pro plan' } },
+          avail: 'By credits — from the Starter pack (€29 excl. VAT)' } },
       leverage: {
         ico: '\U0001F91D', fr: { name: 'Leverage', role: 'Préparation de négociation',
           input: 'La dépense annuelle, votre objectif de gain, le coût de votre alternative (BATNA), vos délais de paiement.',
@@ -469,7 +471,7 @@
                    'L\u2019outil gratuit de la page applique exactement ces formules — testez-le.'],
           sources: 'Directive 2011/7/UE (60 j B2B max, intérêts BCE + 8 pts, indemnité 40 €) + spécificités nationales · WACC à votre taux.',
           output: 'Plan de négociation : ouverture, cible, repli, plafond BATNA + mémo 1 page et argumentaire de séance.',
-          avail: 'Inclus dans l\u2019offre Pro — outil de calcul gratuit sur la page' },
+          avail: 'Par crédits — calculateur gratuit sur la page' },
         en: { name: 'Leverage', role: 'Negotiation prep',
           input: 'Annual spend, your savings target, the cost of your alternative (BATNA), your payment terms.',
           method: ['ZOPA: anchor = target × 1.8 · fallback = target × 0.6 · ceiling = spend − alternative cost.',
@@ -479,7 +481,7 @@
                    'The free tool on this page applies exactly these formulas — try it.'],
           sources: 'Directive 2011/7/EU (60-day B2B cap, ECB + 8 pts interest, €40 fee) + national specifics · WACC at your rate.',
           output: 'Negotiation plan: opening, target, fallback, BATNA ceiling + 1-page memo and meeting playbook.',
-          avail: 'Included in the Pro plan — free calculator on the page' } },
+          avail: 'By credits — free calculator on the page' } },
       bastion: {
         ico: '\U0001F50D', fr: { name: 'Bastion', role: 'Audit de contrats',
           input: 'Le texte de votre contrat — collé dans l\u2019outil ou l\u2019offre Pro. Rien ne quitte votre machine.',
@@ -489,7 +491,7 @@
                    'Score calculé par famille — pas d\u2019interprétation libre.'],
           sources: 'Dir. 2011/7/UE + caps nationaux · RGPD art. 28 · CSRD 2022/2464 · CSDDD 2024/1760 · CBAM 2023/956 · AI Act 2024/1689 · CISG · Convention de New York 1958 · Incoterms 2020.',
           output: 'Rapport d\u2019audit : clauses OK / à risque / manquantes, avec références légales et avenants à négocier.',
-          avail: 'Outil d\u2019audit gratuit sur la page — version Pro avec votre socle mémorisé' },
+          avail: 'Audit gratuit sur la page — version crédits avec votre socle mémorisé' },
         en: { name: 'Bastion', role: 'Contract audit',
           input: 'Your contract text — pasted into the tool or in the Pro plan. Nothing leaves your machine.',
           method: ['A 14-clause baseline checked against your text: price & revision, term & renewal, termination, SLAs, warranties, liability, confidentiality, GDPR, IP, subcontracting, force majeure, ESG, governing law, payment.',
@@ -498,7 +500,7 @@
                    'Score computed per family — no free interpretation.'],
           sources: 'Dir. 2011/7/EU + national caps · GDPR art. 28 · CSRD 2022/2464 · CSDDD 2024/1760 · CBAM 2023/956 · AI Act 2024/1689 · CISG · New York Convention 1958 · Incoterms 2020.',
           output: 'Audit report: OK / at-risk / missing clauses, with legal references and clauses to renegotiate.',
-          avail: 'Free audit tool on the page — Pro version with your saved baseline' } },
+          avail: 'Free audit tool on the page — credits version with your saved baseline' } },
       balance: {
         ico: '🌍', fr: { name: 'Balance', role: 'TCO carbone & CBAM',
           input: 'Deux scénarios fournisseurs : prix unitaire, logistique, émissions (à obtenir de vos fournisseurs — c\u2019est l\u2019exigence CBAM).',
@@ -508,7 +510,7 @@
                    'Actualisation financière au WACC pour les engagements pluriannuels.'],
           sources: 'Règlement CBAM 2023/956 (en vigueur 1er janvier 2026) · prix EU ETS de référence · Incoterms 2020 pour la composante logistique.',
           output: 'Note comparative : fournisseur le moins cher en coût total carbone inclus, avec sensibilité.',
-          avail: 'Outil gratuit sur la page — version Pro avec historique de vos comparaisons' },
+          avail: 'Outil gratuit sur la page — version crédits avec historique' },
         en: { name: 'Balance', role: 'Carbon & CBAM TCO',
           input: 'Two supplier scenarios: unit price, logistics, emissions (to obtain from suppliers — exactly what CBAM requires).',
           method: ['TCO = (unit price + logistics + emissions × carbon price) × volume, per supplier.',
@@ -517,7 +519,7 @@
                    'Financial discounting at your WACC for multi-year commitments.'],
           sources: 'CBAM regulation 2023/956 (in force 1 January 2026) · EU ETS reference price · Incoterms 2020 for the logistics component.',
           output: 'Comparison note: the cheapest supplier on total cost including carbon, with sensitivity.',
-          avail: 'Free tool on the page — Pro version with your comparison history' } }
+          avail: 'Free tool on the page — credits version with history' } }
     };
     (function () {
       var overlay = document.getElementById('specOverlay');
@@ -536,8 +538,12 @@
           + L.method.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>'
           + '<h5>' + (fr() ? 'Ses sources' : 'Its sources') + '</h5><p>' + esc(L.sources) + '</p>'
           + '<h5>' + (fr() ? 'Livrable' : 'Deliverable') + '</h5><p>' + esc(L.output) + '</p>'
-          + '<span class="spec-tag">' + esc(L.avail) + '</span>';
+          + '<span class="spec-tag">' + esc(L.avail) + '</span>'
+          + '<div class="spec-demo-row"><button type="button" class="spec-demo" data-demo="' + key + '">'
+          + (fr() ? '\u25B6 Essayer avec un exemple' : '\u25B6 Try a worked example') + '</button></div>'
+          + '<div class="spec-demo-out" id="specDemoOut" hidden></div>';
         body.innerHTML = h;
+        track('fiches', L.name);
         body.scrollTop = 0;
         overlay.hidden = false;
         document.getElementById('specClose').focus();
@@ -554,3 +560,225 @@
       overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !overlay.hidden) close(); });
     })();
+
+    // ---------- SUIVI D'UTILISATION LOCAL + DASHBOARD ----------
+    var UKEY = 'procurelab-usage';
+    var TRACK_LABELS = {
+      tco:  { fr: 'Simulation TCO carbone (Balance)', en: 'Carbon TCO run (Balance)' },
+      roi:  { fr: 'Calcul de ROI', en: 'ROI calculation' },
+      audit:{ fr: 'Audit de contrats (Bastion)', en: 'Contract audit (Bastion)' },
+      nego: { fr: 'Plan de négociation (Leverage)', en: 'Negotiation plan (Leverage)' },
+      fiches:{ fr: 'Fiche de spécialiste consultée', en: 'Specialist card opened' },
+      demos:{ fr: 'Exemple testé', en: 'Example tried' },
+      checklist: { fr: 'Checklist remplie', en: 'Checklist used' }
+    };
+    function track(kind, label) {
+      var u;
+      try { u = JSON.parse(localStorage.getItem(UKEY) || '{}'); } catch (e) { u = {}; }
+      if (!u.counters) u.counters = {};
+      if (!u.log) u.log = [];
+      u.counters[kind] = (u.counters[kind] || 0) + 1;
+      u.log.unshift({ t: Date.now(), label: label || (TRACK_LABELS[kind] ? (fr0() ? TRACK_LABELS[kind].fr : TRACK_LABELS[kind].en) : kind) });
+      u.log = u.log.slice(0, 8);
+      try { localStorage.setItem(UKEY, JSON.stringify(u)); } catch (e) {}
+      refreshDash();
+    }
+    function refreshDash() {
+      var u;
+      try { u = JSON.parse(localStorage.getItem(UKEY) || '{}'); } catch (e) { u = {}; }
+      var c = u.counters || {};
+      ['audit','nego','tco','roi','fiches','demos'].forEach(function (k) {
+        var el = document.getElementById('d-' + k);
+        if (el) el.textContent = c[k] || 0;
+      });
+      var log = document.getElementById('d-log');
+      if (log) {
+        log.innerHTML = '';
+        var items = u.log || [];
+        if (!items.length) {
+          var li = document.createElement('li');
+          li.className = 'empty';
+          li.textContent = fr0() ? 'Aucune action encore — vos actions apparaîtront ici.' : 'No actions yet — your activity will appear here.';
+          log.appendChild(li);
+        } else {
+          items.forEach(function (it) {
+            var li = document.createElement('li');
+            var t = document.createElement('span'); t.className = 't';
+            t.textContent = new Date(it.t).toLocaleTimeString(fr0() ? 'fr-FR' : 'en-GB', { hour: '2-digit', minute: '2-digit' });
+            var l = document.createElement('span'); l.textContent = it.label;
+            li.appendChild(t); li.appendChild(l); log.appendChild(li);
+          });
+        }
+      }
+    }
+    (function () {
+      ['tco','roi','audit','nego'].forEach(function (t) {
+        document.querySelectorAll('form.' + t).forEach(function (f) {
+          var timer = null;
+          f.addEventListener('input', function () {
+            clearTimeout(timer);
+            timer = setTimeout(function () { track(t); }, 1500);
+          });
+        });
+      });
+      document.querySelectorAll('.check-wrap input[type="checkbox"]').forEach(function (b) {
+        b.addEventListener('change', function () { track('checklist'); });
+      });
+      var rbs = document.querySelectorAll('#d-reset');
+      rbs.forEach(function (r) {
+        r.addEventListener('click', function () {
+          try { localStorage.removeItem(UKEY); } catch (e) {}
+          refreshDash();
+        });
+      });
+      refreshDash();
+    })();
+
+    // ---------- DEMOS PAR SPÉCIALISTE ----------
+    var DEMOS = {
+      blueprint: function (out, fr) {
+        var rows = [
+          ['Prix & TCO carbone', '25 %'], ['Sécurité & RGPD art. 28 (MDM, données des utilisateurs)', '15 %'],
+          ['Carbone & CBAM (émissions déclarées)', '15 %'], ['Garantie & SLA (3 ans, pièces, délais)', '15 %'],
+          ['Délais & logistique (livraison échelonnée 3 sites)', '10 %'], ['ESG & CSRD (chaîne de production)', '10 %'],
+          ['Service & support (formation, hotline)', '10 %']
+        ];
+        out.innerHTML = '<p><b>' + (fr ? 'Besoin exemple :' : 'Sample need:') + '</b> ' +
+          (fr ? '200 ordinateurs portables, 3 sites, MDM (données personnelles), engagement 3 ans.'
+              : '200 laptops, 3 sites, MDM (personal data), 3-year commitment.') + '</p>'
+          + '<table><tr><th>' + (fr ? 'Critère' : 'Criterion') + '</th><th>' + (fr ? 'Pondération' : 'Weight') + '</th></tr>'
+          + rows.map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }).join('')
+          + '</table>'
+          + '<p class="ok">✓ ' + (fr ? 'Somme des pondérations = 100 % — Blueprint livre.'
+              : 'Weights sum to 100% — Blueprint delivers.') + '</p>'
+          + '<p>' + (fr ? 'Chaque critère est noté de 0 à 4 avec descripteurs : ex. « Garantie » — 0 : 1 an · 2 : 3 ans pièces · 4 : 3 ans pièces + main-d\u2019œuvre + sur site.'
+              : 'Each criterion is scored 0-4 with descriptors: e.g. "Warranty" — 0: 1 yr · 2: 3-yr parts · 4: 3-yr parts + labour + on-site.') + '</p>';
+      },
+      verdict: function (out, fr) {
+        var w = [0.40, 0.30, 0.15, 0.15];
+        var bids = [
+          ['A', [3, 4, 3, 3]], ['B', [4, 3, 2, 2]], ['C', [2, 4, 4, 4]]
+        ];
+        var heads = (fr ? ['Critère', 'Poids', 'A', 'B', 'C'] : ['Criterion', 'Weight', 'A', 'B', 'C']);
+        var names = (fr ? ['Prix', 'Qualité', 'Délai', 'ESG'] : ['Price', 'Quality', 'Lead time', 'ESG']);
+        var h = '<table><tr>' + heads.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr>';
+        names.forEach(function (n, i) {
+          h += '<tr><td>' + n + '</td><td>' + Math.round(w[i] * 100) + ' %</td>'
+            + bids.map(function (b) { return '<td>' + b[1][i] + '</td>'; }).join('') + '</tr>';
+        });
+        h += '</table>';
+        var scores = bids.map(function (b) {
+          return b[0] + ' = ' + b[1].map(function (n, i) { return n + '×' + w[i]; }).join(' + ') + ' = '
+            + (b[1].reduce(function (s, n, i) { return s + n * w[i]; }, 0)).toFixed(2);
+        }).join(' · ');
+        out.innerHTML = '<p><b>' + (fr ? 'Exemple :' : 'Example:') + '</b> ' +
+          (fr ? '3 offres notées sur votre grille (0-4).' : '3 bids scored on your grid (0-4).') + '</p>' + h
+          + '<p>' + scores + '</p>'
+          + '<p class="win">🏆 ' + (fr ? 'Verdict : Fournisseur A (3,30) — pas le moins cher, mais le meilleur équilibre. C (3,20) meilleur sur la qualité/délai : levier de contre-négociation avec A.'
+              : 'Verdict: Supplier A (3.30) — not the cheapest, but the best balance. C (3.20) stronger on quality/lead time: your counter-leverage with A.') + '</p>';
+      },
+      distiller: function (out, fr) {
+        var rows = [
+          ['Fournisseur X —licence SaaS', '12 400 €', (fr ? 'Logiciels' : 'Software'), ''],
+          ['Fournisseur X — licence SaaS', '12 400 €', (fr ? 'Logiciels' : 'Software'), '⚠️ ' + (fr ? 'doublon' : 'duplicate')],
+          ['Amazon Business', '2 180 €', (fr ? 'Divers' : 'Misc'), '🛑 ' + (fr ? 'hors contrat (achat sauvage)' : 'off-contract (maverick)')],
+          ['Fournisseur Y — maintenance', '48 000 €', (fr ? 'Maintenance' : 'Maintenance'), ''],
+          ['Fournisseur Z — transport', '31 200 €', (fr ? 'Logistique' : 'Logistics'), ''],
+          ['Fournisseur W — import hors UE', '96 500 €', (fr ? 'Import' : 'Import'), '⚠️ CBAM']
+        ];
+        out.innerHTML = '<p><b>' + (fr ? 'Exemple :' : 'Example:') + '</b> ' +
+          (fr ? '6 lignes de dépenses sur un trimestre.' : '6 spend lines over one quarter.') + '</p>'
+          + '<table><tr><th>' + (fr ? 'Dépense' : 'Spend') + '</th><th>' + (fr ? 'Montant' : 'Amount') + '</th><th>' + (fr ? 'Famille' : 'Family') + '</th><th>' + (fr ? 'Signal' : 'Flag') + '</th></tr>'
+          + rows.map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td></tr>'; }).join('')
+          + '</table>'
+          + '<p class="alert">🛑 ' + (fr ? 'Achat sauvage détecté : 2 180 € hors contrat.'
+              : 'Maverick spend detected: €2,180 off-contract.') + ' '
+          + '<span class="alert">⚠️ ' + (fr ? 'DPO trimestre = 68 j &gt; plafond légal 60 j (dir. 2011/7/UE).' : 'Quarterly DPO = 68 days &gt; 60-day legal cap (dir. 2011/7/EU).') + '</span> '
+          + '<span>⚠️ ' + (fr ? 'Import hors UE : exposition CBAM à chiffrer (annexe I, règl. 2023/956).' : 'Non-EU import: CBAM exposure to quantify (Annex I, reg. 2023/956).') + '</span></p>'
+          + '<p class="ok">💡 ' + (fr ? 'Recommandation : consolider les 2 licences X en un seul contrat — levier de renégociation immédiat.'
+              : 'Recommendation: consolidate the 2 X licences into one contract — immediate renegotiation leverage.') + '</p>';
+      },
+      sentinel: function (out, fr) {
+        out.innerHTML = '<p><b>' + (fr ? 'Exemple de fiche :' : 'Sample brief:') + '</b> Fournisseur Y GmbH</p>'
+          + '<ul>'
+          + '<li>✓ ' + (fr ? 'Registre : Handelsregister — capital social et mandataires confirmés (source officielle).'
+              : 'Registry: Handelsregister — share capital and directors confirmed (official source).') + '</li>'
+          + '<li>✓ ' + (fr ? 'Sanctions UE : aucune correspondance sur les listes officielles.'
+              : 'EU sanctions: no match on official lists.') + '</li>'
+          + '<li>✓ ' + (fr ? 'Presse : extension d\u2019usine annoncée en Pologne (source datée et liée).'
+              : 'Press: factory expansion announced in Poland (dated, linked source).') + '</li>'
+          + '<li>⚠️ ' + (fr ? 'Risque géopolitique : dépendance à un sous-traitant asiatique — <i>à confirmer</i> avec le fournisseur.'
+              : 'Geopolitical risk: reliance on one Asian subcontractor — <i>to be confirmed</i> with the supplier.') + '</li>'
+          + '</ul>'
+          + '<p>' + (fr ? 'Règle Sentinel : chaque fait est daté et lié à sa source ; ce qui n\u2019est pas confirmé est marqué « à confirmer », jamais présenté comme un fait.'
+              : 'Sentinel\u2019s rule: every fact is dated and linked to its source; anything unconfirmed is marked "to be confirmed", never presented as fact.') + '</p>';
+      },
+      leverage: function (out, fr) {
+        prefill('.tool.nego', { spend: '2500000', obj: '8', batna: '300000', wacc: '8', d1: '45', d2: '30', esc: '1.5', pays: 'fr' }, ['lev-vol', 'lev-duree', 'lev-paiement']);
+        out.innerHTML = '<p class="ok">✓ ' + (fr ? 'Outil pré-rempli avec un exemple : 2,5 M€ de dépense, objectif 8 %, BATNA 300 k€, WACC 8 %, délais 45 → 30 j, escompte 1,5 %.'
+            : 'Tool pre-filled with an example: €2.5M spend, 8% target, €300k BATNA, 8% WACC, 45 → 30 days, 1.5% discount.') + '</p>'
+          + '<p>' + (fr ? 'Faites défiler vers l\u2019outil et modifiez les chiffres : les calculs (ZOPA, WACC, escompte annualisé, garde-fous) se recalculent en direct.'
+              : 'Scroll to the tool and change the numbers: all calculations (ZOPA, WACC, annualised discount, guardrails) recompute live.') + '</p>';
+        gotoTool();
+      },
+      bastion: function (out, fr) {
+        var txt = (fr
+          ? 'Article 5 — Durée. Le présent contrat est conclu pour une durée de trois ans, avec tacite reconduction.\nArticle 8 — Prix. Les prix sont fermes pendant toute la durée du contrat.\nArticle 12 — Paiement. Les factures sont payables à 90 jours.\nArticle 14 — Responsabilité. La responsabilité du Prestataire est illimitée.\nArticle 17 — Sous-traitance. Le Prestataire peut recourir librement à la sous-traitance.\nArticle 20 — Données personnelles. (absent)'
+          : 'Clause 5 — Term. This agreement runs for three years, with automatic renewal.\nClause 8 — Price. Prices are firm for the whole term.\nClause 12 — Payment. Invoices are payable within 90 days.\nClause 14 — Liability. The Supplier\u2019s liability is unlimited.\nClause 17 — Subcontracting. The Supplier may subcontract freely.\nClause 20 — Personal data. (absent)');
+        prefillText('.tool.audit textarea', txt);
+        var sel = visEl(document.querySelectorAll('.tool.audit select[name="pays"]'));
+        if (sel) { sel.value = 'fr'; sel.dispatchEvent(new Event('input', { bubbles: true })); }
+        out.innerHTML = '<p class="ok">✓ ' + (fr ? 'Contrat exemple collé dans l\u2019outil (France).'
+            : 'Sample contract pasted into the tool (France).') + '</p>'
+          + '<p>' + (fr ? 'Faites défiler : Bastion signale la reconduction tacite, le délai de 90 j (dir. 2011/7/UE), la responsabilité illimitée, la sous-traitance libre et l\u2019absence de clause RGPD art. 28.'
+              : 'Scroll down: Bastion flags the auto-renewal, the 90-day terms (dir. 2011/7/EU), unlimited liability, free subcontracting and the missing GDPR art. 28 clause.') + '</p>';
+        gotoTool();
+      },
+      balance: function (out, fr) {
+        prefill('.tool.tco', { vol: '10000', puA: '100', logA: '6', co2A: '0.8', puB: '97', logB: '9', co2B: '1.1', prixC: '80' });
+        out.innerHTML = '<p class="ok">✓ ' + (fr ? 'Outil pré-rempli : 10 000 unités/an, fournisseur A (100 €, 0,8 t) vs fournisseur B (97 €, 1,1 t), prix du carbone 80 €.'
+            : 'Tool pre-filled: 10,000 units/yr, supplier A (€100, 0.8 t) vs supplier B (€97, 1.1 t), carbon price €80.') + '</p>'
+          + '<p>' + (fr ? 'B est 3 € moins cher à l\u2019achat mais émet +0,3 t/unité : le TCO carbone inverse le classement. Changez le prix du carbone et regardez le verdict.'
+              : 'B is €3 cheaper on price but emits +0.3 t/unit: the carbon TCO flips the ranking. Change the carbon price and watch the verdict.') + '</p>';
+        gotoTool();
+      }
+    };
+    function gotoTool() {
+      var el = document.getElementById('outils');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+    function visEl(list) {
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].offsetParent !== null) return list[i];
+      }
+      return list[0];
+    }
+    function prefill(sel, vals, checkNames) {
+      var f = visEl(document.querySelectorAll(sel));
+      if (!f) return;
+      Object.keys(vals).forEach(function (n) {
+        var el = f.querySelector('[name="' + n + '"]');
+        if (el) { el.value = vals[n]; }
+      });
+      (checkNames || []).forEach(function (n) {
+        var el = f.querySelector('[value="' + n.replace('lev-', '') + '"], [name="lev"][value="' + n.replace('lev-', '') + '"]');
+        if (el) el.checked = true;
+      });
+      f.dispatchEvent(new Event('input', { bubbles: true }));
+      f.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    function prefillText(sel, text) {
+      var el = visEl(document.querySelectorAll(sel));
+      if (!el) return;
+      el.value = text;
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('.spec-demo') : null;
+      if (!btn) return;
+      var out = document.getElementById('specDemoOut');
+      if (!out) return;
+      var key = btn.getAttribute('data-demo');
+      var fn = DEMOS[key];
+      if (fn) { fn(out, fr0()); out.hidden = false; track('demos'); }
+    });

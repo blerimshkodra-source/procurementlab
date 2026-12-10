@@ -424,6 +424,41 @@
     .spec-body code { background: var(--bg); border-radius: 6px; padding: 1px 6px; font-size: .8rem; }
     .spec-tag { display: inline-block; background: var(--teal-soft); color: var(--teal-dark); border: 1px solid var(--teal);
       border-radius: 999px; font-family: var(--heading); font-weight: 800; font-size: .7rem; padding: 3px 12px; margin-top: 10px; }
+
+    /* ---------- DASHBOARD + PAYG + DEMOS ---------- */
+    .payg-rules { text-align: center; font-family: var(--heading); font-weight: 700; font-size: .82rem;
+      color: var(--navy); background: var(--teal-soft); border: 1px solid var(--teal); border-radius: 999px;
+      padding: 10px 24px; max-width: 860px; margin: -8px auto 26px; }
+    .dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+    .dash-card { background: var(--navy); color: #fff; border-radius: 16px; padding: 22px 16px 18px; text-align: center;
+      box-shadow: var(--shadow-sm); position: relative; overflow: hidden; }
+    .dash-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--teal); }
+    .dash-card .dn { font-family: var(--heading); font-weight: 900; font-size: 2.1rem; color: var(--teal); line-height: 1.1; }
+    .dash-card .dl { font-size: .76rem; color: #c4cff2; margin-top: 6px; }
+    .dash-log-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px 24px; max-width: 720px; margin: 18px auto 0; }
+    .dash-log-wrap h4 { font-family: var(--heading); color: var(--navy); margin-bottom: 10px; }
+    #d-log { list-style: none; font-size: .84rem; }
+    #d-log li { padding: 6px 0; border-bottom: 1px solid var(--border); display: flex; gap: 12px; }
+    #d-log li:last-child { border-bottom: none; }
+    #d-log .t { color: var(--muted); font-size: .76rem; min-width: 70px; }
+    #d-log .empty { color: var(--muted); font-style: italic; }
+    #d-reset { margin-top: 12px; font-family: var(--heading); font-size: .74rem; font-weight: 700; color: var(--muted);
+      background: var(--bg); border: 1px solid var(--border); border-radius: 999px; padding: 6px 16px; cursor: pointer; }
+    #d-reset:hover { color: var(--navy); border-color: var(--teal); }
+    .dash-note { text-align: center; font-size: .78rem; color: var(--muted); margin-top: 14px; }
+    .spec-demo-row { text-align: center; margin-top: 16px; }
+    .spec-demo { font-family: var(--heading); font-weight: 800; font-size: .84rem; background: var(--teal);
+      color: var(--navy-deep); border: none; border-radius: 999px; padding: 10px 24px; cursor: pointer; }
+    .spec-demo:hover { filter: brightness(1.08); }
+    .spec-demo-out { margin-top: 14px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px 18px; font-size: .86rem; }
+    .spec-demo-out table { width: 100%; border-collapse: collapse; font-size: .8rem; margin: 8px 0; }
+    .spec-demo-out th, .spec-demo-out td { border: 1px solid var(--border); padding: 5px 8px; text-align: left; }
+    .spec-demo-out th { background: #fff; font-family: var(--heading); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--navy); }
+    .spec-demo-out .win { color: var(--teal-dark); font-weight: 800; }
+    .spec-demo-out .alert { color: #c0392b; font-weight: 700; }
+    .spec-demo-out .ok { color: #1e8e3e; }
   </style>
 </head>
 <body>
@@ -444,6 +479,7 @@
     <a href="#agents"><span data-lang-sec="fr">L’équipe</span><span data-lang-sec="en" hidden>The team</span></a>
     <a href="#offres"><span data-lang-sec="fr">Offres</span><span data-lang-sec="en" hidden>Pricing</span></a>
     <a href="#communaute"><span data-lang-sec="fr">Communauté</span><span data-lang-sec="en" hidden>Community</span></a>
+    <a href="#dashboard"><span data-lang-sec="fr">Dashboard</span><span data-lang-sec="en" hidden>Dashboard</span></a>
     <a href="#donnees"><span data-lang-sec="fr">Vos données</span><span data-lang-sec="en" hidden>Your data</span></a>
     <a href="#" id="navScout"><span data-lang-sec="fr">Guide</span><span data-lang-sec="en" hidden>Guide</span></a>
   </nav>
@@ -1198,68 +1234,117 @@
   </section>
 
   
-<!-- ==================== OFFRES ==================== -->
+  <!-- ==================== DASHBOARD ==================== -->
+  <section id="dashboard">
+    <span class="eyebrow"><span data-lang-sec="fr">Tableau de bord</span><span data-lang-sec="en" hidden>Dashboard</span></span>
+    <h2 data-lang-sec="fr">Votre tableau de bord, <span class="hl">en toute transparence</span></h2>
+    <h2 data-lang-sec="en" hidden>Your dashboard, <span class="hl">in full transparency</span></h2>
+    <p class="intro" data-lang-sec="fr">Aperçu en temps réel de l'activité de cette page — compteur par outil, journal des actions. Tout est compté dans votre navigateur, rien ne sort de votre appareil. Avec les comptes (bientôt), ce dashboard suivra aussi vos crédits et se synchronisera sur tous vos appareils.</p>
+    <p class="intro" data-lang-sec="en" hidden>Live view of this page's activity — one counter per tool, action log. Everything is counted in your browser, nothing leaves your device. With accounts (coming soon), this dashboard will also track your credits and sync across devices.</p>
+    <div class="dash-grid">
+      <div class="dash-card"><div class="dn" id="d-audit">0</div><div class="dl" data-lang-sec="fr">audits de contrats (Bastion)</div><div class="dl" data-lang-sec="en" hidden>contract audits (Bastion)</div></div>
+      <div class="dash-card"><div class="dn" id="d-nego">0</div><div class="dl" data-lang-sec="fr">plans de négociation (Leverage)</div><div class="dl" data-lang-sec="en" hidden>negotiation plans (Leverage)</div></div>
+      <div class="dash-card"><div class="dn" id="d-tco">0</div><div class="dl" data-lang-sec="fr">simulations TCO carbone (Balance)</div><div class="dl" data-lang-sec="en" hidden>carbon TCO runs (Balance)</div></div>
+      <div class="dash-card"><div class="dn" id="d-roi">0</div><div class="dl" data-lang-sec="fr">calculs de ROI</div><div class="dl" data-lang-sec="en" hidden>ROI calculations</div></div>
+      <div class="dash-card"><div class="dn" id="d-fiches">0</div><div class="dl" data-lang-sec="fr">fiches de spécialistes consultées</div><div class="dl" data-lang-sec="en" hidden>specialist cards opened</div></div>
+      <div class="dash-card"><div class="dn" id="d-demos">0</div><div class="dl" data-lang-sec="fr">exemples testés</div><div class="dl" data-lang-sec="en" hidden>examples tried</div></div>
+    </div>
+    <div class="dash-log-wrap">
+      <h4 data-lang-sec="fr">Journal des actions</h4>
+      <h4 data-lang-sec="en" hidden>Action log</h4>
+      <ul id="d-log"></ul>
+      <button id="d-reset" type="button" data-lang-sec="fr">Réinitialiser mes compteurs</button>
+      <button id="d-reset" type="button" data-lang-sec="en" hidden>Reset my counters</button>
+    </div>
+    <p class="dash-note" data-lang-sec="fr">Ces compteurs ne comptent que les outils gratuits de cette page — ils n'engagent aucun crédit. Le suivi des crédits payants démarrera avec les comptes utilisateur.</p>
+    <p class="dash-note" data-lang-sec="en" hidden>These counters only track this page's free tools — they involve no credits. Paid-credit tracking will start with user accounts.</p>
+  </section>
+
+  <!-- ==================== OFFRES ==================== -->
   <section id="offres">
         <span class="eyebrow"><span data-lang-sec="fr">Tarifs</span><span data-lang-sec="en" hidden>Pricing</span></span>
-    <h2 data-lang-sec="fr">Choisissez votre <span class="hl">formule</span></h2>
-    <h2 data-lang-sec="en" hidden>Choose your <span class="hl">plan</span></h2>
+    <h2 data-lang-sec="fr">Payez à l'usage, <span class="hl">jamais d'abonnement</span></h2>
+    <h2 data-lang-sec="en" hidden>Pay as you go, <span class="hl">never a subscription</span></h2>
+    <p class="intro" data-lang-sec="fr">Un crédit = un livrable d'un spécialiste : 1 cahier des charges Blueprint, 1 audit Bastion, 1 plan de négociation Leverage… Vous choisissez un pack, vous consommez, vous rechargiez quand vous voulez — ou pas.</p>
+    <p class="intro" data-lang-sec="en" hidden>One credit = one specialist deliverable: 1 Blueprint spec pack, 1 Bastion audit, 1 Leverage negotiation plan… Pick a pack, use it, top up when you want — or not.</p>
+    <div class="payg-rules">
+      <span data-lang-sec="fr">✅ Pas d'abonnement, pas de reconduction · ✅ Changement de pack à tout moment · ✅ Crédits acquis 12 mois · ✅ Prix HT, facture par email</span>
+      <span data-lang-sec="en" hidden>✅ No subscription, no auto-renewal · ✅ Switch packs anytime · ✅ Credits valid 12 months · ✅ Prices excl. VAT, invoice by email</span>
+    </div>
     <div class="offers">
       <div class="offer">
-        <h3 data-lang-sec="fr">Veille</h3><h3 data-lang-sec="en" hidden>Watch</h3>
+        <h3 data-lang-sec="fr">Découverte</h3><h3 data-lang-sec="en" hidden>Discovery</h3>
         <div class="price" data-lang-sec="fr">0 €<small> / pour toujours</small></div>
         <div class="price" data-lang-sec="en" hidden>€0<small> / forever</small></div>
         <ul>
-          <li data-lang-sec="fr">La veille hebdomadaire FR/EN, chiffres vérifiés et sourcés</li>
-          <li data-lang-sec="fr">La newsletter et l'article SEO de la semaine</li>
-          <li data-lang-sec="fr">Les outils : calculateur TCO carbone, ROI digitalisation, checklist fournisseur IA</li>
+          <li data-lang-sec="fr">L'édition hebdomadaire FR/EN, chiffres vérifiés et sourcés</li>
+          <li data-lang-sec="fr">Les 4 outils gratuits : TCO carbone (Balance), audit de contrats (Bastion), négociation (Leverage), ROI</li>
+          <li data-lang-sec="fr">Les exemples de démonstration de chaque spécialiste</li>
           <li data-lang-sec="fr">La communauté et le débat hebdomadaire</li>
-          <li data-lang-sec="en" hidden>The weekly FR/EN watch, verified and sourced figures</li>
-          <li data-lang-sec="en" hidden>Weekly newsletter and SEO article</li>
-          <li data-lang-sec="en" hidden>The tools: carbon TCO calculator, digitalisation ROI, AI supplier checklist</li>
+          <li data-lang-sec="en" hidden>The weekly FR/EN edition, verified and sourced figures</li>
+          <li data-lang-sec="en" hidden>The 4 free tools: carbon TCO (Balance), contract audit (Bastion), negotiation (Leverage), ROI</li>
+          <li data-lang-sec="en" hidden>Every specialist's worked example</li>
           <li data-lang-sec="en" hidden>Community and weekly debate</li>
         </ul>
         <a class="btn-sm share" href="#" data-lang-sec="fr">Rejoindre sur LinkedIn</a>
         <a class="btn-sm share" href="#" hidden data-lang-sec="en">Join on LinkedIn</a>
       </div>
       <div class="offer pro">
-        <span class="badge" data-lang-sec="fr">Recommandé</span>
-        <span class="badge" data-lang-sec="en" hidden>Recommended</span>
-        <h3 data-lang-sec="fr">Acheteur Pro</h3><h3 data-lang-sec="en" hidden>Pro Buyer</h3>
-        <div class="price" data-lang-sec="fr">49 €<small> / mois / acheteur</small></div>
-        <div class="price" data-lang-sec="en" hidden>€49<small> / month / buyer</small></div>
+        <span class="badge" data-lang-sec="fr">Pour commencer</span>
+        <span class="badge" data-lang-sec="en" hidden>To start</span>
+        <h3 data-lang-sec="fr">Pack Starter</h3><h3 data-lang-sec="en" hidden>Starter pack</h3>
+        <div class="price" data-lang-sec="fr">29 €<small> HT · une fois</small></div>
+        <div class="price" data-lang-sec="en" hidden>€29<small> excl. VAT · one-off</small></div>
         <ul>
-          <li data-lang-sec="fr">Les 7 spécialistes achats en illimité : Blueprint, Verdict, Distiller, Sentinel, Leverage, Bastion, Balance</li>
-          <li data-lang-sec="fr">Livrables exportables (cahier des charges, rapport d'analyse, fiche fournisseur…)</li>
-          <li data-lang-sec="fr">Vos grilles et votre socle contractuel mémorisés d'une session à l'autre</li>
-          <li data-lang-sec="fr">Accès anticipé aux nouveaux spécialistes</li>
-          <li data-lang-sec="en" hidden>Unlimited access to the 7 procurement specialists: Blueprint, Verdict, Distiller, Sentinel, Leverage, Bastion, Balance</li>
-          <li data-lang-sec="en" hidden>Exportable deliverables (spec pack, analysis report, supplier brief…)</li>
-          <li data-lang-sec="en" hidden>Your grids and contract baseline remembered across sessions</li>
-          <li data-lang-sec="en" hidden>Early access to new specialists</li>
+          <li data-lang-sec="fr"><b>30 crédits</b> — 1 crédit = 1 livrable (ex. 30 cahiers des charges, ou 12 audits + 10 plans de négo + 8 analyses d'offres)</li>
+          <li data-lang-sec="fr">Les 7 spécialistes : Blueprint, Verdict, Distiller, Sentinel, Leverage, Bastion, Balance</li>
+          <li data-lang-sec="fr">Vos grilles et votre socle contractuel mémorisés</li>
+          <li data-lang-sec="fr">Dashboard d'utilisation : chaque crédit dépensé est tracé et justifié</li>
+          <li data-lang-sec="en" hidden><b>30 credits</b> — 1 credit = 1 deliverable (e.g. 30 spec packs, or 12 audits + 10 negotiation plans + 8 bid analyses)</li>
+          <li data-lang-sec="en" hidden>All 7 specialists: Blueprint, Verdict, Distiller, Sentinel, Leverage, Bastion, Balance</li>
+          <li data-lang-sec="en" hidden>Your grids and contract baseline remembered</li>
+          <li data-lang-sec="en" hidden>Usage dashboard: every credit spent is logged and justified</li>
         </ul>
-        <a class="btn-sm" href="mailto:contact@procurelab.eu?subject=Acc%C3%A8s%20anticip%C3%A9%20Pro" data-lang-sec="fr">Demander l'accès anticipé</a>
-        <a class="btn-sm" href="mailto:contact@procurelab.eu?subject=Pro%20early%20access" hidden data-lang-sec="en">Request early access</a>
+        <a class="btn-sm" href="mailto:contact@procurelab.eu?subject=Pack%20Starter" data-lang-sec="fr">Obtenir le pack Starter</a>
+        <a class="btn-sm" href="mailto:contact@procurelab.eu?subject=Starter%20pack" hidden data-lang-sec="en">Get the Starter pack</a>
       </div>
       <div class="offer">
-        <h3 data-lang-sec="fr">Équipe &amp; Entreprise</h3><h3 data-lang-sec="en" hidden>Team &amp; Enterprise</h3>
+        <h3 data-lang-sec="fr">Pack Studio</h3><h3 data-lang-sec="en" hidden>Studio pack</h3>
+        <div class="price" data-lang-sec="fr">89 €<small> HT · une fois</small></div>
+        <div class="price" data-lang-sec="en" hidden>€89<small> excl. VAT · one-off</small></div>
+        <ul>
+          <li data-lang-sec="fr"><b>120 crédits</b> — pour un projet complet : consultation, analyse, contrats, négociation</li>
+          <li data-lang-sec="fr">Tout le pack Starter</li>
+          <li data-lang-sec="fr">Compte rendu d'utilisation mensuel, détaillé par spécialiste</li>
+          <li data-lang-sec="fr">Support prioritaire sous 24 h ouvrées</li>
+          <li data-lang-sec="en" hidden><b>120 credits</b> — for a full project: tender, analysis, contracts, negotiation</li>
+          <li data-lang-sec="en" hidden>Everything in the Starter pack</li>
+          <li data-lang-sec="en" hidden>Monthly usage statement, broken down by specialist</li>
+          <li data-lang-sec="en" hidden>Priority support within 24 business hours</li>
+        </ul>
+        <a class="btn-sm" href="mailto:contact@procurelab.eu?subject=Pack%20Studio" data-lang-sec="fr">Obtenir le pack Studio</a>
+        <a class="btn-sm" href="mailto:contact@procurelab.eu?subject=Studio%20pack" hidden data-lang-sec="en">Get the Studio pack</a>
+      </div>
+      <div class="offer">
+        <h3 data-lang-sec="fr">Entreprise</h3><h3 data-lang-sec="en" hidden>Enterprise</h3>
         <div class="price" data-lang-sec="fr">Sur devis</div>
         <div class="price" data-lang-sec="en" hidden>Custom</div>
         <ul>
-          <li data-lang-sec="fr">Tout Pro, pour toute la direction achats</li>
-          <li data-lang-sec="fr">Pilotage dédié de votre déploiement : intégration, gouvernance, évolutions prioritaires</li>
+          <li data-lang-sec="fr">Packs de crédits volumiques, mutualisables dans votre direction achats</li>
+          <li data-lang-sec="fr">Pilotage dédié : intégration, gouvernance, évolutions prioritaires</li>
           <li data-lang-sec="fr">Intégration à vos données (ERP, e-sourcing) et marque blanche</li>
           <li data-lang-sec="fr">Accompagnement par un acheteur senior</li>
-          <li data-lang-sec="en" hidden>Everything in Pro, for the whole procurement team</li>
-          <li data-lang-sec="en" hidden>Dedicated deployment guidance: onboarding, governance, priority evolutions</li>
+          <li data-lang-sec="en" hidden>High-volume credit pools, shareable across your procurement team</li>
+          <li data-lang-sec="en" hidden>Dedicated guidance: onboarding, governance, priority evolutions</li>
           <li data-lang-sec="en" hidden>Integration with your data (ERP, e-sourcing) and white labelling</li>
           <li data-lang-sec="en" hidden>Senior buyer support</li>
         </ul>
-        <a class="btn-sm" href="mailto:contact@procurelab.eu?subject=Offre%20%C3%89quipe%20%26%20Entreprise" data-lang-sec="fr">Parler à un humain</a>
-        <a class="btn-sm" href="mailto:contact@procurelab.eu?subject=Team%20%26%20Enterprise%20plan" hidden data-lang-sec="en">Talk to a human</a>
+        <a class="btn-sm" href="mailto:contact@procurelab.eu?subject=Offre%20Entreprise" data-lang-sec="fr">Parler à un humain</a>
+        <a class="btn-sm" href="mailto:contact@procurelab.eu?subject=Enterprise%20plan" hidden data-lang-sec="en">Talk to a human</a>
       </div>
     </div>
-    <p class="sub" style="font-size:.8rem;margin-top:14px;" data-lang-sec="fr">Prix de lancement indicatifs, hors taxes — susceptibles d'évoluer pendant la phase d'accès anticipé.</p>
-    <p class="sub" style="font-size:.8rem;margin-top:14px;" data-lang-sec="en" hidden>Indicative launch prices, excl. VAT — subject to change during the early-access phase.</p>
+    <p class="sub" style="font-size:.8rem;margin-top:14px;" data-lang-sec="fr">Les outils gratuits restent gratuits, sans limite. Les crédits ne servent que les livrables des spécialistes en offre Pro. Prix HT, facture par email, crédits valables 12 mois, jamais reconduits automatiquement.</p>
+    <p class="sub" style="font-size:.8rem;margin-top:14px;" data-lang-sec="en" hidden>Free tools stay free, without limits. Credits only pay for Pro-plan specialist deliverables. Prices excl. VAT, invoice by email, credits valid 12 months, never auto-renewed.</p>
   </section>
 
   
