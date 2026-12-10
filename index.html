@@ -199,9 +199,10 @@
     .c-card .ico { font-size: 2rem; margin-bottom: 12px; }
     .c-card h3 { font-family: var(--heading); font-weight: 800; color: var(--navy); font-size: 1.05rem; margin-bottom: 8px; }
     .c-card p { color: var(--muted); font-size: .88rem; margin-bottom: 16px; }
-    .c-card .btn-sm { display: inline-block; font-family: var(--heading); font-weight: 700; font-size: .8rem;
+    .c-card .btn-sm, .offer .btn-sm { display: inline-block; font-family: var(--heading); font-weight: 700; font-size: .8rem;
       padding: 9px 22px; border-radius: 999px; background: var(--teal); color: var(--navy-deep); text-decoration: none; }
-    .c-card .btn-sm:hover { filter: brightness(1.08); text-decoration: none; }
+    .c-card .btn-sm:hover, .offer .btn-sm:hover { filter: brightness(1.08); text-decoration: none; }
+    section .sub { text-align: center; max-width: 680px; margin: 0 auto 24px; color: #3c4358; font-size: 1rem; }
 
     /* ---------- OUTILS ---------- */
     .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
@@ -263,6 +264,30 @@
     footer.site .socials a { display: inline-block; background: var(--teal); color: var(--navy-deep);
       font-family: var(--heading); font-weight: 800; font-size: .8rem; padding: 9px 24px; border-radius: 999px; }
     footer.site .socials a:hover { text-decoration: none; filter: brightness(1.08); }
+
+    /* Agents & offres */
+    .ag-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+    .ag-card { background: #fff; border: 1px solid #e3e6f0; border-radius: 14px; padding: 18px;
+      box-shadow: 0 2px 10px rgba(0,22,121,.05); transition: transform .15s, box-shadow .15s; }
+    .ag-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,22,121,.12); }
+    .ag-card .ico { font-size: 1.5rem; }
+    .ag-card h3 { font-family: var(--heading); color: var(--navy); font-size: .95rem; margin: 8px 0 6px; }
+    .ag-card p { font-size: .85rem; color: #3c4358; margin: 0; }
+    .ag-sub { font-family: var(--heading); color: var(--teal-dark, #0a9ba3); font-weight: 800;
+      letter-spacing: .08em; text-transform: uppercase; font-size: .8rem; margin: 26px 0 12px; }
+    .offers { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; align-items: stretch; }
+    .offer { background: #fff; border: 1px solid #e3e6f0; border-radius: 16px; padding: 24px;
+      display: flex; flex-direction: column; gap: 10px; box-shadow: 0 2px 10px rgba(0,22,121,.05); position: relative; }
+    .offer.pro { border: 2px solid var(--teal); box-shadow: 0 14px 34px rgba(10,155,163,.18); }
+    .offer .badge { position: absolute; top: -12px; left: 20px; background: var(--teal); color: var(--navy-deep);
+      font-family: var(--heading); font-weight: 800; font-size: .68rem; letter-spacing: .08em;
+      padding: 4px 12px; border-radius: 999px; text-transform: uppercase; }
+    .offer h3 { font-family: var(--heading); color: var(--navy); font-size: 1.05rem; margin: 0; }
+    .offer .price { font-family: var(--heading); font-weight: 900; color: var(--navy); font-size: 1.7rem; }
+    .offer .price small { font-size: .8rem; font-weight: 700; color: #5b6478; }
+    .offer ul { margin: 0; padding-left: 18px; font-size: .86rem; color: #3c4358; }
+    .offer li { margin: 5px 0; }
+    .offer .btn-sm { margin-top: auto; text-align: center; }
 
     [data-lang] { display: none; }
     [data-lang].active { display: block; }
@@ -685,6 +710,101 @@
         <div class="who">Cyril Wasem <span>CPO, The Vita Group — DPW Amsterdam 2026</span></div>
       </div>
     </div>
+  </section>
+
+  <!-- ==================== AGENTS IA ==================== -->
+  <section id="agents">
+    <h2 data-lang-sec="fr">Des <span class="hl">agents IA</span> qui travaillent pour vous</h2>
+    <h2 data-lang-sec="en" hidden><span class="hl">AI agents</span> that work for you</h2>
+    <p class="sub" data-lang-sec="fr">ProcureLab n'est pas seulement une veille : c'est un laboratoire d'agents IA spécialisés achats, prêts à exécuter vos tâches récurrentes. Chaque agent produit un livrable structuré — jamais une réponse au hasard.</p>
+    <p class="sub" data-lang-sec="en" hidden>ProcureLab is more than a watch: it's a lab of AI agents specialised in procurement, ready to run your recurring tasks. Every agent delivers a structured output — never a random answer.</p>
+
+    <p class="ag-sub" data-lang-sec="fr">Vos agents achats, au quotidien</p>
+    <p class="ag-sub" data-lang-sec="en" hidden>Your everyday procurement agents</p>
+    <div class="ag-grid">
+      <div class="ag-card"><div class="ico">📋</div><h3 data-lang-sec="fr">Cahier des charges</h3><h3 data-lang-sec="en" hidden>Specifications (RFP)</h3><p data-lang-sec="fr">Transforme un besoin flou en consultation structurée : critères pondérés, grille de scoring, prêt à lancer.</p><p data-lang-sec="en" hidden>Turns a vague need into a structured consultation: weighted criteria, scoring grid, ready to launch.</p></div>
+      <div class="ag-card"><div class="ico">⚖️</div><h3 data-lang-sec="fr">Analyse d'offres</h3><h3 data-lang-sec="en" hidden>Bid analysis</h3><p data-lang-sec="fr">Compare les réponses fournisseurs à votre grille, détecte les anomalies et rédige le rapport d'analyse.</p><p data-lang-sec="en" hidden>Compares supplier bids against your grid, flags anomalies and writes the analysis report.</p></div>
+      <div class="ag-card"><div class="ico">🧹</div><h3 data-lang-sec="fr">Nettoyeur de dépenses</h3><h3 data-lang-sec="en" hidden>Spend cleaner</h3><p data-lang-sec="fr">Classe vos dépenses par familles, détecte achats sauvages et doublons, recommande des consolidations.</p><p data-lang-sec="en" hidden>Classifies spend by category, spots maverick buying and duplicates, recommends consolidation.</p></div>
+      <div class="ag-card"><div class="ico">📡</div><h3 data-lang-sec="fr">Veille fournisseurs</h3><h3 data-lang-sec="en" hidden>Supplier watch</h3><p data-lang-sec="fr">Santé financière, actualités, ESG, risques géopolitiques : la fiche complète de votre fournisseur, sourcée.</p><p data-lang-sec="en" hidden>Financial health, news, ESG, geopolitical risk: the full supplier brief, with sources.</p></div>
+      <div class="ag-card"><div class="ico">🤝</div><h3 data-lang-sec="fr">Préparation négociation</h3><h3 data-lang-sec="en" hidden>Negotiation prep</h3><p data-lang-sec="fr">Décode la structure de coûts, fixe ouverture/cible/repli et construit votre scénario de séance.</p><p data-lang-sec="en" hidden>Decodes cost structures, sets opening/target/fallback and builds your meeting playbook.</p></div>
+      <div class="ag-card"><div class="ico">🔍</div><h3 data-lang-sec="fr">Audit de contrats</h3><h3 data-lang-sec="en" hidden>Contract audit</h3><p data-lang-sec="fr">Extrait les clauses clés, signale les absences face au socle standard et les avenants à négocier.</p><p data-lang-sec="en" hidden>Extracts key clauses, flags gaps against your standard and clauses to renegotiate.</p></div>
+      <div class="ag-card"><div class="ico">🌍</div><h3 data-lang-sec="fr">TCO carbone &amp; CBAM</h3><h3 data-lang-sec="en" hidden>Carbon &amp; CBAM TCO</h3><p data-lang-sec="fr">Compare des scénarios fournisseurs prix + logistique + carbone, avec sensibilité au prix du carbone.</p><p data-lang-sec="en" hidden>Compares supplier scenarios on price + logistics + carbon, with carbon-price sensitivity.</p></div>
+    </div>
+
+    <p class="ag-sub" data-lang-sec="fr">Les agents qui font tourner la plateforme</p>
+    <p class="ag-sub" data-lang-sec="en" hidden>The agents that run the platform</p>
+    <div class="ag-grid">
+      <div class="ag-card"><div class="ico">📰</div><h3 data-lang-sec="fr">Éditeur en chef</h3><h3 data-lang-sec="en" hidden>Editor-in-chief</h3><p data-lang-sec="fr">Orchestre le cycle hebdomadaire complet : veille, mise à jour, contrôle qualité, publication.</p><p data-lang-sec="en" hidden>Runs the full weekly cycle: watch, update, quality control, publication.</p></div>
+      <div class="ag-card"><div class="ico">✅</div><h3 data-lang-sec="fr">Contrôle qualité</h3><h3 data-lang-sec="en" hidden>Quality control</h3><p data-lang-sec="fr">Vérifie chaque chiffre, chaque lien, chaque langue. Publication bloquée si non conforme.</p><p data-lang-sec="en" hidden>Checks every figure, link and language. Publication blocked if anything fails.</p></div>
+      <div class="ag-card"><div class="ico">✉️</div><h3 data-lang-sec="fr">Newsletter</h3><h3 data-lang-sec="en" hidden>Newsletter</h3><p data-lang-sec="fr">Transforme l'édition en newsletter prête à envoyer, objet et accroche inclus, en FR et EN.</p><p data-lang-sec="en" hidden>Turns the edition into a ready-to-send newsletter, subject line included, in FR and EN.</p></div>
+      <div class="ag-card"><div class="ico">🔎</div><h3 data-lang-sec="fr">Rédacteur SEO</h3><h3 data-lang-sec="en" hidden>SEO writer</h3><p data-lang-sec="fr">Écrit chaque semaine un article de blog optimisé Google pour attirer les acheteurs européens.</p><p data-lang-sec="en" hidden>Writes a weekly Google-optimised blog article to attract European buyers.</p></div>
+      <div class="ag-card"><div class="ico">🌱</div><h3 data-lang-sec="fr">Croissance &amp; partenariats</h3><h3 data-lang-sec="en" hidden>Growth &amp; partnerships</h3><p data-lang-sec="fr">Repère communautés, podcasts et événements achats en Europe, et construit les campagnes d'acquisition.</p><p data-lang-sec="en" hidden>Finds procurement communities, podcasts and events across Europe, and builds acquisition campaigns.</p></div>
+      <div class="ag-card"><div class="ico">🔁</div><h3 data-lang-sec="fr">Fidélisation</h3><h3 data-lang-sec="en" hidden>Retention</h3><p data-lang-sec="fr">Onboarding des nouveaux lecteurs, réactivation des inactifs, digest personnalisé par profil.</p><p data-lang-sec="en" hidden>Onboards new readers, re-engages inactive ones, sends personalised digests.</p></div>
+      <div class="ag-card"><div class="ico">💬</div><h3 data-lang-sec="fr">Animateur de communauté</h3><h3 data-lang-sec="en" hidden>Community manager</h3><p data-lang-sec="fr">Répond aux commentaires, lance les débats et les sondages, entretient l'engagement sur LinkedIn.</p><p data-lang-sec="en" hidden>Replies to comments, launches debates and polls, keeps LinkedIn engagement alive.</p></div>
+    </div>
+  </section>
+
+  <!-- ==================== OFFRES ==================== -->
+  <section id="offres">
+    <h2 data-lang-sec="fr">Choisissez votre <span class="hl">formule</span></h2>
+    <h2 data-lang-sec="en" hidden>Choose your <span class="hl">plan</span></h2>
+    <div class="offers">
+      <div class="offer">
+        <h3 data-lang-sec="fr">Veille</h3><h3 data-lang-sec="en" hidden>Watch</h3>
+        <div class="price" data-lang-sec="fr">0 €<small> / pour toujours</small></div>
+        <div class="price" data-lang-sec="en" hidden>€0<small> / forever</small></div>
+        <ul>
+          <li data-lang-sec="fr">La veille hebdomadaire FR/EN, chiffres vérifiés et sourcés</li>
+          <li data-lang-sec="fr">La newsletter et l'article SEO de la semaine</li>
+          <li data-lang-sec="fr">Les outils : calculateur TCO carbone, ROI digitalisation, checklist fournisseur IA</li>
+          <li data-lang-sec="fr">La communauté et le débat hebdomadaire</li>
+          <li data-lang-sec="en" hidden>The weekly FR/EN watch, verified and sourced figures</li>
+          <li data-lang-sec="en" hidden>Weekly newsletter and SEO article</li>
+          <li data-lang-sec="en" hidden>The tools: carbon TCO calculator, digitalisation ROI, AI supplier checklist</li>
+          <li data-lang-sec="en" hidden>Community and weekly debate</li>
+        </ul>
+        <a class="btn-sm share" href="#" data-lang-sec="fr">Rejoindre sur LinkedIn</a>
+        <a class="btn-sm share" href="#" hidden data-lang-sec="en">Join on LinkedIn</a>
+      </div>
+      <div class="offer pro">
+        <span class="badge" data-lang-sec="fr">Recommandé</span>
+        <span class="badge" data-lang-sec="en" hidden>Recommended</span>
+        <h3 data-lang-sec="fr">Acheteur Pro</h3><h3 data-lang-sec="en" hidden>Pro Buyer</h3>
+        <div class="price" data-lang-sec="fr">49 €<small> / mois / acheteur</small></div>
+        <div class="price" data-lang-sec="en" hidden>€49<small> / month / buyer</small></div>
+        <ul>
+          <li data-lang-sec="fr">Les 7 agents achats en illimité : CDC, offres, dépenses, veille, négociation, contrats, TCO</li>
+          <li data-lang-sec="fr">Livrables exportables (cahier des charges, rapport d'analyse, fiche fournisseur…)</li>
+          <li data-lang-sec="fr">Vos grilles et votre socle contractuel mémorisés d'une session à l'autre</li>
+          <li data-lang-sec="fr">Accès anticipé aux nouveaux agents</li>
+          <li data-lang-sec="en" hidden>Unlimited access to the 7 procurement agents: RFP, bids, spend, watch, negotiation, contracts, TCO</li>
+          <li data-lang-sec="en" hidden>Exportable deliverables (spec pack, analysis report, supplier brief…)</li>
+          <li data-lang-sec="en" hidden>Your grids and contract baseline remembered across sessions</li>
+          <li data-lang-sec="en" hidden>Early access to new agents</li>
+        </ul>
+        <a class="btn-sm" href="mailto:contact@procurelab.eu?subject=Acc%C3%A8s%20anticip%C3%A9%20Pro" data-lang-sec="fr">Demander l'accès anticipé</a>
+        <a class="btn-sm" href="mailto:contact@procurelab.eu?subject=Pro%20early%20access" hidden data-lang-sec="en">Request early access</a>
+      </div>
+      <div class="offer">
+        <h3 data-lang-sec="fr">Équipe &amp; Entreprise</h3><h3 data-lang-sec="en" hidden>Team &amp; Enterprise</h3>
+        <div class="price" data-lang-sec="fr">Sur devis</div>
+        <div class="price" data-lang-sec="en" hidden>Custom</div>
+        <ul>
+          <li data-lang-sec="fr">Tout Pro, pour toute la direction achats</li>
+          <li data-lang-sec="fr">Agents de plateforme dédiés : éditeur, qualité, newsletter, SEO, croissance, fidélisation, communauté</li>
+          <li data-lang-sec="fr">Intégration à vos données (ERP, e-sourcing) et marque blanche</li>
+          <li data-lang-sec="fr">Accompagnement par un acheteur senior</li>
+          <li data-lang-sec="en" hidden>Everything in Pro, for the whole procurement team</li>
+          <li data-lang-sec="en" hidden>Dedicated platform agents: editor, quality, newsletter, SEO, growth, retention, community</li>
+          <li data-lang-sec="en" hidden>Integration with your data (ERP, e-sourcing) and white labelling</li>
+          <li data-lang-sec="en" hidden>Senior buyer support</li>
+        </ul>
+        <a class="btn-sm" href="mailto:contact@procurelab.eu?subject=Offre%20%C3%89quipe%20%26%20Entreprise" data-lang-sec="fr">Parler à un humain</a>
+        <a class="btn-sm" href="mailto:contact@procurelab.eu?subject=Team%20%26%20Enterprise%20plan" hidden data-lang-sec="en">Talk to a human</a>
+      </div>
+    </div>
+    <p class="sub" style="font-size:.8rem;margin-top:14px;" data-lang-sec="fr">Prix de lancement indicatifs, hors taxes — susceptibles d'évoluer pendant la phase d'accès anticipé.</p>
+    <p class="sub" style="font-size:.8rem;margin-top:14px;" data-lang-sec="en" hidden>Indicative launch prices, excl. VAT — subject to change during the early-access phase.</p>
   </section>
 
   <!-- ==================== COMMUNAUTE ==================== -->
