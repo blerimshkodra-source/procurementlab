@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://blerimshkodra-source.github.io/procurementlab/sitemap.xml

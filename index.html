@@ -219,9 +219,10 @@
     .tool h3 { font-family: var(--heading); font-weight: 800; color: var(--navy); font-size: 1.12rem; margin-bottom: 4px; }
     .tool .desc { color: var(--muted); font-size: .86rem; margin-bottom: 18px; }
     .tool label { display: block; font-size: .8rem; font-weight: 700; color: var(--ink); margin: 12px 0 4px; }
-    .tool input { width: 100%; padding: 9px 12px; border: 1.5px solid var(--border); border-radius: 8px;
+    .tool input, .tool textarea { width: 100%; padding: 9px 12px; border: 1.5px solid var(--border); border-radius: 8px;
       font: inherit; font-size: .92rem; color: var(--ink); background: #fbfcfe; }
-    .tool input:focus { outline: none; border-color: var(--teal); }
+    .tool textarea { resize: vertical; line-height: 1.55; }
+    .tool input:focus, .tool textarea:focus { outline: none; border-color: var(--teal); }
     .tool .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .tool .res { margin-top: 18px; background: var(--navy); border-radius: 12px; padding: 16px 20px; color: #fff; }
     .tool .res .row { display: flex; justify-content: space-between; gap: 10px; font-size: .88rem; padding: 4px 0; color: #c4cff2; }
@@ -315,6 +316,7 @@
     <a href="#agents"><span data-lang-sec="fr">Agents IA</span><span data-lang-sec="en" hidden>AI agents</span></a>
     <a href="#offres"><span data-lang-sec="fr">Offres</span><span data-lang-sec="en" hidden>Pricing</span></a>
     <a href="#outils"><span data-lang-sec="fr">Outils</span><span data-lang-sec="en" hidden>Tools</span></a>
+    <a href="blog/ia-achats-2026-europe.html"><span data-lang-sec="fr">Blog</span><span data-lang-sec="en" hidden>Blog</span></a>
     <a href="#communaute"><span data-lang-sec="fr">Communauté</span><span data-lang-sec="en" hidden>Community</span></a>
   </nav>
   <div class="lang-switch" role="tablist" aria-label="Choix de la langue / Language selection">
@@ -854,6 +856,21 @@
         <a class="btn-sm share" href="#" data-lang-sec="fr">Partager la page</a>
         <a class="btn-sm share" href="#" hidden data-lang-sec="en">Share the page</a>
       </div>
+      <div class="c-card">
+        <div class="ico">✉️</div>
+        <h3 data-lang-sec="fr">Recevez l'édition chaque jeudi</h3>
+        <h3 data-lang-sec="en" hidden>Get the edition every Thursday</h3>
+        <p data-lang-sec="fr">La newsletter ProcureLab, en FR et EN : les chiffres vérifiés de la semaine, sans bruit. Désinscription en un clic.</p>
+        <p data-lang-sec="en" hidden>The ProcureLab newsletter, FR and EN: the week's verified figures, no noise. Unsubscribe in one click.</p>
+        <form class="nl-form" onsubmit="return false" style="display:flex;gap:8px;margin-top:4px;">
+          <input type="email" name="email" required placeholder="votre@email.fr"
+                 style="flex:1;min-width:0;padding:9px 12px;border:1.5px solid var(--border);border-radius:999px;font:inherit;font-size:.85rem;">
+          <button type="submit" class="btn-sm" style="border:none;cursor:pointer;" data-lang-sec="fr">S'inscrire</button>
+          <button type="submit" class="btn-sm" style="border:none;cursor:pointer;" hidden data-lang-sec="en">Subscribe</button>
+        </form>
+        <p class="nl-ok" hidden style="font-size:.82rem;color:var(--teal-dark);font-weight:700;margin-top:8px;" data-lang-sec="fr">✔ Votre logiciel mail s'ouvre : envoyez le message pré-rempli pour valider l'inscription.</p>
+        <p class="nl-ok" hidden style="font-size:.82rem;color:var(--teal-dark);font-weight:700;margin-top:8px;" data-lang-sec="en">✔ Your mail app opens: send the pre-filled message to confirm your subscription.</p>
+      </div>
     </div>
   </section>
 
@@ -909,6 +926,45 @@
           </div>
           <p class="note">Repère publié : +40&nbsp;% de temps gagné sur les validations P2P après intégration d'un socle IA (<a href="https://www.corcentric.com/fr/blog/ia-achats/" target="_blank" rel="noopener">Corcentric</a>). Ce calculateur n'utilise que vos données.</p>
         </form>
+        <form class="tool audit" onsubmit="return false">
+          <h3>🔍 Audit express de contrat</h3>
+          <p class="desc">Collez le texte (ou les titres de clauses) de votre contrat : l'outil repère les clauses essentielles présentes et celles qui manquent face au socle standard d'un contrat fournisseur.</p>
+          <label>Texte du contrat ou liste de clauses</label>
+          <textarea name="txt" rows="7" placeholder="Ex. : Article 5 — Prix et révision… / Article 12 — Confidentialité…"></textarea>
+          <div class="res">
+            <div class="row"><span>Clauses essentielles détectées</span><b class="rN">—</b></div>
+            <div class="row"><span>Clauses manquantes ou non détectées</span><b class="rM">—</b></div>
+            <div class="misslist" style="margin-top:8px;font-size:.85rem;line-height:1.7;color:#c4cff2;"></div>
+            <div class="verdict verdictAudit">—</div>
+          </div>
+          <p class="note">Analyse locale, dans votre navigateur : aucun texte n'est envoyé. Le socle utilisé couvre les 12 clauses attendues d'un contrat fournisseur (prix, résiliation, RGPD, sous-traitance, ESG…). Pour un audit complet avec votre propre référentiel, l'agent Audit de contrats est inclus dans l'offre Pro.</p>
+        </form>
+
+        <form class="tool nego" onsubmit="return false">
+          <h3>🤝 Préparateur de négociation</h3>
+          <p class="desc">Fixez votre objectif, cochez vos leviers : l'outil construit votre ancrage, votre seuil de repli et l'argumentaire de séance.</p>
+          <div class="two">
+            <div><label>Dépense actuelle chez le fournisseur (€/an)</label><input name="spend" type="number" value="500000"></div>
+            <div><label>Objectif d'économie (%)</label><input name="obj" type="number" value="8" min="0" max="60"></div>
+          </div>
+          <label>Leviers dont vous disposez</label>
+          <div class="levers" style="display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;font-size:.85rem;">
+            <label style="font-weight:400;margin:2px 0;"><input type="checkbox" name="lev" value="vol" style="width:auto;accent-color:var(--teal-dark);margin-right:8px;vertical-align:-2px;">Volume en hausse / consolidation</label>
+            <label style="font-weight:400;margin:2px 0;"><input type="checkbox" name="lev" value="duree" style="width:auto;accent-color:var(--teal-dark);margin-right:8px;vertical-align:-2px;">Engagement de durée (2-3 ans)</label>
+            <label style="font-weight:400;margin:2px 0;"><input type="checkbox" name="lev" value="paiement" style="width:auto;accent-color:var(--teal-dark);margin-right:8px;vertical-align:-2px;">Paiement anticipé possible</label>
+            <label style="font-weight:400;margin:2px 0;"><input type="checkbox" name="lev" value="spec" style="width:auto;accent-color:var(--teal-dark);margin-right:8px;vertical-align:-2px;">Spécifications ajustables</label>
+            <label style="font-weight:400;margin:2px 0;"><input type="checkbox" name="lev" value="logistique" style="width:auto;accent-color:var(--teal-dark);margin-right:8px;vertical-align:-2px;">Logistique / Incoterms optimisables</label>
+            <label style="font-weight:400;margin:2px 0;"><input type="checkbox" name="lev" value="multi" style="width:auto;accent-color:var(--teal-dark);margin-right:8px;vertical-align:-2px;">Alternative crédible (autre fournisseur)</label>
+          </div>
+          <div class="res">
+            <div class="row"><span>Économie cible (an 1)</span><b class="nTarget">—</b></div>
+            <div class="row"><span>Ancrage d'ouverture (à demander)</span><b class="nOpen">—</b></div>
+            <div class="row"><span>Seuil de repli (à ne pas franchir)</span><b class="nFloor">—</b></div>
+            <div class="plan" style="margin-top:8px;font-size:.85rem;line-height:1.7;color:#c4cff2;"></div>
+            <div class="verdict verdictNego">—</div>
+          </div>
+          <p class="note">Règle métier classique : demander environ le double de l'objectif en ouverture pour laisser la place à la concession, et ne jamais dépasser 60&nbsp;% de l'objectif en repli sans contrepartie. L'agent Préparation de négociation (offre Pro) ajoute la décomposition de coûts de votre fournisseur.</p>
+        </form>
       </div>
     </div>
 
@@ -956,6 +1012,45 @@
             <div class="verdict rT">—</div>
           </div>
           <p class="note">Published benchmark: +40&nbsp;% time saved on P2P approvals with an AI-augmented foundation (<a href="https://www.corcentric.com/fr/blog/ia-achats/" target="_blank" rel="noopener">Corcentric</a>). This calculator only uses your data.</p>
+        </form>
+        <form class="tool audit" onsubmit="return false">
+          <h3>🔍 Express contract audit</h3>
+          <p class="desc">Paste your contract's text (or clause titles): the tool flags the essential clauses present and the ones missing against a standard supplier-contract baseline.</p>
+          <label>Contract text or clause list</label>
+          <textarea name="txt" rows="7" placeholder="e.g. Clause 5 — Price and revision… / Clause 12 — Confidentiality…"></textarea>
+          <div class="res">
+            <div class="row"><span>Essential clauses detected</span><b class="rN">—</b></div>
+            <div class="row"><span>Missing or undetected clauses</span><b class="rM">—</b></div>
+            <div class="misslist" style="margin-top:8px;font-size:.85rem;line-height:1.7;color:#c4cff2;"></div>
+            <div class="verdict verdictAudit">—</div>
+          </div>
+          <p class="note">Runs locally in your browser: no text is sent anywhere. The baseline covers the 12 clauses expected in a supplier contract (price, termination, GDPR, subcontracting, ESG…). For a full audit against your own playbook, the Contract-audit agent is included in the Pro plan.</p>
+        </form>
+
+        <form class="tool nego" onsubmit="return false">
+          <h3>🤝 Negotiation prep</h3>
+          <p class="desc">Set your target, tick your levers: the tool builds your anchor, your walk-away floor and the meeting playbook.</p>
+          <div class="two">
+            <div><label>Current yearly spend with supplier (€)</label><input name="spend" type="number" value="500000"></div>
+            <div><label>Saving target (%)</label><input name="obj" type="number" value="8" min="0" max="60"></div>
+          </div>
+          <label>Levers available to you</label>
+          <div class="levers" style="display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;font-size:.85rem;">
+            <label style="font-weight:400;margin:2px 0;"><input type="checkbox" name="lev" value="vol" style="width:auto;accent-color:var(--teal-dark);margin-right:8px;vertical-align:-2px;">Growing volume / consolidation</label>
+            <label style="font-weight:400;margin:2px 0;"><input type="checkbox" name="lev" value="duree" style="width:auto;accent-color:var(--teal-dark);margin-right:8px;vertical-align:-2px;">Multi-year commitment (2-3 yrs)</label>
+            <label style="font-weight:400;margin:2px 0;"><input type="checkbox" name="lev" value="paiement" style="width:auto;accent-color:var(--teal-dark);margin-right:8px;vertical-align:-2px;">Early payment possible</label>
+            <label style="font-weight:400;margin:2px 0;"><input type="checkbox" name="lev" value="spec" style="width:auto;accent-color:var(--teal-dark);margin-right:8px;vertical-align:-2px;">Adjustable specifications</label>
+            <label style="font-weight:400;margin:2px 0;"><input type="checkbox" name="lev" value="logistique" style="width:auto;accent-color:var(--teal-dark);margin-right:8px;vertical-align:-2px;">Logistics / Incoterms optimisable</label>
+            <label style="font-weight:400;margin:2px 0;"><input type="checkbox" name="lev" value="multi" style="width:auto;accent-color:var(--teal-dark);margin-right:8px;vertical-align:-2px;">Credible alternative supplier</label>
+          </div>
+          <div class="res">
+            <div class="row"><span>Target saving (year 1)</span><b class="nTarget">—</b></div>
+            <div class="row"><span>Opening anchor (to ask)</span><b class="nOpen">—</b></div>
+            <div class="row"><span>Walk-away floor (never below)</span><b class="nFloor">—</b></div>
+            <div class="plan" style="margin-top:8px;font-size:.85rem;line-height:1.7;color:#c4cff2;"></div>
+            <div class="verdict verdictNego">—</div>
+          </div>
+          <p class="note">Classic rule of thumb: ask for about twice your target at the opening to leave room for concessions, and never concede beyond 60&nbsp;% of the target without a trade-off. The Negotiation-prep agent (Pro plan) adds your supplier's cost breakdown.</p>
         </form>
       </div>
     </div>
@@ -1038,6 +1133,7 @@
     <h2 data-lang-sec="fr">La bibliothèque de <span class="hl">l'acheteur</span></h2>
     <h2 data-lang-sec="en" hidden>The buyer's <span class="hl">library</span></h2>
     <div class="library active" data-lang="fr">
+      <div class="lib-card"><h4>📝 Blog — IA achats 2026 : le guide européen</h4><p>Notre article de fond : adoption, freins données, agents IA dans les appels d'offres, CBAM — chiffres vérifiés et sourcés.</p><a href="blog/ia-achats-2026-europe.html">Lire l'article →</a></div>
       <div class="lib-card"><h4>📊 The 2026 European CPO Report — GEP</h4><p>L'état de mind des CPO européens : priorités, freins (données en tête), usages de l'IA.</p><a href="https://www.gep.com/research-reports/the-2026-european-cpo-report" target="_blank" rel="noopener">Lire le rapport ↗</a></div>
       <div class="lib-card"><h4>🛡️ Risk &amp; Resilience Study 2026 — IntegrityNext</h4><p>Comment les entreprises européennes pilotent les risques de durabilité de leur chaîne d'approvisionnement, et l'avance des gros investisseurs en IA.</p><a href="https://www.integritynext.com/resources/blog/article/supply-chain-risk-management-in-europe-insights-from-the-2026-risk-resilience-study" target="_blank" rel="noopener">Lire l'étude ↗</a></div>
       <div class="lib-card"><h4>🏗️ Baromètre résilience 2026 — France Supply Chain / Citwell</h4><p>Géopolitique en tête des risques, repli des investissements ESG, maturité en baisse : le baromètre de référence.</p><a href="https://www.francesupplychain.org/france-supply-chain-et-citwell-devoilent-leur-etude-sur-la-resilience-2026-52-des-entreprises-placent-la-geopolitique-en-tete-de-leurs-risques-supply-chain" target="_blank" rel="noopener">Lire le baromètre ↗</a></div>
@@ -1046,6 +1142,7 @@
       <div class="lib-card"><h4>🇪🇺 EU Supply Chain Tech Report 2026 — Oliver Wyman</h4><p>Technologies, startups et investissement dans la supply chain européenne.</p><a href="https://www.oliverwyman.com/our-expertise/insights/2026/feb/eu-supply-chain-tech-report-2026-ai-startups.html" target="_blank" rel="noopener">Lire le rapport ↗</a></div>
     </div>
     <div class="library" data-lang="en" hidden>
+      <div class="lib-card"><h4>📝 Blog — AI in procurement 2026: the European guide</h4><p>Our in-depth article: adoption, the data barrier, AI agents in tendering, CBAM — verified and sourced figures.</p><a href="blog/ia-achats-2026-europe.html">Read the article →</a></div>
       <div class="lib-card"><h4>📊 The 2026 European CPO Report — GEP</h4><p>The state of mind of European CPOs: priorities, barriers (data first), AI use cases.</p><a href="https://www.gep.com/research-reports/the-2026-european-cpo-report" target="_blank" rel="noopener">Read the report ↗</a></div>
       <div class="lib-card"><h4>🛡️ Risk &amp; Resilience Study 2026 — IntegrityNext</h4><p>How European companies manage supply chain sustainability risks, and the lead of heavy AI investors.</p><a href="https://www.integritynext.com/resources/blog/article/supply-chain-risk-management-in-europe-insights-from-the-2026-risk-resilience-study" target="_blank" rel="noopener">Read the study ↗</a></div>
       <div class="lib-card"><h4>🏗️ Resilience barometer 2026 — France Supply Chain / Citwell</h4><p>Geopolitics first among risks, ESG investment retreating, maturity declining: the reference barometer.</p><a href="https://www.francesupplychain.org/france-supply-chain-et-citwell-devoilent-leur-etude-sur-la-resilience-2026-52-des-entreprises-placent-la-geopolitique-en-tete-de-leurs-risques-supply-chain" target="_blank" rel="noopener">Read the barometer ↗</a></div>
@@ -1197,6 +1294,88 @@
           : 'i.e. the equivalent of ' + (Math.round(hours / 160) / 10) + ' full-time roles (1,600 h/yr)';
       }
       form.addEventListener('input', compute); compute();
+    });
+
+    // ---------- AUDIT DE CONTRAT ----------
+    var CLAUSES = [
+      { id: 'prix', kw: /(r[eé]vision|indexation|price (adjustment|revision)|prix unitaire|pricing)/i, fr: 'Prix & révision / indexation', en: 'Price & revision / indexation' },
+      { id: 'duree', kw: /(dur[eé]e|tacite|renouvellement|term (of|of the) (contract|agreement)|renewal|expiry)/i, fr: 'Durée & renouvellement', en: 'Term & renewal' },
+      { id: 'resiliation', kw: /(r[eé]siliation|r[eé]silier|termination|terminate)/i, fr: 'Résiliation (préavis, motifs)', en: 'Termination (notice, grounds)' },
+      { id: 'penalites', kw: /(p[eé]nalit|service level|SLA|niveau de service|liquidated damages)/i, fr: 'Pénalités & niveaux de service (SLA)', en: 'Penalties & service levels (SLA)' },
+      { id: 'garanties', kw: /(garantie|warrant)/i, fr: 'Garanties', en: 'Warranties' },
+      { id: 'responsabilite', kw: /(responsabilit|liabilit|indemnif|cap on liability)/i, fr: 'Responsabilité & plafond', en: 'Liability & cap' },
+      { id: 'confidentialite', kw: /(confidentialit|NDA|non-disclosure)/i, fr: 'Confidentialité', en: 'Confidentiality' },
+      { id: 'donnees', kw: /(RGPD|GDPR|donn[eé]es personnelles|data protection|DPA|traitement des donn[eé]es)/i, fr: 'Protection des données (RGPD)', en: 'Data protection (GDPR)' },
+      { id: 'pi', kw: /(propri[eé]t[eé] intellectuelle|intellectual property|copyright|licen[cs]e)/i, fr: 'Propriété intellectuelle', en: 'Intellectual property' },
+      { id: 'soustraitance', kw: /(sous[- ]traitant|subcontract)/i, fr: 'Sous-traitance', en: 'Subcontracting' },
+      { id: 'forcemajeure', kw: /(force majeure|act of god)/i, fr: 'Force majeure', en: 'Force majeure' },
+      { id: 'esg', kw: /(ESG|RSE|durabilit|sustainability|CSRD|devoir de vigilance|carbon)/i, fr: 'ESG / durabilité', en: 'ESG / sustainability' }
+    ];
+    document.querySelectorAll('form.audit').forEach(function (form) {
+      function compute() {
+        var txt = form.querySelector('[name="txt"]').value || '';
+        var fr = document.documentElement.lang !== 'en';
+        var missing = [];
+        CLAUSES.forEach(function (c) { if (txt && !c.kw.test(txt)) missing.push(fr ? c.fr : c.en); });
+        var found = txt ? CLAUSES.length - missing.length : CLAUSES.length;
+        form.querySelector('.rN').textContent = txt ? (found + ' / ' + CLAUSES.length) : '—';
+        form.querySelector('.rM').textContent = txt ? missing.length + ' / ' + CLAUSES.length : '—';
+        var list = form.querySelector('.misslist');
+        list.textContent = txt && missing.length ? (fr ? 'À faire ajouter : ' : 'To add: ') + missing.join(' · ') : '';
+        form.querySelector('.verdictAudit').textContent = !txt
+          ? (fr ? '➡️ Collez le texte de votre contrat pour lancer l\u2019analyse.' : '➡️ Paste your contract text to run the analysis.')
+          : missing.length === 0
+            ? (fr ? '✅ Les 12 clauses du socle standard sont repérées. Vérifiez maintenant leur fond, pas seulement leur titre.' : '✅ All 12 baseline clauses detected. Now review their substance, not just their titles.')
+            : found >= 9
+              ? (fr ? '⚠️ Socle presque complet : comblez les ' + missing.length + ' clause(s) manquante(s) avant signature.' : '⚠️ Baseline nearly complete: close the ' + missing.length + ' missing clause(s) before signing.')
+              : (fr ? '🛑 Contrat incomplet au regard du socle standard : ' + missing.length + ' clauses essentielles absentes. À renégocier.' : '🛑 Contract incomplete against the standard baseline: ' + missing.length + ' essential clauses missing. Renegotiate.');
+      }
+      form.addEventListener('input', compute); compute();
+    });
+
+    // ---------- PRÉPARATEUR DE NÉGOCIATION ----------
+    var LEVIERS = {
+      vol:       { fr: 'mettez en avant la hausse de volume ou la consolidation d\u2019autres sites pour justifier une remise sur quantité', en: 'lead with the volume growth or cross-site consolidation to justify a quantity discount' },
+      duree:     { fr: 'échangez l\u2019engagement de durée contre un engagement de prix ferme (avec clause de révision)', en: 'trade the multi-year commitment for firm pricing (with a revision clause)' },
+      paiement:  { fr: 'monétisez le paiement anticipé : un acompte se paye en escompte, pas en promesse', en: 'monetise early payment: an upfront instalment is paid for with a discount, not a promise' },
+      spec:      { fr: 'proposez d\u2019ajuster les spécifications là où elles dépassent le besoin réel (sur-qualité = sur-coût)', en: 'offer to adjust specifications where they exceed the real need (over-quality = over-cost)' },
+      logistique:{ fr: 'renégociez Incoterms, conditionnement ou fréquence de livraison : c\u2019est souvent la marge cachée du fournisseur', en: 'renegotiate Incoterms, packaging or delivery frequency: that is often the supplier\u2019s hidden margin' },
+      multi:     { fr: 'rendez l\u2019alternative crédible : une offre concurrente chiffrée vaut mieux que toute menace verbale', en: 'make the alternative credible: a priced competing quote beats any verbal threat' }
+    };
+    document.querySelectorAll('form.nego').forEach(function (form) {
+      function compute() {
+        var fr = document.documentElement.lang !== 'en';
+        var spend = num(form, 'spend'), obj = num(form, 'obj') / 100;
+        var target = spend * obj;
+        form.querySelector('.nTarget').textContent = fmt(target) + ' €';
+        form.querySelector('.nOpen').textContent = '- ' + fmt(spend * obj * 1.8) + ' €';
+        form.querySelector('.nFloor').textContent = '- ' + fmt(spend * obj * 0.6) + ' €';
+        var levers = Array.prototype.slice.call(form.querySelectorAll('[name="lev"]:checked')).map(function (el) { return el.value; });
+        var plan = form.querySelector('.plan');
+        var lines = [];
+        if (levers.length) {
+          lines.push(fr ? 'Argumentaire de séance :' : 'Meeting playbook:');
+          levers.forEach(function (l, i) { lines.push((i + 1) + '. ' + (fr ? LEVIERS[l].fr : LEVIERS[l].en)); });
+        } else {
+          lines.push(fr ? 'Cochez vos leviers pour générer l\u2019argumentaire de séance.' : 'Tick your levers to generate the meeting playbook.');
+        }
+        plan.innerHTML = lines.map(function (t) { return '<div>• ' + t + '</div>'; }).join('');
+        form.querySelector('.verdictNego').textContent = fr
+          ? (levers.length >= 3 ? '➡️ Position solide : ' + levers.length + ' leviers actifs. Ouvrez haut, concédez lentement, échangez toujours contre une contrepartie.' : '➡️ Position limitée : ' + levers.length + ' levier(s). Préparez des contreparties non monétaires (reporting, forecast, co-innovation).')
+          : (levers.length >= 3 ? '➡️ Strong position: ' + levers.length + ' active levers. Open high, concede slowly, always trade for something.' : '➡️ Limited position: ' + levers.length + ' lever(s). Prepare non-monetary trade-offs (reporting, forecasts, co-innovation).');
+      }
+      form.addEventListener('input', compute); form.addEventListener('change', compute); compute();
+    });
+
+    // ---------- NEWSLETTER (capture d'emails via mailto en attendant Buttondown) ----------
+    document.querySelectorAll('.nl-form').forEach(function (form) {
+      form.addEventListener('submit', function () {
+        var email = form.querySelector('[name="email"]').value || '';
+        window.location.href = 'mailto:contact@procurelab.eu?subject=' + encodeURIComponent('ABONNEMENT newsletter ProcureLab')
+          + '&body=' + encodeURIComponent('Bonjour, je souhaite recevoir la newsletter hebdomadaire ProcureLab.\nEmail : ' + email);
+        var card = form.closest('.c-card');
+        card.querySelectorAll('.nl-ok').forEach(function (el) { el.hidden = false; });
+      });
     });
 
     // ---------- CHECKLIST ----------
