@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 108" role="img" aria-label="ProcureLab — European procurement intelligence">
+  <defs>
+    <linearGradient id="plg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#68ccd1"/>
+      <stop offset=".45" stop-color="#0a3fb8"/>
+      <stop offset="1" stop-color="#001679"/>
+    </linearGradient>
+    <path id="arcTop3" d="M 24 110 A 86 86 0 1 1 196 110"/>
+    <path id="arcBottom3" d="M 28 110 A 82 82 0 0 0 192 110"/>
+  </defs>
+
+  <!-- Sceau (fond sombre : disque marine profond) -->
+  <g transform="translate(10,5) scale(0.4444)">
+    <circle cx="110" cy="110" r="104" fill="#000F52"/>
+    <circle cx="110" cy="110" r="103" fill="none" stroke="#F4F5FB" stroke-width="3"/>
+    <circle cx="110" cy="110" r="98" fill="none" stroke="#F4F5FB" stroke-width="1" opacity=".55"/>
+    <circle cx="110" cy="110" r="64" fill="url(#plg3)"/>
+    <circle cx="110" cy="110" r="70" fill="none" stroke="#68ccd1" stroke-width="1.2" stroke-dasharray="2 5" opacity=".8"/>
+    <text font-family="Montserrat, 'Segoe UI', Arial, sans-serif" font-weight="800" font-size="19"
+          letter-spacing="6" fill="#F4F5FB">
+      <textPath href="#arcTop3" startOffset="50%" text-anchor="middle">PROCURELAB</textPath>
+    </text>
+    <text font-family="Montserrat, 'Segoe UI', Arial, sans-serif" font-weight="700" font-size="13"
+          letter-spacing="3.2" fill="#F4F5FB">
+      <textPath href="#arcBottom3" startOffset="50%" text-anchor="middle">VERIFIED WEEKLY</textPath>
+    </text>
+    <g fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M96 80 L96 97 L82 138 A9 9 0 0 0 90 152 L130 152 A9 9 0 0 0 138 138 L124 97 L124 80"/>
+      <path d="M89 80 L131 80"/>
+    </g>
+    <path d="M89 122 L131 122 L131 140 Q131 147 124 147 L96 147 Q89 147 89 140 Z" fill="#68ccd1"/>
+    <path d="M110 96 L121 110 L114.5 110 L114.5 122 L105.5 122 L105.5 110 L99 110 Z" fill="#FFFFFF"/>
+    <circle cx="104" cy="88" r="2.7" fill="#FFFFFF" opacity=".95"/>
+    <circle cx="115" cy="92" r="1.9" fill="#68ccd1"/>
+  </g>
+
+  <!-- Wordmark (fond sombre) -->
+  <text x="112" y="60" textLength="278" lengthAdjust="spacingAndGlyphs"
+        font-family="Montserrat, 'Segoe UI', Arial, sans-serif" font-weight="800"
+        font-size="44" fill="#F4F5FB">procure<tspan fill="#68ccd1">lab</tspan></text>
+
+  <line x1="114" y1="74" x2="392" y2="74" stroke="#68ccd1" stroke-width="2"/>
+  <text x="114" y="94" font-family="Montserrat, 'Segoe UI', Arial, sans-serif" font-weight="700" font-size="10.5"
+        letter-spacing="2.7" fill="#9fb0e0">EUROPEAN PROCUREMENT INTELLIGENCE · VERIFIED WEEKLY</text>
+</svg>

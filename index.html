@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProcureLab — European Procurement Trends &amp; Digital Transformation Watch</title>
+  <meta name="description" content="ProcureLab — the weekly watch on procurement transformation across Europe: transformation, CAPEX, digitalisation, direct and indirect procurement — verified and sourced figures. Bilingual FR/EN.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ProcureLab — Procurement Intelligence, Europe">
+  <meta property="og:description" content="See procurement first. La veille hebdomadaire de la transformation achats en Europe : 5 domaines, 1 débat, des chiffres vérifiés et sourcés. Bilingue FR/EN.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo-icon.svg">
+  <meta property="og:url" content="">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Charte inspirée de www.synera.ch */
+      --navy: #001679; --navy-deep: #000a3d; --navy-mid: #0120a8;
+      --teal: #68ccd1; --teal-dark: #2ea6ad;
+      --bg: #f4f6fb; --card: #ffffff; --ink: #1c2340; --muted: #5b6478; --border: #e6eaf3;
+      --heading: 'Montserrat', -apple-system, 'Segoe UI', Arial, sans-serif;
+      --body: 'Lato', -apple-system, 'Segoe UI', Arial, sans-serif;
+      /* Couleur d'accent de chaque domaine */
+      --c-transfo: #68ccd1; --c-capex: #f0a63a; --c-digital: #5b7bff; --c-direct: #e46a6a; --c-indirect: #9a6ae4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--body); background: var(--bg); color: var(--ink); line-height: 1.65; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+    [hidden] { display: none !important; }
+
+    /* ---------- HERO ---------- */
+    .hero { position: relative; overflow: hidden; color: #fff; text-align: center;
+      background: linear-gradient(150deg, var(--navy-deep) 0%, var(--navy) 45%, var(--navy-mid) 100%);
+      padding: 80px 0 116px; }
+    .hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; filter: blur(70px); opacity: .35;
+      animation: float 9s ease-in-out infinite alternate; }
+    .hero::before { width: 420px; height: 420px; background: var(--teal); top: -140px; left: -120px; }
+    .hero::after { width: 380px; height: 380px; background: #3555ff; bottom: -160px; right: -100px; animation-delay: 3s; }
+    @keyframes float { from { transform: translateY(0) scale(1); } to { transform: translateY(40px) scale(1.15); } }
+    .hero .wrap { position: relative; z-index: 2; }
+    .hero .kicker { display: inline-block; background: rgba(104,204,209,.16); border: 1px solid var(--teal); color: var(--teal);
+      font-family: var(--heading); font-weight: 700; font-size: .74rem; letter-spacing: .16em; text-transform: uppercase;
+      border-radius: 999px; padding: 7px 20px; margin-bottom: 24px; animation: drop .7s ease both; }
+    .hero h1 { font-family: var(--heading); font-weight: 900; font-size: 2.7rem; line-height: 1.16; max-width: 860px;
+      margin: 0 auto; letter-spacing: -.01em; animation: drop .7s .1s ease both; }
+    .hero h1 .hl { color: var(--teal); }
+    .hero .sub { margin: 20px auto 0; max-width: 660px; color: #c4cff2; font-size: 1.06rem; animation: drop .7s .2s ease both; }
+    @keyframes drop { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    .hero-cta { margin-top: 32px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; animation: drop .7s .3s ease both; }
+    .btn { font-family: var(--heading); font-weight: 700; font-size: .92rem; padding: 13px 30px; border-radius: 999px;
+      cursor: pointer; border: 2px solid transparent; transition: transform .15s, box-shadow .15s, background .15s;
+      text-decoration: none; display: inline-block; }
+    .btn-teal { background: var(--teal); color: var(--navy-deep); }
+    .btn-teal:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(104,204,209,.4); text-decoration: none; }
+    .btn-ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.5); }
+    .btn-ghost:hover { background: rgba(255,255,255,.12); text-decoration: none; }
+    .lang-switch { margin-top: 38px; display: flex; gap: 10px; justify-content: center; }
+    .lang-switch button { font-family: var(--heading); font-size: .8rem; font-weight: 800; letter-spacing: .1em;
+      background: transparent; color: #fff; border: 2px solid var(--teal); border-radius: 999px; padding: 6px 22px;
+      cursor: pointer; transition: background .15s, color .15s; }
+    .lang-switch button.active { background: var(--teal); color: var(--navy-deep); }
+    .lang-switch button:not(.active):hover { background: rgba(104,204,209,.2); }
+
+    /* Bandeau logo (haut gauche) */
+    .topbar { position: sticky; top: 0; z-index: 60; display: flex; align-items: center;
+      justify-content: space-between; gap: 16px; padding: 10px 26px;
+      background: rgba(0,22,121,.95); backdrop-filter: blur(8px);
+      box-shadow: 0 2px 16px rgba(0,10,61,.3); }
+    .topbar a.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .topbar img { height: 38px; display: block; }
+    .topbar .lang-switch { margin-top: 0; }
+    .topbar .lang-switch button { padding: 4px 16px; font-size: .72rem; }
+    @media (max-width: 640px) { .topbar { padding: 8px 16px; } .topbar img { height: 30px; } }
+
+
+    /* ---------- TICKER ---------- */
+    .ticker { position: relative; z-index: 3; margin-top: -44px; background: var(--navy-deep); color: #dbe4ff;
+      border-top: 3px solid var(--teal); border-bottom: 3px solid var(--teal); overflow: hidden; padding: 11px 0; }
+    .ticker-inner { display: inline-flex; white-space: nowrap; animation: ticker 38s linear infinite; }
+    .ticker:hover .ticker-inner { animation-play-state: paused; }
+    .ticker-item { font-size: .86rem; padding: 0 34px; position: relative; }
+    .ticker-item::after { content: "•"; position: absolute; right: -6px; color: var(--teal); }
+    .ticker-item strong { color: var(--teal); }
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ---------- COMPTEURS ---------- */
+    .counters { margin-top: 34px; position: relative; z-index: 3; }
+    .counters .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    .counter { background: var(--card); border-radius: 14px; padding: 24px 18px 20px; text-align: center;
+      border: 1px solid var(--border); box-shadow: 0 14px 34px rgba(0,22,121,.12); transition: transform .2s; }
+    .counter:hover { transform: translateY(-4px); }
+    .counter .n { font-family: var(--heading); font-weight: 900; font-size: 2.4rem; color: var(--navy); line-height: 1; }
+    .counter .n small { font-size: 1.3rem; color: var(--teal-dark); }
+    .counter .l { font-size: .83rem; color: var(--muted); margin-top: 8px; }
+
+    main { padding: 20px 0 70px; }
+    section { margin: 56px 0; }
+    h2 { font-family: var(--heading); font-weight: 800; font-size: 1.7rem; margin-bottom: 30px; color: var(--navy);
+      text-align: center; letter-spacing: -.01em; }
+    h2 .hl { color: var(--teal-dark); }
+    h2::after { content: ""; display: block; width: 70px; height: 4px; background: var(--teal); border-radius: 2px; margin: 12px auto 0; }
+    .intro { text-align: center; color: var(--muted); max-width: 700px; margin: -12px auto 30px; font-size: .98rem; }
+
+    /* ---------- CHIFFRES VERIFIES ---------- */
+    .vgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .vcard { background: var(--card); border: 1px solid var(--border); border-top: 5px solid var(--teal);
+      border-radius: 14px; padding: 26px 26px 22px; box-shadow: 0 4px 16px rgba(0,22,121,.07);
+      display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
+    .vcard:hover { transform: translateY(-4px); box-shadow: 0 14px 34px rgba(0,22,121,.13); }
+    .vcard[data-d="transfo"]  { border-top-color: var(--c-transfo); }
+    .vcard[data-d="capex"]    { border-top-color: var(--c-capex); }
+    .vcard[data-d="digital"]  { border-top-color: var(--c-digital); }
+    .vcard[data-d="direct"]   { border-top-color: var(--c-direct); }
+    .vcard[data-d="indirect"] { border-top-color: var(--c-indirect); }
+    .vcard .dom { font-family: var(--heading); font-size: .68rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: .12em; color: var(--muted); margin-bottom: 10px; }
+    .vcard[data-d="transfo"] .dom  { color: var(--c-transfo); }
+    .vcard[data-d="capex"] .dom    { color: var(--c-capex); }
+    .vcard[data-d="digital"] .dom  { color: var(--c-digital); }
+    .vcard[data-d="direct"] .dom   { color: var(--c-direct); }
+    .vcard[data-d="indirect"] .dom { color: var(--c-indirect); }
+    .vcard .big { font-family: var(--heading); font-weight: 900; font-size: 2.6rem; color: var(--navy); line-height: 1.05; }
+    .vcard .what { color: var(--muted); font-size: .9rem; margin: 10px 0 14px; flex: 1; }
+    .vcard .src { font-size: .78rem; color: var(--muted); }
+    .method { text-align: center; color: var(--muted); font-size: .84rem; max-width: 760px; margin: 26px auto 0;
+      background: rgba(104,204,209,.1); border: 1px dashed var(--teal); border-radius: 10px; padding: 14px 22px; }
+
+    /* ---------- DOMAINES (ONGLETS) ---------- */
+    .tabs { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 26px; }
+    .tab-btn { font-family: var(--heading); font-weight: 700; font-size: .84rem; padding: 10px 20px; border-radius: 999px;
+      border: 2px solid var(--border); background: var(--card); color: var(--muted); cursor: pointer; transition: all .15s; }
+    .tab-btn:hover { border-color: var(--teal); color: var(--navy); }
+    .tab-btn.active { color: #fff; border-color: transparent; }
+    .tab-btn.active[data-tab="transfo"]  { background: var(--c-transfo);  color: #0d2b3d; }
+    .tab-btn.active[data-tab="capex"]    { background: var(--c-capex); }
+    .tab-btn.active[data-tab="digital"]  { background: var(--c-digital); }
+    .tab-btn.active[data-tab="direct"]   { background: var(--c-direct); }
+    .tab-btn.active[data-tab="indirect"] { background: var(--c-indirect); }
+    .panel { display: none; }
+    .panel.active { display: block; animation: drop .4s ease both; }
+    .domain-head { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+    .domain-head .ico { width: 54px; height: 54px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; background: var(--card); border: 2px solid var(--border); flex: 0 0 auto; }
+    .domain-head h3 { font-family: var(--heading); font-weight: 800; font-size: 1.25rem; color: var(--navy); }
+    .domain-head .state { font-size: .84rem; color: var(--muted); }
+    .trend { background: var(--card); border: 1px solid var(--border); border-left: 5px solid var(--teal);
+      border-radius: 12px; padding: 20px 24px; margin-bottom: 14px; box-shadow: 0 4px 14px rgba(0,22,121,.06); transition: transform .2s, box-shadow .2s; }
+    .trend:hover { transform: translateX(4px); box-shadow: 0 10px 26px rgba(0,22,121,.12); }
+    .trend h4 { font-family: var(--heading); font-weight: 700; font-size: 1rem; color: var(--navy); margin-bottom: 6px; }
+    .trend p { color: var(--muted); font-size: .93rem; }
+    .trend p strong { color: var(--ink); }
+    .trend .src { display: block; margin-top: 8px; font-size: .78rem; }
+    .trend .src a { font-weight: 600; }
+    .panel[data-panel="transfo"]  .trend { border-left-color: var(--c-transfo); }
+    .panel[data-panel="capex"]    .trend { border-left-color: var(--c-capex); }
+    .panel[data-panel="digital"]  .trend { border-left-color: var(--c-digital); }
+    .panel[data-panel="direct"]   .trend { border-left-color: var(--c-direct); }
+    .panel[data-panel="indirect"] .trend { border-left-color: var(--c-indirect); }
+    .panel .kfig { display: inline-flex; align-items: baseline; gap: 10px; background: var(--navy); color: #fff;
+      border-radius: 12px; padding: 12px 20px; margin-top: 6px; }
+    .panel .kfig b { font-family: var(--heading); font-weight: 900; font-size: 1.6rem; color: var(--teal); }
+    .panel .kfig span { font-size: .84rem; color: #c4cff2; }
+
+    /* ---------- DEBAT ---------- */
+    .debate { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .side { border-radius: 16px; padding: 30px 28px; color: #fff; position: relative; overflow: hidden; }
+    .side.pro { background: linear-gradient(140deg, #0120a8, var(--navy)); }
+    .side.con { background: linear-gradient(140deg, #0b4f56, #062e33); }
+    .side .pos { font-family: var(--heading); font-weight: 800; font-size: .7rem; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--teal); margin-bottom: 12px; }
+    .side h3 { font-family: var(--heading); font-weight: 800; font-size: 1.15rem; margin-bottom: 10px; }
+    .side p { color: #dbe4ff; font-size: .92rem; }
+    .debate-title { text-align: center; font-family: var(--heading); font-weight: 800; font-size: 1.3rem;
+      color: var(--navy); margin-bottom: 22px; }
+    .debate-cta { text-align: center; margin-top: 22px; }
+    @media (max-width: 760px) { .debate { grid-template-columns: 1fr; } }
+
+    /* ---------- TEMOIGNAGES ---------- */
+    .voices { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .voice { background: var(--navy); color: #fff; border-radius: 14px; padding: 28px 26px;
+      box-shadow: 0 12px 30px rgba(0,22,121,.2); position: relative; transition: transform .2s; }
+    .voice:hover { transform: translateY(-4px); }
+    .voice::before { content: "“"; position: absolute; top: 4px; left: 18px; font-family: Georgia, serif;
+      font-size: 4.6rem; color: var(--teal); opacity: .55; line-height: 1; }
+    .voice p { font-size: .95rem; color: #dbe2f8; margin-top: 26px; font-style: italic; }
+    .voice .who { margin-top: 16px; font-family: var(--heading); font-weight: 700; font-size: .85rem; color: var(--teal); }
+    .voice .who span { display: block; font-weight: 400; font-size: .76rem; color: #9fb0e0; margin-top: 2px; }
+
+    /* ---------- COMMUNAUTE ---------- */
+    .community { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .c-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 30px 26px;
+      text-align: center; transition: transform .2s, box-shadow .2s; }
+    .c-card:hover { transform: translateY(-5px); box-shadow: 0 16px 38px rgba(0,22,121,.14); }
+    .c-card .ico { font-size: 2rem; margin-bottom: 12px; }
+    .c-card h3 { font-family: var(--heading); font-weight: 800; color: var(--navy); font-size: 1.05rem; margin-bottom: 8px; }
+    .c-card p { color: var(--muted); font-size: .88rem; margin-bottom: 16px; }
+    .c-card .btn-sm { display: inline-block; font-family: var(--heading); font-weight: 700; font-size: .8rem;
+      padding: 9px 22px; border-radius: 999px; background: var(--teal); color: var(--navy-deep); text-decoration: none; }
+    .c-card .btn-sm:hover { filter: brightness(1.08); text-decoration: none; }
+
+    /* ---------- OUTILS ---------- */
+    .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 800px) { .tools { grid-template-columns: 1fr; } }
+    .tool { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 28px 28px 24px;
+      box-shadow: 0 4px 16px rgba(0,22,121,.07); }
+    .tool h3 { font-family: var(--heading); font-weight: 800; color: var(--navy); font-size: 1.12rem; margin-bottom: 4px; }
+    .tool .desc { color: var(--muted); font-size: .86rem; margin-bottom: 18px; }
+    .tool label { display: block; font-size: .8rem; font-weight: 700; color: var(--ink); margin: 12px 0 4px; }
+    .tool input { width: 100%; padding: 9px 12px; border: 1.5px solid var(--border); border-radius: 8px;
+      font: inherit; font-size: .92rem; color: var(--ink); background: #fbfcfe; }
+    .tool input:focus { outline: none; border-color: var(--teal); }
+    .tool .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .tool .res { margin-top: 18px; background: var(--navy); border-radius: 12px; padding: 16px 20px; color: #fff; }
+    .tool .res .row { display: flex; justify-content: space-between; gap: 10px; font-size: .88rem; padding: 4px 0; color: #c4cff2; }
+    .tool .res .row b { color: var(--teal); font-family: var(--heading); }
+    .tool .res .verdict { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.15);
+      font-family: var(--heading); font-weight: 700; font-size: .92rem; color: #fff; }
+    .tool .note { font-size: .74rem; color: var(--muted); margin-top: 12px; }
+
+    /* ---------- CHECKLIST ---------- */
+    .check-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 30px 32px; box-shadow: 0 4px 16px rgba(0,22,121,.07); max-width: 760px; margin: 0 auto; }
+    .check-wrap .progress { height: 10px; background: #edf0f8; border-radius: 99px; overflow: hidden; margin: 14px 0 22px; }
+    .check-wrap .progress i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--teal), var(--navy));
+      border-radius: 99px; transition: width .3s; }
+    .check-wrap .plabel { font-family: var(--heading); font-weight: 700; font-size: .84rem; color: var(--navy); }
+    .check-wrap li { list-style: none; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: .92rem; }
+    .check-wrap li:last-child { border-bottom: none; }
+    .check-wrap input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--teal-dark); margin-right: 12px; vertical-align: -3px; }
+    .check-wrap li.done label { color: var(--muted); text-decoration: line-through; }
+    .check-wrap .src { font-size: .78rem; color: var(--muted); margin-top: 16px; }
+
+    /* ---------- GLOSSAIRE / BIBLIOTHEQUE ---------- */
+    .gloss { max-width: 760px; margin: 0 auto; }
+    .gloss details { background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px 20px; margin-bottom: 10px; }
+    .gloss summary { cursor: pointer; font-family: var(--heading); font-weight: 700; color: var(--navy); font-size: .95rem; }
+    .gloss details p { color: var(--muted); font-size: .9rem; margin-top: 10px; }
+    .library { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .lib-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px;
+      transition: transform .2s, box-shadow .2s; }
+    .lib-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,22,121,.12); }
+    .lib-card h4 { font-family: var(--heading); font-weight: 800; color: var(--navy); font-size: .98rem; margin-bottom: 8px; }
+    .lib-card p { color: var(--muted); font-size: .86rem; margin-bottom: 12px; }
+    .lib-card a { font-size: .82rem; }
+
+    /* ---------- SOURCES / FOOTER ---------- */
+    details.sources { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px 26px; }
+    details.sources summary { cursor: pointer; font-family: var(--heading); font-weight: 700; color: var(--navy); }
+    details.sources ul { margin: 16px 0 4px 4px; font-size: .88rem; list-style: none; }
+    details.sources li { margin-bottom: 8px; padding-left: 18px; position: relative; }
+    details.sources li::before { content: "›"; position: absolute; left: 0; color: var(--teal-dark); font-weight: 800; }
+    a { color: var(--navy); text-decoration: none; font-weight: 600; }
+    a:hover { color: var(--teal-dark); text-decoration: underline; }
+    footer.site { background: var(--navy-deep); color: #c4cff2; padding: 40px 0; font-size: .88rem; text-align: center; }
+    footer.site strong { color: #fff; }
+    footer.site .socials { margin-top: 16px; }
+    footer.site .socials a { display: inline-block; background: var(--teal); color: var(--navy-deep);
+      font-family: var(--heading); font-weight: 800; font-size: .8rem; padding: 9px 24px; border-radius: 999px; }
+    footer.site .socials a:hover { text-decoration: none; filter: brightness(1.08); }
+
+    [data-lang] { display: none; }
+    [data-lang].active { display: block; }
+    @media (max-width: 640px) { .hero h1 { font-size: 1.7rem; } .counter .n { font-size: 2rem; } }
+    @media print { .hero { background: var(--navy); } }
+  </style>
+</head>
+<body>
+
+<!-- ==================== BANDEAU LOGO ==================== -->
+<nav class="topbar" aria-label="Marque">
+  <a class="brand" href="#" aria-label="ProcureLab — retour en haut">
+    <img src="assets/logo-dark.svg" alt="ProcureLab — Procurement Intelligence, Europe">
+  </a>
+  <div class="lang-switch" role="tablist" aria-label="Choix de la langue / Language selection">
+    <button type="button" class="active" data-lang-btn="fr" aria-pressed="true">FR</button>
+    <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+  </div>
+</nav>
+
+<!-- ==================== HERO ==================== -->
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker" data-lang-badge="fr">Édition hebdomadaire · Semaine 50 · 10 décembre 2026</span>
+    <span class="kicker" data-lang-badge="en" hidden>Weekly edition · Week 50 · 10 December 2026</span>
+    <h1 data-lang-h="fr">Le pouls de l'achats européen, <span class="hl">en 5 domaines</span>.</h1>
+    <h1 data-lang-h="en" hidden>Europe's procurement pulse, <span class="hl">across 5 domains</span>.</h1>
+    <p class="sub" data-lang-p="fr">Transformation, CAPEX, digitalisation, achats directs et indirects : chaque semaine, la dynamique de la fonction achats en Europe, en chiffres vérifiés et sourcés. L'essentiel en 3 minutes.</p>
+    <p class="sub" data-lang-p="en" hidden>Transformation, CAPEX, digitalisation, direct and indirect procurement: every week, the momentum of procurement across Europe, in verified and sourced figures. The essentials in 3 minutes.</p>
+    <div class="hero-cta">
+      <a class="btn btn-teal" href="#chiffres" data-lang-cta="fr">Voir les chiffres ↓</a>
+      <a class="btn btn-teal" href="#chiffres" data-lang-cta="en" hidden>See the figures ↓</a>
+      <a class="btn btn-ghost share" href="#" data-lang-cta2="fr">Partager sur LinkedIn</a>
+      <a class="btn btn-ghost share" href="#" hidden data-lang-cta2="en">Share on LinkedIn</a>
+    </div>
+    <div class="lang-switch" role="tablist" aria-label="Choix de la langue / Language selection">
+      <button type="button" class="active" data-lang-btn="fr" aria-pressed="true">FR</button>
+      <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== TICKER ==================== -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner" data-lang-t="fr" id="tickerFr"></div>
+  <div class="ticker-inner" data-lang-t="en" id="tickerEn" hidden></div>
+</div>
+
+<!-- ==================== COMPTEURS ==================== -->
+<div class="counters">
+  <div class="wrap">
+    <div class="grid">
+      <div class="counter"><div class="n"><span class="count" data-to="60" data-prefix="&gt;">0</span><small>&nbsp;%</small></div>
+        <div class="l" data-lang-c1="fr">des directions achats utilisent l'IA en 2026 (25&nbsp;% en 2024)</div>
+        <div class="l" data-lang-c1="en" hidden>of procurement teams use AI in 2026 (25&nbsp;% in 2024)</div></div>
+      <div class="counter"><div class="n"><span class="count" data-to="77">0</span><small>&nbsp;%</small></div>
+        <div class="l" data-lang-c2="fr">des CPO européens citent les données comme frein n°1 à l'IA</div>
+        <div class="l" data-lang-c2="en" hidden>of European CPOs cite data as the #1 barrier to AI</div></div>
+      <div class="counter"><div class="n"><span class="count" data-to="70">0</span><small>&nbsp;%</small></div>
+        <div class="l" data-lang-c3="fr">des appels d'offres opérationnels réalisables par des agents IA</div>
+        <div class="l" data-lang-c3="en" hidden>of operational tenders could be run by AI agents</div></div>
+      <div class="counter"><div class="n"><span class="count" data-to="40" data-prefix="+">0</span><small>&nbsp;%</small></div>
+        <div class="l" data-lang-c4="fr">de temps gagné sur les validations grâce au P2P augmenté par l'IA</div>
+        <div class="l" data-lang-c4="en" hidden>time saved on approvals with AI-augmented P2P</div></div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ==================== CHIFFRES VERIFIES ==================== -->
+  <section id="chiffres">
+    <h2 data-lang-sec="fr">Les chiffres de la semaine, <span class="hl">vérifiés et sourcés</span></h2>
+    <h2 data-lang-sec="en" hidden>This week's figures, <span class="hl">verified and sourced</span></h2>
+
+    <div data-lang="fr" class="active">
+      <div class="vgrid">
+        <div class="vcard" data-d="transfo">
+          <div class="dom">Transformation</div>
+          <div class="big">77&nbsp;%</div>
+          <p class="what">des directeurs achats (CPO) européens interrogés citent la qualité et l'infrastructure des données comme principal frein à l'adoption de l'IA.</p>
+          <div class="src">Source : <a href="https://www.gep.com/research-reports/the-2026-european-cpo-report" target="_blank" rel="noopener">GEP — The 2026 European CPO Report</a></div>
+        </div>
+        <div class="vcard" data-d="digital">
+          <div class="dom">Digitalisation</div>
+          <div class="big">&gt;60&nbsp;%</div>
+          <p class="what">des directions achats utilisent l'IA en 2026, contre 40&nbsp;% en 2025 et 25&nbsp;% en 2024.</p>
+          <div class="src">Source : <a href="https://www.corcentric.com/fr/blog/ia-achats/" target="_blank" rel="noopener">Corcentric — IA &amp; Achats 2026</a></div>
+        </div>
+        <div class="vcard" data-d="digital">
+          <div class="dom">Digitalisation</div>
+          <div class="big">70&nbsp;%</div>
+          <p class="what">des appels d'offres opérationnels pourraient être réalisés par des agents IA autonomes, dans des cadres de gouvernance définis (estimation publiée par des observateurs du secteur).</p>
+          <div class="src">Sources : <a href="https://provigis.com/blog/conformite/tendances-achats-2026/" target="_blank" rel="noopener">Provigis</a> · <a href="https://artofprocurement.com/blog/state-of-ai-in-procurement/" target="_blank" rel="noopener">Art of Procurement</a></div>
+        </div>
+        <div class="vcard" data-d="indirect">
+          <div class="dom">Processus / Indirect</div>
+          <div class="big">+40&nbsp;%</div>
+          <p class="what">de temps gagné sur les cycles de validation après intégration d'un socle Procure-to-Pay avec IA — cas documenté d'une ETI industrielle.</p>
+          <div class="src">Source : <a href="https://www.corcentric.com/fr/blog/ia-achats/" target="_blank" rel="noopener">Corcentric — IA &amp; Achats 2026</a></div>
+        </div>
+        <div class="vcard" data-d="capex">
+          <div class="dom">CAPEX</div>
+          <div class="big">22&nbsp;%</div>
+          <p class="what">des entreprises déclarent des investissements ESG structurés en 2026, contre 58&nbsp;% en 2025 ; les investissements dédiés à la planification et aux achats reculent de 30 points.</p>
+          <div class="src">Source : <a href="https://www.francesupplychain.org/france-supply-chain-et-citwell-devoilent-leur-etude-sur-la-resilience-2026-52-des-entreprises-placent-la-geopolitique-en-tete-de-leurs-risques-supply-chain" target="_blank" rel="noopener">France Supply Chain / Citwell — Baromètre 2026</a></div>
+        </div>
+        <div class="vcard" data-d="direct">
+          <div class="dom">Achats directs</div>
+          <div class="big">52&nbsp;%</div>
+          <p class="what">des entreprises placent la géopolitique en tête de leurs risques supply chain (baromètre de résilience, panel européen).</p>
+          <div class="src">Source : <a href="https://www.francesupplychain.org/france-supply-chain-et-citwell-devoilent-leur-etude-sur-la-resilience-2026-52-des-entreprises-placent-la-geopolitique-en-tete-de-leurs-risques-supply-chain" target="_blank" rel="noopener">France Supply Chain / Citwell — Baromètre 2026</a></div>
+        </div>
+      </div>
+      <p class="method">📌 Méthodologie : chaque chiffre est repris tel quel de l'étude liée, dans son périmètre propre (panel, pays et année variants selon les sources). Ces chiffres mesurent des choses différentes et ne sont pas comparables entre eux — c'est pourquoi ils ne sont pas agrégés en un « score ».</p>
+    </div>
+
+    <div data-lang="en">
+      <div class="vgrid">
+        <div class="vcard" data-d="transfo">
+          <div class="dom">Transformation</div>
+          <div class="big">77&nbsp;%</div>
+          <p class="what">of surveyed European CPOs cite data quality and infrastructure as the main barrier to AI adoption.</p>
+          <div class="src">Source: <a href="https://www.gep.com/research-reports/the-2026-european-cpo-report" target="_blank" rel="noopener">GEP — The 2026 European CPO Report</a></div>
+        </div>
+        <div class="vcard" data-d="digital">
+          <div class="dom">Digitalisation</div>
+          <div class="big">&gt;60&nbsp;%</div>
+          <p class="what">of procurement teams use AI in 2026, up from 40&nbsp;% in 2025 and 25&nbsp;% in 2024.</p>
+          <div class="src">Source: <a href="https://www.corcentric.com/fr/blog/ia-achats/" target="_blank" rel="noopener">Corcentric — AI &amp; Procurement 2026</a></div>
+        </div>
+        <div class="vcard" data-d="digital">
+          <div class="dom">Digitalisation</div>
+          <div class="big">70&nbsp;%</div>
+          <p class="what">of operational tenders could be run by autonomous AI agents within defined governance frameworks (published industry estimate).</p>
+          <div class="src">Sources: <a href="https://provigis.com/blog/conformite/tendances-achats-2026/" target="_blank" rel="noopener">Provigis</a> · <a href="https://artofprocurement.com/blog/state-of-ai-in-procurement/" target="_blank" rel="noopener">Art of Procurement</a></div>
+        </div>
+        <div class="vcard" data-d="indirect">
+          <div class="dom">Process / Indirect</div>
+          <div class="big">+40&nbsp;%</div>
+          <p class="what">time saved on approval cycles after deploying an AI-augmented Procure-to-Pay foundation — documented case of a mid-sized industrial company.</p>
+          <div class="src">Source: <a href="https://www.corcentric.com/fr/blog/ia-achats/" target="_blank" rel="noopener">Corcentric — AI &amp; Procurement 2026</a></div>
+        </div>
+        <div class="vcard" data-d="capex">
+          <div class="dom">CAPEX</div>
+          <div class="big">22&nbsp;%</div>
+          <p class="what">of companies report structured ESG investment in 2026, down from 58&nbsp;% in 2025; investment in planning and procurement is down 30 points.</p>
+          <div class="src">Source: <a href="https://www.francesupplychain.org/france-supply-chain-et-citwell-devoilent-leur-etude-sur-la-resilience-2026-52-des-entreprises-placent-la-geopolitique-en-tete-de-leurs-risques-supply-chain" target="_blank" rel="noopener">France Supply Chain / Citwell — 2026 barometer</a></div>
+        </div>
+        <div class="vcard" data-d="direct">
+          <div class="dom">Direct procurement</div>
+          <div class="big">52&nbsp;%</div>
+          <p class="what">of companies rank geopolitics as their top supply chain risk (resilience barometer, European panel).</p>
+          <div class="src">Source: <a href="https://www.francesupplychain.org/france-supply-chain-et-citwell-devoilent-leur-etude-sur-la-resilience-2026-52-des-entreprises-placent-la-geopolitique-en-tete-de-leurs-risques-supply-chain" target="_blank" rel="noopener">France Supply Chain / Citwell — 2026 barometer</a></div>
+        </div>
+      </div>
+      <p class="method">📌 Methodology: each figure is quoted as published in the linked study, within its own scope (panel, countries and year vary across sources). These figures measure different things and are not comparable with one another — which is why they are not aggregated into a single “score”.</p>
+    </div>
+  </section>
+
+  <!-- ==================== DOMAINES ==================== -->
+  <section id="domaines">
+    <h2 data-lang-sec="fr">5 domaines, <span class="hl">5 dynamiques</span></h2>
+    <h2 data-lang-sec="en" hidden>5 domains, <span class="hl">5 momentum stories</span></h2>
+
+    <!-- ===== Bloc FR ===== -->
+    <div data-lang="fr" class="active">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="transfo">🔄 Transformation</button>
+        <button class="tab-btn" data-tab="capex">🏗️ CAPEX</button>
+        <button class="tab-btn" data-tab="digital">⚡ Digitalisation</button>
+        <button class="tab-btn" data-tab="direct">🏭 Direct</button>
+        <button class="tab-btn" data-tab="indirect">🧩 Indirect</button>
+      </div>
+
+      <div class="panel active" data-panel="transfo">
+        <div class="domain-head"><div class="ico">🔄</div>
+          <div><h3>Transformation achats</h3>
+          <div class="state">L'état d'esprit : passer de centre de coût à moteur de valeur.</div></div></div>
+        <div class="trend">
+          <h4>77 % des CPO : les données, frein n°1 de l'IA</h4>
+          <p>L'enquête 2026 sur les CPO européens confirme que l'expérimentation laisse place à une industrialisation sélective — mais <strong>la qualité et l'infrastructure des données</strong> restent le premier obstacle.</p>
+          <span class="src">Source : <a href="https://www.gep.com/research-reports/the-2026-european-cpo-report" target="_blank" rel="noopener">GEP — European CPO Report 2026</a></span>
+        </div>
+        <div class="trend">
+          <h4>« Recoder l'achats » : le message de DPW Amsterdam</h4>
+          <p>Face aux 2&nbsp;200+ participants du salon, un consensus : la fonction achats vit <strong>sa plus grande ère de transformation</strong>, et repenser son mode de fonctionnement est un prérequis.</p>
+          <span class="src">Source : <a href="https://cpostrategy.media/blog/2026/05/27/what-will-make-or-break-todays-cpo/" target="_blank" rel="noopener">CPOstrategy / DPW Amsterdam 2026</a></span>
+        </div>
+        <div class="kfig"><b>77&nbsp;%</b><span>des CPO européens pointent les données comme principal frein à la transformation</span></div>
+      </div>
+
+      <div class="panel" data-panel="capex">
+        <div class="domain-head"><div class="ico">🏗️</div>
+          <div><h3>Achats &amp; CAPEX</h3>
+          <div class="state">L'état d'esprit : le carbone entre dans l'équation d'investissement.</div></div></div>
+        <div class="trend">
+          <h4>CBAM en vigueur : le capex de conformité devient réalité</h4>
+          <p>Effectif depuis le <strong>1er janvier 2026</strong>, le CBAM impose des données carbone fournisseurs et pèse sur la trésorerie : les équipes achats instrumentent les contrats avec <strong>clauses d'émissions et coût total ajusté au carbone</strong> — un impact direct sur les arbitrages d'investissement.</p>
+          <span class="src">Source : <a href="https://keystoneprocurement.eu/procurement-in-2026-from-ai-experimentation-to-selective-industrialisation-in-private-sector-practice/" target="_blank" rel="noopener">Keystone Procurement — Procurement in 2026</a></span>
+        </div>
+        <div class="trend">
+          <h4>Les investissements ESG structurés reculent fortement</h4>
+          <p>Selon le baromètre 2026 France Supply Chain / Citwell, les investissements ESG structurés chutent <strong>de 58&nbsp;% à 22&nbsp;% en un an</strong>, et ceux dédiés à la planification et aux achats reculent de 30 points. La pression sur les capex de transition s'intensifie… dans les deux sens.</p>
+          <span class="src">Source : <a href="https://www.francesupplychain.org/france-supply-chain-et-citwell-devoilent-leur-etude-sur-la-resilience-2026-52-des-entreprises-placent-la-geopolitique-en-tete-de-leurs-risques-supply-chain" target="_blank" rel="noopener">France Supply Chain / Citwell — Baromètre 2026</a></span>
+        </div>
+        <div class="kfig"><b>22&nbsp;%</b><span>des entreprises investissent encore structurellement dans l'ESG, contre 58&nbsp;% il y a un an</span></div>
+      </div>
+
+      <div class="panel" data-panel="digital">
+        <div class="domain-head"><div class="ico">⚡</div>
+          <div><h3>Digitalisation</h3>
+          <div class="state">L'état d'esprit : de l'expérimentation à l'industrialisation encadrée.</div></div></div>
+        <div class="trend">
+          <h4>Les agents IA passent en production</h4>
+          <p>Les agents autonomes exécutent déjà des séquences complètes : cahiers des charges, consultations, analyse des offres, génération de contrats. Jusqu'à <strong>70&nbsp;% des appels d'offres opérationnels</strong> pourraient leur être confiés, sous gouvernance.</p>
+          <span class="src">Sources : <a href="https://itsocial.fr/intelligence-artificielle/intelligence-artificielle-articles/agents-dia-ia-agentique-en-production-les-grands-groupes-francais-les-deploient-sur-une-plateforme-partagee-avec-un-responsable-par-agen/" target="_blank" rel="noopener">IT Social</a> · <a href="https://artofprocurement.com/blog/state-of-ai-in-procurement/" target="_blank" rel="noopener">Art of Procurement</a></span>
+        </div>
+        <div class="trend">
+          <h4>+40&nbsp;% de temps gagné sur les validations P2P</h4>
+          <p>Le socle Procure-to-Pay augmenté par l'IA délivre des gains mesurables : jusqu'à <strong>+40&nbsp;% sur les cycles de validation</strong>. Le marché européen de l'analytique achats progresse en parallèle ($1,8&nbsp;Md en 2026, triplé attendu d'ici 2035).</p>
+          <span class="src">Sources : <a href="https://www.corcentric.com/fr/blog/ia-achats/" target="_blank" rel="noopener">Corcentric</a> · <a href="https://www.morganreedinsights.com/european-procurement-analytics-market/" target="_blank" rel="noopener">Morgan Reed</a></span>
+        </div>
+        <div class="kfig"><b>70&nbsp;%</b><span>des appels d'offres opérationnels réalisables par des agents IA encadrés</span></div>
+      </div>
+
+      <div class="panel" data-panel="direct">
+        <div class="domain-head"><div class="ico">🏭</div>
+          <div><h3>Achats directs</h3>
+          <div class="state">L'état d'esprit : la résilience avant le prix.</div></div></div>
+        <div class="trend">
+          <h4>La géopolitique, risque n°1 pour 52&nbsp;% des entreprises</h4>
+          <p>Le baromètre 2026 France Supply Chain / Citwell place la géopolitique en tête des risques, devant la conformité et la demande. Pour les matières et composants critiques, <strong>les stratégies de dual sourcing et de nearshoring restent la réponse dominante</strong> en Europe.</p>
+          <span class="src">Source : <a href="https://www.francesupplychain.org/france-supply-chain-et-citwell-devoilent-leur-etude-sur-la-resilience-2026-52-des-entreprises-placent-la-geopolitique-en-tete-de-leurs-risques-supply-chain" target="_blank" rel="noopener">France Supply Chain / Citwell — Baromètre 2026</a></span>
+        </div>
+        <div class="trend">
+          <h4>Le carbone devient un critère de sélection des fournisseurs directs</h4>
+          <p>Plus de <strong>52&nbsp;% des entreprises européennes</strong> utilisent déjà l'IA pour piloter les risques de durabilité de leur chaîne d'approvisionnement — et la CSRD resserrée fait du reporting de la catégorie « achats de biens et services » un enjeu de sélection fournisseur.</p>
+          <span class="src">Sources : <a href="https://www.integritynext.com/resources/blog/article/supply-chain-risk-management-in-europe-insights-from-the-2026-risk-resilience-study" target="_blank" rel="noopener">IntegrityNext 2026</a> · <a href="https://www.oliverwyman.com/our-expertise/insights/2026/feb/eu-supply-chain-tech-report-2026-ai-startups.html" target="_blank" rel="noopener">Oliver Wyman</a></span>
+        </div>
+        <div class="kfig"><b>52&nbsp;%</b><span>des entreprises citent la géopolitique comme premier risque supply chain</span></div>
+      </div>
+
+      <div class="panel" data-panel="indirect">
+        <div class="domain-head"><div class="ico">🧩</div>
+        <div><h3>Achats indirects</h3>
+          <div class="state">L'état d'esprit : la dépense tech et services sous surveillance.</div></div></div>
+        <div class="trend">
+          <h4>Le « rabais IA » entre dans les négociations</h4>
+          <p>Les directions achats exigent désormais que les <strong>gains de productivité générés par l'IA</strong> se répercutent dans les prix des prestataires — un nouveau levier qui exige de décoder la structure de coûts des fournisseurs de services et de technologie.</p>
+          <span class="src">Source : <a href="https://provigis.com/blog/conformite/tendances-achats-2026/" target="_blank" rel="noopener">Provigis — Tendances achats 2026</a></span>
+        </div>
+        <div class="trend">
+          <h4>Gouvernance des outils d'IA : l'AI Act s'invite dans les achats indirects</h4>
+          <p>Acheter un agent IA, c'est acheter un outil réglementé : transparence des modèles, sécurité, conformité. Les entreprises doivent <strong>exiger des garanties de gouvernance de leurs fournisseurs d'IA agentique</strong> — une nouvelle grille d'évaluation pour la dépense indirecte.</p>
+          <span class="src">Source : <a href="https://www.journaldunet.com/intelligence-artificielle/1559625-ce-que-les-entreprises-doivent-exiger-des-fournisseurs-d-ia-agentique/" target="_blank" rel="noopener">Journal du Net</a></span>
+        </div>
+        <div class="kfig"><b>52&nbsp;%</b><span>des entreprises européennes utilisent l'IA pour piloter les risques de durabilité de leurs fournisseurs — <a href="https://www.integritynext.com/resources/blog/article/supply-chain-risk-management-in-europe-insights-from-the-2026-risk-resilience-study" target="_blank" rel="noopener" style="color:#68ccd1">IntegrityNext 2026</a></span></div>
+      </div>
+    </div>
+
+    <!-- ===== Bloc EN ===== -->
+    <div data-lang="en">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="transfo">🔄 Transformation</button>
+        <button class="tab-btn" data-tab="capex">🏗️ CAPEX</button>
+        <button class="tab-btn" data-tab="digital">⚡ Digitalisation</button>
+        <button class="tab-btn" data-tab="direct">🏭 Direct</button>
+        <button class="tab-btn" data-tab="indirect">🧩 Indirect</button>
+      </div>
+
+      <div class="panel active" data-panel="transfo">
+        <div class="domain-head"><div class="ico">🔄</div>
+          <div><h3>Procurement transformation</h3>
+          <div class="state">The mindset: from cost centre to value engine.</div></div></div>
+        <div class="trend">
+          <h4>77% of CPOs: data is the #1 barrier to AI</h4>
+          <p>The 2026 European CPO survey confirms experimentation is giving way to selective industrialisation — but <strong>data quality and infrastructure</strong> remain the top obstacle.</p>
+          <span class="src">Source: <a href="https://www.gep.com/research-reports/the-2026-european-cpo-report" target="_blank" rel="noopener">GEP — European CPO Report 2026</a></span>
+        </div>
+        <div class="trend">
+          <h4>“Recoding procurement”: the message of DPW Amsterdam</h4>
+          <p>Among the 2,200+ attendees, one consensus: procurement is living through <strong>its most transformative era ever</strong>, and redesigning how it operates is a prerequisite for success.</p>
+          <span class="src">Source: <a href="https://cpostrategy.media/blog/2026/05/27/what-will-make-or-break-todays-cpo/" target="_blank" rel="noopener">CPOstrategy / DPW Amsterdam 2026</a></span>
+        </div>
+        <div class="kfig"><b>77&nbsp;%</b><span>of European CPOs point to data as the main barrier to transformation</span></div>
+      </div>
+
+      <div class="panel" data-panel="capex">
+        <div class="domain-head"><div class="ico">🏗️</div>
+          <div><h3>Procurement &amp; CAPEX</h3>
+          <div class="state">The mindset: carbon enters the investment equation.</div></div></div>
+        <div class="trend">
+          <h4>CBAM in force: compliance capex becomes real</h4>
+          <p>Live since <strong>1 January 2026</strong>, CBAM requires supplier carbon data and hits cash flow: teams are instrumenting contracts with <strong>emissions clauses and carbon-adjusted total cost of ownership</strong> — a direct impact on investment trade-offs.</p>
+          <span class="src">Source: <a href="https://keystoneprocurement.eu/procurement-in-2026-from-ai-experimentation-to-selective-industrialisation-in-private-sector-practice/" target="_blank" rel="noopener">Keystone Procurement — Procurement in 2026</a></span>
+        </div>
+        <div class="trend">
+          <h4>Structured ESG investment is falling sharply</h4>
+          <p>The 2026 France Supply Chain / Citwell barometer shows structured ESG investment dropping <strong>from 58% to 22% in one year</strong>, with planning and procurement investment down 30 points. Pressure on transition capex intensifies — both ways.</p>
+          <span class="src">Source: <a href="https://www.francesupplychain.org/france-supply-chain-et-citwell-devoilent-leur-etude-sur-la-resilience-2026-52-des-entreprises-placent-la-geopolitique-en-tete-de-leurs-risques-supply-chain" target="_blank" rel="noopener">France Supply Chain / Citwell — 2026 barometer</a></span>
+        </div>
+        <div class="kfig"><b>22&nbsp;%</b><span>of companies still invest structurally in ESG, down from 58% a year ago</span></div>
+      </div>
+
+      <div class="panel" data-panel="digital">
+        <div class="domain-head"><div class="ico">⚡</div>
+          <div><h3>Digitalisation</h3>
+          <div class="state">The mindset: from experimentation to governed industrialisation.</div></div></div>
+        <div class="trend">
+          <h4>AI agents move into production</h4>
+          <p>Autonomous agents already run complete workflows: specifications, RFPs, bid analysis, contract generation. Up to <strong>70% of operational tenders</strong> could be delegated to governed agents.</p>
+          <span class="src">Sources: <a href="https://itsocial.fr/intelligence-artificielle/intelligence-artificielle-articles/agents-dia-ia-agentique-en-production-les-grands-groupes-francais-les-deploient-sur-une-plateforme-partagee-avec-un-responsable-par-agen/" target="_blank" rel="noopener">IT Social</a> · <a href="https://artofprocurement.com/blog/state-of-ai-in-procurement/" target="_blank" rel="noopener">Art of Procurement</a></span>
+        </div>
+        <div class="trend">
+          <h4>+40% time saved on P2P approvals</h4>
+          <p>AI-augmented Procure-to-Pay delivers measurable gains: up to <strong>+40% on approval cycles</strong>. The European procurement analytics market grows in parallel ($1.8bn in 2026, expected to triple by 2035).</p>
+          <span class="src">Sources: <a href="https://www.corcentric.com/fr/blog/ia-achats/" target="_blank" rel="noopener">Corcentric</a> · <a href="https://www.morganreedinsights.com/european-procurement-analytics-market/" target="_blank" rel="noopener">Morgan Reed</a></span>
+        </div>
+        <div class="kfig"><b>70&nbsp;%</b><span>of operational tenders could be run by governed AI agents</span></div>
+      </div>
+
+      <div class="panel" data-panel="direct">
+        <div class="domain-head"><div class="ico">🏭</div>
+          <div><h3>Direct procurement</h3>
+          <div class="state">The mindset: resilience before price.</div></div></div>
+        <div class="trend">
+          <h4>Geopolitics is the #1 risk for 52% of companies</h4>
+          <p>The 2026 France Supply Chain / Citwell barometer puts geopolitics first, ahead of compliance and demand. For critical materials and components, <strong>dual sourcing and nearshoring remain Europe's dominant answer</strong>.</p>
+          <span class="src">Source: <a href="https://www.francesupplychain.org/france-supply-chain-et-citwell-devoilent-leur-etude-sur-la-resilience-2026-52-des-entreprises-placent-la-geopolitique-en-tete-de-leurs-risques-supply-chain" target="_blank" rel="noopener">France Supply Chain / Citwell — 2026 barometer</a></span>
+        </div>
+        <div class="trend">
+          <h4>Carbon becomes a selection criterion for direct suppliers</h4>
+          <p>Over <strong>52% of European companies</strong> already use AI to manage sustainability-related supply chain risks — and the tightened CSRD makes Category 1 (purchased goods and services) reporting a supplier-selection issue.</p>
+          <span class="src">Sources: <a href="https://www.integritynext.com/resources/blog/article/supply-chain-risk-management-in-europe-insights-from-the-2026-risk-resilience-study" target="_blank" rel="noopener">IntegrityNext 2026</a> · <a href="https://www.oliverwyman.com/our-expertise/insights/2026/feb/eu-supply-chain-tech-report-2026-ai-startups.html" target="_blank" rel="noopener">Oliver Wyman</a></span>
+        </div>
+        <div class="kfig"><b>52&nbsp;%</b><span>of companies rank geopolitics as their #1 supply chain risk</span></div>
+      </div>
+
+      <div class="panel" data-panel="indirect">
+        <div class="domain-head"><div class="ico">🧩</div>
+        <div><h3>Indirect procurement</h3>
+          <div class="state">The mindset: tech and services spend under scrutiny.</div></div></div>
+        <div class="trend">
+          <h4>The "AI discount" enters negotiations</h4>
+          <p>Procurement teams now require <strong>AI-generated productivity gains</strong> to be passed on in providers' prices — a new lever that demands decoding the cost structures of services and technology suppliers.</p>
+          <span class="src">Source: <a href="https://provigis.com/blog/conformite/tendances-achats-2026/" target="_blank" rel="noopener">Provigis — Procurement trends 2026</a></span>
+        </div>
+        <div class="trend">
+          <h4>AI Act governance enters indirect spend</h4>
+          <p>Buying an AI agent means buying a regulated tool: model transparency, security, compliance. Companies must <strong>demand governance guarantees from their agentic AI suppliers</strong> — a new evaluation grid for indirect spend.</p>
+          <span class="src">Source: <a href="https://www.journaldunet.com/intelligence-artificielle/1559625-ce-que-les-entreprises-doivent-exiger-des-fournisseurs-d-ia-agentique/" target="_blank" rel="noopener">Journal du Net</a></span>
+        </div>
+        <div class="kfig"><b>52&nbsp;%</b><span>of European companies use AI to manage supplier sustainability risks — <a href="https://www.integritynext.com/resources/blog/article/supply-chain-risk-management-in-europe-insights-from-the-2026-risk-resilience-study" target="_blank" rel="noopener" style="color:#68ccd1">IntegrityNext 2026</a></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DEBAT ==================== -->
+  <section id="debat">
+    <h2 data-lang-sec="fr">Le débat de la <span class="hl">semaine</span></h2>
+    <h2 data-lang-sec="en" hidden>This week's <span class="hl">debate</span></h2>
+    <div data-lang="fr" class="active">
+      <p class="debate-title">Faut-il industrialiser l'IA achats avant d'avoir assaini ses données ?</p>
+      <div class="debate">
+        <div class="side pro">
+          <div class="pos">Camp Oui</div>
+          <h3>La vitesse d'abord</h3>
+          <p>Les gains sont déjà mesurables (+40&nbsp;% sur les validations P2P) et les agents IA produisent eux-mêmes de la donnée propre en cours de route. Attendre, c'est creuser l'écart avec les 15&nbsp;% d'entreprises qui investissent massivement — et qui ont déjà 3&nbsp;× d'avance en industrialisation technologique.</p>
+        </div>
+        <div class="side con">
+          <div class="pos">Camp Non</div>
+          <h3>Les fondations d'abord</h3>
+          <p>Pour 77&nbsp;% des CPO européens, les données sont le frein n°1. Industrialiser sur des données sales, c'est automatiser ses erreurs : les agents IA exécuteront vite… des processus défaillants. La gouvernance d'abord — c'est aussi l'exigence de l'AI Act.</p>
+        </div>
+      </div>
+      <div class="debate-cta">
+        <a class="btn btn-teal share" href="#">🗳️ Voter en commentaire sur LinkedIn</a>
+        <p class="method" style="margin-top:20px">📚 Arguments sourcés : 77&nbsp;% données frein n°1 (<a href="https://www.gep.com/research-reports/the-2026-european-cpo-report" target="_blank" rel="noopener">GEP 2026</a>) · +40&nbsp;% P2P (<a href="https://www.corcentric.com/fr/blog/ia-achats/" target="_blank" rel="noopener">Corcentric</a>) · l'avance des 15&nbsp;% de gros investisseurs en industrialisation technologique (<a href="https://www.integritynext.com/resources/blog/article/supply-chain-risk-management-in-europe-insights-from-the-2026-risk-resilience-study" target="_blank" rel="noopener">IntegrityNext 2026</a>).</p>
+      </div>
+    </div>
+    <div data-lang="en">
+      <p class="debate-title">Should procurement industrialise AI before cleaning up its data?</p>
+      <div class="debate">
+        <div class="side pro">
+          <div class="pos">Team Yes</div>
+          <h3>Speed first</h3>
+          <p>The gains are already measurable (+40% on P2P approvals) and AI agents generate clean data along the way. Waiting widens the gap with the top 15% of heavy investors — who already hold a 3× lead in technology industrialisation.</p>
+        </div>
+        <div class="side con">
+          <div class="pos">Team No</div>
+          <h3>Foundations first</h3>
+          <p>For 77% of European CPOs, data is the #1 barrier. Industrialising on dirty data means automating your mistakes: agents will run fast… failing processes. Governance first — that is also what the AI Act demands.</p>
+        </div>
+      </div>
+      <div class="debate-cta">
+        <a class="btn btn-teal share" href="#">🗳️ Vote in the comments on LinkedIn</a>
+        <p class="method" style="margin-top:20px">📚 Sourced arguments: 77% data as #1 barrier (<a href="https://www.gep.com/research-reports/the-2026-european-cpo-report" target="_blank" rel="noopener">GEP 2026</a>) · +40% P2P (<a href="https://www.corcentric.com/fr/blog/ia-achats/" target="_blank" rel="noopener">Corcentric</a>) · the lead of the top 15% investors in technology industrialisation (<a href="https://www.integritynext.com/resources/blog/article/supply-chain-risk-management-in-europe-insights-from-the-2026-risk-resilience-study" target="_blank" rel="noopener">IntegrityNext 2026</a>).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TEMOIGNAGES ==================== -->
+  <section id="temoignages">
+    <h2 data-lang-sec="fr">Ils l'ont <span class="hl">dit</span></h2>
+    <h2 data-lang-sec="en" hidden>In their <span class="hl">own words</span></h2>
+    <div class="voices">
+      <div class="voice">
+        <p>Stop asking for a seat at the table — bring your own table.</p>
+        <div class="who">Ard Verboon <span>CPO, Schneider Electric — <a href="https://procurementmag.com/interviews/the-procurement-interview-ard-verboon" target="_blank" rel="noopener">Procurement Magazine</a></span></div>
+      </div>
+      <div class="voice">
+        <p data-lang-v="fr">« En 2026, un CPO se fera — ou se défera — sur une seule capacité : convertir l'incertitude en valeur pilotée, mesurable et rapide. »</p>
+        <p data-lang-v="en" hidden>“In 2026, a CPO will be made — or broken — by one capability: converting uncertainty into governed, measurable value at speed.”</p>
+        <div class="who"><em>Digital Transformation in Procurement</em>, Kogan Page <span><a href="https://cpostrategy.media/blog/2026/05/27/what-will-make-or-break-todays-cpo/" target="_blank" rel="noopener">CPOstrategy</a></span></div>
+      </div>
+      <div class="voice">
+        <p data-lang-v2="fr">« Le temps de recoder l'achats, c'est maintenant. » — message entendu par les 2&nbsp;200+ participants de DPW Amsterdam 2026.</p>
+        <p data-lang-v2="en" hidden>“The time to RECODE procurement is now.” — the message heard by the 2,200+ attendees of DPW Amsterdam 2026.</p>
+        <div class="who">Cyril Wasem <span>CPO, The Vita Group — DPW Amsterdam 2026</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== COMMUNAUTE ==================== -->
+  <section id="communaute">
+    <h2 data-lang-sec="fr">Créons la dynamique <span class="hl">ensemble</span></h2>
+    <h2 data-lang-sec="en" hidden>Let's build the momentum <span class="hl">together</span></h2>
+    <div class="community">
+      <div class="c-card">
+        <div class="ico">🗳️</div>
+        <h3 data-lang-sec="fr">Réagissez au débat</h3>
+        <h3 data-lang-sec="en" hidden>Join the debate</h3>
+        <p data-lang-sec="fr">Chaque semaine, une question tranchée. Votre avis en commentaire nourrit la suivante.</p>
+        <p data-lang-sec="en" hidden>Every week, one sharp question. Your comment feeds the next edition.</p>
+        <a class="btn-sm share" href="#" data-lang-sec="fr">Réagir sur LinkedIn</a>
+        <a class="btn-sm share" href="#" hidden data-lang-sec="en">React on LinkedIn</a>
+      </div>
+      <div class="c-card">
+        <div class="ico">📡</div>
+        <h3 data-lang-sec="fr">Suggérez un sujet</h3>
+        <h3 data-lang-sec="en" hidden>Suggest a topic</h3>
+        <p data-lang-sec="fr">Une tendance à décrypter, un signal faible repéré ? Proposez-le pour la prochaine édition.</p>
+        <p data-lang-sec="en" hidden>A trend to decode, a weak signal spotted? Suggest it for the next edition.</p>
+        <a class="btn-sm share" href="#" data-lang-sec="fr">Proposer via LinkedIn</a>
+        <a class="btn-sm share" href="#" hidden data-lang-sec="en">Suggest via LinkedIn</a>
+      </div>
+      <div class="c-card">
+        <div class="ico">🚀</div>
+        <h3 data-lang-sec="fr">Diffusez la veille</h3>
+        <h3 data-lang-sec="en" hidden>Spread the watch</h3>
+        <p data-lang-sec="fr">Cette page est faite pour être partagée : envoyez-la à vos réseaux achats en un clic.</p>
+        <p data-lang-sec="en" hidden>This page is made to be shared: send it to your procurement network in one click.</p>
+        <a class="btn-sm share" href="#" data-lang-sec="fr">Partager la page</a>
+        <a class="btn-sm share" href="#" hidden data-lang-sec="en">Share the page</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== OUTILS ==================== -->
+  <section id="outils">
+    <h2 data-lang-sec="fr">La boîte à outils de <span class="hl">l'acheteur</span></h2>
+    <h2 data-lang-sec="en" hidden>The buyer's <span class="hl">toolbox</span></h2>
+    <p class="intro" data-lang-sec="fr">Des calculateurs qui travaillent avec vos propres données. Tout est calculé dans votre navigateur : rien n'est envoyé, rien n'est stocké.</p>
+    <p class="intro" data-lang-sec="en" hidden>Calculators that work with your own data. Everything is computed in your browser: nothing is sent, nothing is stored.</p>
+
+    <!-- Outils — FR -->
+    <div data-lang="fr" class="active">
+      <div class="tools">
+        <form class="tool tco" onsubmit="return false">
+          <h3>⚖️ Comparateur de TCO carbone</h3>
+          <p class="desc">Comparez deux fournisseurs en intégrant le coût carbone — la logique du CBAM et du TCO ajusté au carbone.</p>
+          <div class="two">
+            <div>
+              <label>Fournisseur A — prix unitaire (€)</label><input name="puA" type="number" step="0.01" value="100">
+              <label>Fournisseur A — logistique (€/unité)</label><input name="logA" type="number" step="0.01" value="5">
+              <label>Fournisseur A — émissions (tCO₂e/unité)</label><input name="co2A" type="number" step="0.001" value="0.5">
+            </div>
+            <div>
+              <label>Fournisseur B — prix unitaire (€)</label><input name="puB" type="number" step="0.01" value="95">
+              <label>Fournisseur B — logistique (€/unité)</label><input name="logB" type="number" step="0.01" value="7">
+              <label>Fournisseur B — émissions (tCO₂e/unité)</label><input name="co2B" type="number" step="0.001" value="0.8">
+            </div>
+          </div>
+          <div class="two">
+            <div><label>Volume annuel (unités)</label><input name="vol" type="number" value="10000"></div>
+            <div><label>Prix du carbone (€/tCO₂e)</label><input name="prixC" type="number" value="80"></div>
+          </div>
+          <div class="res">
+            <div class="row"><span>TCO annuel — Fournisseur A</span><b class="rA">—</b></div>
+            <div class="row"><span>TCO annuel — Fournisseur B</span><b class="rB">—</b></div>
+            <div class="row"><span>Surcoût carbone de B vs A</span><b class="rC">—</b></div>
+            <div class="verdict verdictTco">—</div>
+          </div>
+          <p class="note">Le prix du carbone est à votre main : vous pouvez y placer votre prix interne du carbone ou une référence de marché. Les émissions sont à obtenir de vos fournisseurs — c'est précisément l'exigence du CBAM depuis le 1er janvier 2026.</p>
+        </form>
+
+        <form class="tool roi" onsubmit="return false">
+          <h3>📈 ROI digitalisation des processus</h3>
+          <p class="desc">Estimez l'économie annuelle d'automatiser une tâche achats (validations, demandes, saisies…).</p>
+          <label>Volume traité par semaine (validations, demandes…)</label><input name="vol" type="number" value="200">
+          <label>Temps par unité (minutes)</label><input name="min" type="number" value="12">
+          <label>Part automatisable (%)</label><input name="pct" type="number" value="40" min="0" max="100">
+          <label>Coût horaire chargé (€)</label><input name="taux" type="number" value="45">
+          <div class="res">
+            <div class="row"><span>Heures libérées par an</span><b class="rH">—</b></div>
+            <div class="row"><span>Économie annuelle estimée</span><b class="rE">—</b></div>
+            <div class="verdict rT">—</div>
+          </div>
+          <p class="note">Repère publié : +40&nbsp;% de temps gagné sur les validations P2P après intégration d'un socle IA (<a href="https://www.corcentric.com/fr/blog/ia-achats/" target="_blank" rel="noopener">Corcentric</a>). Ce calculateur n'utilise que vos données.</p>
+        </form>
+      </div>
+    </div>
+
+    <!-- Outils — EN -->
+    <div data-lang="en">
+      <div class="tools">
+        <form class="tool tco" onsubmit="return false">
+          <h3>⚖️ Carbon TCO comparator</h3>
+          <p class="desc">Compare two suppliers including the carbon cost — the logic behind CBAM and carbon-adjusted TCO.</p>
+          <div class="two">
+            <div>
+              <label>Supplier A — unit price (€)</label><input name="puA" type="number" step="0.01" value="100">
+              <label>Supplier A — logistics (€/unit)</label><input name="logA" type="number" step="0.01" value="5">
+              <label>Supplier A — emissions (tCO₂e/unit)</label><input name="co2A" type="number" step="0.001" value="0.5">
+            </div>
+            <div>
+              <label>Supplier B — unit price (€)</label><input name="puB" type="number" step="0.01" value="95">
+              <label>Supplier B — logistics (€/unit)</label><input name="logB" type="number" step="0.01" value="7">
+              <label>Supplier B — emissions (tCO₂e/unit)</label><input name="co2B" type="number" step="0.001" value="0.8">
+            </div>
+          </div>
+          <div class="two">
+            <div><label>Annual volume (units)</label><input name="vol" type="number" value="10000"></div>
+            <div><label>Carbon price (€/tCO₂e)</label><input name="prixC" type="number" value="80"></div>
+          </div>
+          <div class="res">
+            <div class="row"><span>Annual TCO — Supplier A</span><b class="rA">—</b></div>
+            <div class="row"><span>Annual TCO — Supplier B</span><b class="rB">—</b></div>
+            <div class="row"><span>B's carbon premium vs A</span><b class="rC">—</b></div>
+            <div class="verdict verdictTco">—</div>
+          </div>
+          <p class="note">The carbon price is yours to set: your internal carbon price or a market reference. Emissions data must come from your suppliers — exactly what CBAM has required since 1 January 2026.</p>
+        </form>
+
+        <form class="tool roi" onsubmit="return false">
+          <h3>📈 Process digitalisation ROI</h3>
+          <p class="desc">Estimate the annual saving from automating a procurement task (approvals, requests, data entry…).</p>
+          <label>Weekly volume (approvals, requests…)</label><input name="vol" type="number" value="200">
+          <label>Time per unit (minutes)</label><input name="min" type="number" value="12">
+          <label>Automatable share (%)</label><input name="pct" type="number" value="40" min="0" max="100">
+          <label>Fully loaded hourly cost (€)</label><input name="taux" type="number" value="45">
+          <div class="res">
+            <div class="row"><span>Hours freed per year</span><b class="rH">—</b></div>
+            <div class="row"><span>Estimated annual saving</span><b class="rE">—</b></div>
+            <div class="verdict rT">—</div>
+          </div>
+          <p class="note">Published benchmark: +40&nbsp;% time saved on P2P approvals with an AI-augmented foundation (<a href="https://www.corcentric.com/fr/blog/ia-achats/" target="_blank" rel="noopener">Corcentric</a>). This calculator only uses your data.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CHECKLIST ==================== -->
+  <section id="checklist">
+    <h2 data-lang-sec="fr">Checklist : évaluer un fournisseur <span class="hl">d'IA agentique</span></h2>
+    <h2 data-lang-sec="en" hidden>Checklist: assess an <span class="hl">agentic AI supplier</span></h2>
+    <div class="check-wrap">
+      <div data-lang="fr" class="active">
+        <span class="plabel">Progression : <span class="pcount">0 / 8</span></span>
+        <div class="progress"><i></i></div>
+        <ul class="checklist">
+          <li><label><input type="checkbox"> Le fournisseur documente la gouvernance de ses agents (responsable désigné par agent)</label></li>
+          <li><label><input type="checkbox"> Transparence sur les modèles utilisés et leurs limites</label></li>
+          <li><label><input type="checkbox"> Garanties de sécurité et de conformité écrites (AI Act, RGPD)</label></li>
+          <li><label><input type="checkbox"> Traçabilité des décisions prises par les agents (journal d'audit)</label></li>
+          <li><label><input type="checkbox"> Cadre de délégation défini : périmètre et limites d'autonomie des agents</label></li>
+          <li><label><input type="checkbox"> Plan de formation de nos équipes à l'outil</label></li>
+          <li><label><input type="checkbox"> Préservation des savoir-faire critiques (pas de dépendance opaque)</label></li>
+          <li><label><input type="checkbox"> Droit d'audit et réversibilité contractuelle des données</label></li>
+        </ul>
+        <p class="src">Checklist construite à partir des exigences publiées sur la gouvernance des fournisseurs d'IA agentique — <a href="https://www.journaldunet.com/intelligence-artificielle/1559625-ce-que-les-entreprises-doivent-exiger-des-fournisseurs-d-ia-agentique/" target="_blank" rel="noopener">Journal du Net</a> et retours des grands groupes (<a href="https://itsocial.fr/intelligence-artificielle/intelligence-artificielle-articles/agents-dia-ia-agentique-en-production-les-grands-groupes-francais-les-deploient-sur-une-plateforme-partagee-avec-un-responsable-par-agen/" target="_blank" rel="noopener">IT Social</a>). Vos coches restent dans votre navigateur.</p>
+      </div>
+      <div data-lang="en">
+        <span class="plabel">Progress: <span class="pcount">0 / 8</span></span>
+        <div class="progress"><i></i></div>
+        <ul class="checklist">
+          <li><label><input type="checkbox"> The supplier documents agent governance (an owner designated per agent)</label></li>
+          <li><label><input type="checkbox"> Transparency on the models used and their limits</label></li>
+          <li><label><input type="checkbox"> Written security and compliance guarantees (AI Act, GDPR)</label></li>
+          <li><label><input type="checkbox"> Traceability of agent decisions (audit log)</label></li>
+          <li><label><input type="checkbox"> Defined delegation framework: scope and autonomy limits of agents</label></li>
+          <li><label><input type="checkbox"> Training plan for our teams on the tool</label></li>
+          <li><label><input type="checkbox"> Preservation of critical know-how (no opaque dependency)</label></li>
+          <li><label><input type="checkbox"> Audit rights and contractual data reversibility</label></li>
+        </ul>
+        <p class="src">Checklist built from published requirements for agentic AI supplier governance — <a href="https://www.journaldunet.com/intelligence-artificielle/1559625-ce-que-les-entreprises-doivent-exiger-des-fournisseurs-d-ia-agentique/" target="_blank" rel="noopener">Journal du Net</a> and large-corporation feedback (<a href="https://itsocial.fr/intelligence-artificielle/intelligence-artificielle-articles/agents-dia-ia-agentique-en-production-les-grands-groupes-francais-les-deploient-sur-une-plateforme-partagee-avec-un-responsable-par-agen/" target="_blank" rel="noopener">IT Social</a>). Your ticks stay in your browser.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== GLOSSAIRE ==================== -->
+  <section id="glossaire">
+    <h2 data-lang-sec="fr">Le glossaire de <span class="hl">l'acheteur augmenté</span></h2>
+    <h2 data-lang-sec="en" hidden>The augmented buyer's <span class="hl">glossary</span></h2>
+    <div class="gloss active" data-lang="fr">
+      <details><summary>P2P — Procure-to-Pay</summary><p>Le processus bout-en-bout de la demande d'achat au paiement de la facture. C'est le terrain privilégié de la digitalisation : validations, factures, catégorisation des dépenses.</p></details>
+      <details><summary>S2C — Source-to-Contract</summary><p>Le processus amont : du sourcing à la signature du contrat (consultations, appels d'offres, négociation). Domaine où les agents IA progressent le plus vite.</p></details>
+      <details><summary>TCO — Total Cost of Ownership</summary><p>Le coût complet d'un achat au-delà du prix : logistique, usage, maintenance, risques… Sa déclinaison récente : le TCO ajusté au carbone, qui intègre le coût des émissions.</p></details>
+      <details><summary>CBAM — Mécanisme d'ajustement carbone aux frontières</summary><p>Réglementation européenne en vigueur depuis le 1er janvier 2026 : les importateurs doivent déclarer — et payer — le carbone contenu dans certains biens importés. Impact direct sur les achats et la trésorerie.</p></details>
+      <details><summary>CSRD — Directive sur la publication d'informations en matière de durabilité</summary><p>Oblige les entreprises (périmètre resserré : &gt;1 000 salariés et 450 M€ de CA) à publier leurs impacts durables, dont ceux de leur chaîne de valeur — la catégorie « achats de biens et services » en première ligne.</p></details>
+      <details><summary>AI Act — Règlement européen sur l'IA</summary><p>Cadre européen de gouvernance de l'IA : transparence, gestion des risques, obligations selon le niveau de risque des systèmes. S'applique aux outils d'IA achetés.</p></details>
+      <details><summary>Agent IA (IA agentique)</summary><p>Un logiciel capable d'exécuter une séquence de tâches de façon autonome dans un cadre défini : rédiger un cahier des charges, lancer une consultation, analyser des offres. Diffère d'un simple assistant : il agit, sous gouvernance.</p></details>
+      <details><summary>Dual sourcing</summary><p>Stratégie consistant à sourcer une même famille d'achat auprès de deux fournisseurs (ou régions) pour réduire le risque de rupture. Réponse dominante au risque géopolitique.</p></details>
+      <details><summary>Nearshoring / Friendshoring</summary><p>Relocaliser la production près de chez soi (nearshoring) ou chez des pays alliés (friendshoring) pour réduire l'exposition géopolitique des approvisionnements directs.</p></details>
+      <details><summary>Achats sauvages (maverick spend)</summary><p>Achats passés hors des processus et contrats négociés. L'un des premiers gains documentés de la digitalisation du P2P : moins d'achats hors processus, meilleure consolidation des données.</p></details>
+      <details><summary>Rabais IA</summary><p>Tendance de négociation : exiger des fournisseurs de services qu'ils répercutent dans leurs prix les gains de productivité générés par l'IA.</p></details>
+      <details><summary>Tail spend</summary><p>La longue traîne des achats indirects : de nombreuses petites dépenses, peu stratégiques, coûteuses à traiter manuellement — cible naturelle de l'automatisation.</p></details>
+    </div>
+    <div class="gloss" data-lang="en" hidden>
+      <details><summary>P2P — Procure-to-Pay</summary><p>The end-to-end process from purchase request to invoice payment. The prime ground for digitalisation: approvals, invoices, spend classification.</p></details>
+      <details><summary>S2C — Source-to-Contract</summary><p>The upstream process: from sourcing to contract signature (RFPs, tenders, negotiation). Where AI agents progress fastest.</p></details>
+      <details><summary>TCO — Total Cost of Ownership</summary><p>The full cost of a purchase beyond price: logistics, usage, maintenance, risks… Its recent variant: the carbon-adjusted TCO, which includes the cost of emissions.</p></details>
+      <details><summary>CBAM — Carbon Border Adjustment Mechanism</summary><p>EU regulation in force since 1 January 2026: importers must declare — and pay for — the carbon embedded in certain imported goods. A direct hit on procurement and cash flow.</p></details>
+      <details><summary>CSRD — Corporate Sustainability Reporting Directive</summary><p>Requires companies (tightened scope: &gt;1,000 employees and €450m turnover) to publish sustainability impacts, including those of their value chain — with the "purchased goods and services" category on the front line.</p></details>
+      <details><summary>AI Act — EU AI Regulation</summary><p>The EU framework for AI governance: transparency, risk management, obligations by risk level. Applies to the AI tools you buy.</p></details>
+      <details><summary>AI agent (agentic AI)</summary><p>Software able to run a sequence of tasks autonomously within a defined frame: draft a specification, launch an RFP, analyse bids. Different from a chatbot: it acts, under governance.</p></details>
+      <details><summary>Dual sourcing</summary><p>Sourcing the same category from two suppliers (or regions) to reduce disruption risk. The dominant answer to geopolitical risk.</p></details>
+      <details><summary>Nearshoring / Friendshoring</summary><p>Moving production closer to home (nearshoring) or to allied countries (friendshoring) to reduce the geopolitical exposure of direct supply.</p></details>
+      <details><summary>Maverick spend</summary><p>Purchases made outside negotiated processes and contracts. One of the first documented gains of P2P digitalisation: fewer off-process purchases, better data consolidation.</p></details>
+      <details><summary>AI discount</summary><p>A negotiation trend: requiring service suppliers to pass on AI-generated productivity gains in their prices.</p></details>
+      <details><summary>Tail spend</summary><p>The long tail of indirect procurement: many small, low-strategy purchases that are costly to process manually — a natural target for automation.</p></details>
+    </div>
+  </section>
+
+  <!-- ==================== BIBLIOTHEQUE ==================== -->
+  <section id="bibliotheque">
+    <h2 data-lang-sec="fr">La bibliothèque de <span class="hl">l'acheteur</span></h2>
+    <h2 data-lang-sec="en" hidden>The buyer's <span class="hl">library</span></h2>
+    <div class="library active" data-lang="fr">
+      <div class="lib-card"><h4>📊 The 2026 European CPO Report — GEP</h4><p>L'état de mind des CPO européens : priorités, freins (données en tête), usages de l'IA.</p><a href="https://www.gep.com/research-reports/the-2026-european-cpo-report" target="_blank" rel="noopener">Lire le rapport ↗</a></div>
+      <div class="lib-card"><h4>🛡️ Risk &amp; Resilience Study 2026 — IntegrityNext</h4><p>Comment les entreprises européennes pilotent les risques de durabilité de leur chaîne d'approvisionnement, et l'avance des gros investisseurs en IA.</p><a href="https://www.integritynext.com/resources/blog/article/supply-chain-risk-management-in-europe-insights-from-the-2026-risk-resilience-study" target="_blank" rel="noopener">Lire l'étude ↗</a></div>
+      <div class="lib-card"><h4>🏗️ Baromètre résilience 2026 — France Supply Chain / Citwell</h4><p>Géopolitique en tête des risques, repli des investissements ESG, maturité en baisse : le baromètre de référence.</p><a href="https://www.francesupplychain.org/france-supply-chain-et-citwell-devoilent-leur-etude-sur-la-resilience-2026-52-des-entreprises-placent-la-geopolitique-en-tete-de-leurs-risques-supply-chain" target="_blank" rel="noopener">Lire le baromètre ↗</a></div>
+      <div class="lib-card"><h4>⚙️ Procurement in 2026 — Keystone Procurement</h4><p>De l'expérimentation IA à l'industrialisation sélective : ce que font réellement les directions achats privées.</p><a href="https://keystoneprocurement.eu/procurement-in-2026-from-ai-experimentation-to-selective-industrialisation-in-private-sector-practice/" target="_blank" rel="noopener">Lire l'analyse ↗</a></div>
+      <div class="lib-card"><h4>🤖 IA &amp; Achats 2026 — Corcentric</h4><p>D'une logique d'outil à une logique d'impact : adoption, usages concrets, cas chiffrés du P2P augmenté.</p><a href="https://www.corcentric.com/fr/blog/ia-achats/" target="_blank" rel="noopener">Lire l'article ↗</a></div>
+      <div class="lib-card"><h4>🇪🇺 EU Supply Chain Tech Report 2026 — Oliver Wyman</h4><p>Technologies, startups et investissement dans la supply chain européenne.</p><a href="https://www.oliverwyman.com/our-expertise/insights/2026/feb/eu-supply-chain-tech-report-2026-ai-startups.html" target="_blank" rel="noopener">Lire le rapport ↗</a></div>
+    </div>
+    <div class="library" data-lang="en" hidden>
+      <div class="lib-card"><h4>📊 The 2026 European CPO Report — GEP</h4><p>The state of mind of European CPOs: priorities, barriers (data first), AI use cases.</p><a href="https://www.gep.com/research-reports/the-2026-european-cpo-report" target="_blank" rel="noopener">Read the report ↗</a></div>
+      <div class="lib-card"><h4>🛡️ Risk &amp; Resilience Study 2026 — IntegrityNext</h4><p>How European companies manage supply chain sustainability risks, and the lead of heavy AI investors.</p><a href="https://www.integritynext.com/resources/blog/article/supply-chain-risk-management-in-europe-insights-from-the-2026-risk-resilience-study" target="_blank" rel="noopener">Read the study ↗</a></div>
+      <div class="lib-card"><h4>🏗️ Resilience barometer 2026 — France Supply Chain / Citwell</h4><p>Geopolitics first among risks, ESG investment retreating, maturity declining: the reference barometer.</p><a href="https://www.francesupplychain.org/france-supply-chain-et-citwell-devoilent-leur-etude-sur-la-resilience-2026-52-des-entreprises-placent-la-geopolitique-en-tete-de-leurs-risques-supply-chain" target="_blank" rel="noopener">Read the barometer ↗</a></div>
+      <div class="lib-card"><h4>⚙️ Procurement in 2026 — Keystone Procurement</h4><p>From AI experimentation to selective industrialisation: what private procurement teams actually do.</p><a href="https://keystoneprocurement.eu/procurement-in-2026-from-ai-experimentation-to-selective-industrialisation-in-private-sector-practice/" target="_blank" rel="noopener">Read the analysis ↗</a></div>
+      <div class="lib-card"><h4>🤖 AI &amp; Procurement 2026 — Corcentric</h4><p>From tool logic to impact logic: adoption, concrete use cases, hard numbers on AI-augmented P2P.</p><a href="https://www.corcentric.com/fr/blog/ia-achats/" target="_blank" rel="noopener">Read the article ↗</a></div>
+      <div class="lib-card"><h4>🇪🇺 EU Supply Chain Tech Report 2026 — Oliver Wyman</h4><p>Technologies, startups and investment in the European supply chain.</p><a href="https://www.oliverwyman.com/our-expertise/insights/2026/feb/eu-supply-chain-tech-report-2026-ai-startups.html" target="_blank" rel="noopener">Read the report ↗</a></div>
+    </div>
+  </section>
+
+  <!-- ==================== SOURCES ==================== -->
+  <section id="sources">
+    <details class="sources">
+      <summary>Sources · Sources (10)</summary>
+      <ul>
+        <li><a href="https://www.gep.com/research-reports/the-2026-european-cpo-report" target="_blank" rel="noopener">GEP — The 2026 European CPO Report</a></li>
+        <li><a href="https://www.integritynext.com/resources/blog/article/supply-chain-risk-management-in-europe-insights-from-the-2026-risk-resilience-study" target="_blank" rel="noopener">IntegrityNext — Supply Chain Risk &amp; Resilience Study 2026</a></li>
+        <li><a href="https://keystoneprocurement.eu/procurement-in-2026-from-ai-experimentation-to-selective-industrialisation-in-private-sector-practice/" target="_blank" rel="noopener">Keystone Procurement — Procurement in 2026</a></li>
+        <li><a href="https://www.oliverwyman.com/our-expertise/insights/2026/feb/eu-supply-chain-tech-report-2026-ai-startups.html" target="_blank" rel="noopener">Oliver Wyman — EU Supply Chain Tech Report 2026</a></li>
+        <li><a href="https://www.francesupplychain.org/france-supply-chain-et-citwell-devoilent-leur-etude-sur-la-resilience-2026-52-des-entreprises-placent-la-geopolitique-en-tete-de-leurs-risques-supply-chain" target="_blank" rel="noopener">France Supply Chain / Citwell — Baromètre 2026</a></li>
+        <li><a href="https://provigis.com/blog/conformite/tendances-achats-2026/" target="_blank" rel="noopener">Provigis — Tendances achats 2026</a></li>
+        <li><a href="https://www.corcentric.com/fr/blog/ia-achats/" target="_blank" rel="noopener">Corcentric — IA &amp; Achats 2026</a></li>
+        <li><a href="https://artofprocurement.com/blog/state-of-ai-in-procurement/" target="_blank" rel="noopener">Art of Procurement — State of AI 2026</a></li>
+        <li><a href="https://cpostrategy.media/blog/2026/05/27/what-will-make-or-break-todays-cpo/" target="_blank" rel="noopener">CPOstrategy — What will make or break today's CPO?</a></li>
+        <li><a href="https://procurementmag.com/interviews/the-procurement-interview-ard-verboon" target="_blank" rel="noopener">Procurement Magazine — Interview Ard Verboon</a></li>
+      </ul>
+    </details>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p data-lang-f="fr">ProcureLab — le laboratoire des achats. La veille hebdomadaire de la transformation achats en Europe, maintenue par un agent Vibe. Dernière actualisation : <strong>10 décembre 2026</strong>.</p>
+    <p data-lang-f="en" hidden>ProcureLab — the procurement lab. The weekly watch on procurement transformation across Europe, maintained by a Vibe agent. Last update: <strong>10 December 2026</strong>.</p>
+    <div class="socials">
+      <a href="#" class="share" data-lang-cta2="fr">Partager sur LinkedIn ↗</a>
+      <a href="#" class="share" hidden data-lang-cta2="en">Share on LinkedIn ↗</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var keys = ['data-lang-h','data-lang-p','data-lang-badge','data-lang-q','data-lang-f','data-lang-sec',
+                'data-lang-cta','data-lang-cta2','data-lang-t','data-lang-c1','data-lang-c2','data-lang-c3','data-lang-c4',
+                'data-lang-v','data-lang-v2'];
+    var buttons = document.querySelectorAll('[data-lang-btn]');
+    var blocks = document.querySelectorAll('[data-lang]');
+    var translated = document.querySelectorAll('[' + keys.join('],[') + ']');
+    function show(lang) {
+      blocks.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-lang') === lang); });
+      translated.forEach(function (el) {
+        var match = keys.some(function (k) { return el.getAttribute(k) === lang; });
+        el.hidden = !match;
+      });
+      buttons.forEach(function (b) {
+        var on = b.getAttribute('data-lang-btn') === lang;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      document.documentElement.setAttribute('lang', lang);
+      buildTicker(lang);
+    }
+    buttons.forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-lang-btn')); }); });
+    var fromUrl = new URLSearchParams(window.location.search).get('lang');
+    var initialLang = ['fr','en'].indexOf(fromUrl) > -1 ? fromUrl : 'fr';
+
+    // Partage LinkedIn
+    document.querySelectorAll('.share').forEach(function (el) {
+      el.addEventListener('click', function (e) {
+        e.preventDefault();
+        window.open('https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(window.location.href.split('?')[0]), '_blank', 'width=600,height=500');
+      });
+    });
+
+    // Compteurs animés
+    document.querySelectorAll('.count').forEach(function (el) {
+      var target = parseInt(el.getAttribute('data-to'), 10), start = null;
+      function step(ts) {
+        if (!start) start = ts;
+        var p = Math.min((ts - start) / 1400, 1), eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = (el.getAttribute('data-prefix') || '') + Math.round(eased * target);
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+
+    // Onglets des domaines (par bloc de langue)
+    document.querySelectorAll('.tabs').forEach(function (tabs) {
+      var scope = tabs.parentElement;
+      tabs.querySelectorAll('.tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          tabs.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
+          scope.querySelectorAll(':scope > .panel').forEach(function (p) {
+            p.classList.toggle('active', p.getAttribute('data-panel') === btn.getAttribute('data-tab'));
+          });
+        });
+      });
+    });
+
+    // ---------- TICKER ----------
+    var TICKER = {
+      fr: ['IA : <strong>&gt;60&nbsp;%</strong> des directions achats équipées', 'Agents autonomes : <strong>70&nbsp;%</strong> des appels d\'offres en ligne de mire', 'CBAM en vigueur depuis le <strong>1er janvier 2026</strong>', 'Données : frein n°1 pour <strong>77&nbsp;%</strong> des CPO européens', 'Géopolitique : risque n°1 pour <strong>52&nbsp;%</strong> des entreprises', 'P2P augmenté : <strong>+40&nbsp;%</strong> de temps gagné'],
+      en: ['AI: <strong>&gt;60&nbsp;%</strong> of procurement teams equipped', 'Autonomous agents: <strong>70&nbsp;%</strong> of tenders in scope', 'CBAM in force since <strong>1 January 2026</strong>', 'Data: the #1 barrier for <strong>77&nbsp;%</strong> of European CPOs', 'Geopolitics: the #1 risk for <strong>52&nbsp;%</strong> of companies', 'AI-augmented P2P: <strong>+40&nbsp;%</strong> time saved']
+    };
+    function buildTicker(lang) {
+      var el = document.getElementById(lang === 'fr' ? 'tickerFr' : 'tickerEn');
+      var other = document.getElementById(lang === 'fr' ? 'tickerEn' : 'tickerFr');
+      other.hidden = true; el.hidden = false;
+      if (el.dataset.built) return;
+      var items = TICKER[lang].map(function (t) { return '<span class="ticker-item">' + t + '</span>'; }).join('');
+      el.innerHTML = items + items; // doublé pour la boucle
+      el.dataset.built = '1';
+    }
+
+    // ---------- CALCULATEURS ----------
+    function fmt(n) { return n.toLocaleString(document.documentElement.lang === 'en' ? 'en-GB' : 'fr-FR', { maximumFractionDigits: 0 }); }
+    function num(form, name) { var v = parseFloat(form.querySelector('[name="' + name + '"]').value); return isNaN(v) ? 0 : v; }
+
+    document.querySelectorAll('form.tco').forEach(function (form) {
+      function compute() {
+        var vol = num(form, 'vol'), pc = num(form, 'prixC');
+        var tA = (num(form, 'puA') + num(form, 'logA') + num(form, 'co2A') * pc) * vol;
+        var tB = (num(form, 'puB') + num(form, 'logB') + num(form, 'co2B') * pc) * vol;
+        var carB = num(form, 'co2B') * pc * vol, carA = num(form, 'co2A') * pc * vol;
+        form.querySelector('.rA').textContent = fmt(tA) + ' €';
+        form.querySelector('.rB').textContent = fmt(tB) + ' €';
+        form.querySelector('.rC').textContent = '+ ' + fmt(Math.max(carB - carA, 0)) + ' €';
+        var d = tA - tB;
+        var fr = document.documentElement.lang !== 'en';
+        form.querySelector('.verdictTco').textContent = d > 0.5
+          ? (fr ? '➡️ Fournisseur B moins cher en TCO carbone (économie de ' + fmt(d) + ' €/an)' : '➡️ Supplier B cheaper on carbon TCO (saving of ' + fmt(d) + ' €/yr)')
+          : d < -0.5
+            ? (fr ? '➡️ Fournisseur A moins cher en TCO carbone (économie de ' + fmt(-d) + ' €/an)' : '➡️ Supplier A cheaper on carbon TCO (saving of ' + fmt(-d) + ' €/yr)')
+            : (fr ? '➡️ Égalité en TCO carbone' : '➡️ Tied on carbon TCO');
+      }
+      form.addEventListener('input', compute); compute();
+    });
+
+    document.querySelectorAll('form.roi').forEach(function (form) {
+      function compute() {
+        var hours = num(form, 'vol') * 52 * (num(form, 'min') / 60) * (num(form, 'pct') / 100);
+        var saving = hours * num(form, 'taux');
+        form.querySelector('.rH').textContent = fmt(hours) + ' h';
+        form.querySelector('.rE').textContent = fmt(saving) + ' €';
+        var fr = document.documentElement.lang !== 'en';
+        form.querySelector('.rT').textContent = fr
+          ? 'soit l\u2019équivalent de ' + (Math.round(hours / 160) / 10) + ' ETP à temps plein (1 600 h/an)'
+          : 'i.e. the equivalent of ' + (Math.round(hours / 160) / 10) + ' full-time roles (1,600 h/yr)';
+      }
+      form.addEventListener('input', compute); compute();
+    });
+
+    // ---------- CHECKLIST ----------
+    document.querySelectorAll('.check-wrap').forEach(function (wrap) {
+      var boxes = wrap.querySelectorAll('input[type="checkbox"]'), key = 'procurelab-checklist';
+      try {
+        var saved = JSON.parse(localStorage.getItem(key) || '[]');
+        boxes.forEach(function (b, i) { b.checked = saved.indexOf(i) > -1; });
+      } catch (e) {}
+      function update() {
+        var n = 0;
+        boxes.forEach(function (b, i) { if (b.checked) { n++; b.closest('li').classList.add('done'); } else { b.closest('li').classList.remove('done'); } });
+        wrap.querySelectorAll('.pcount').forEach(function (s) { s.textContent = n + ' / ' + boxes.length; });
+        wrap.querySelectorAll('.progress i').forEach(function (b) { b.style.width = (n / boxes.length * 100) + '%'; });
+        try { localStorage.setItem(key, JSON.stringify(Array.prototype.map.call(boxes, function (b, i) { return b.checked ? i : -1; }).filter(function (i) { return i > -1; }))); } catch (e) {}
+      }
+      boxes.forEach(function (b) { b.addEventListener('change', update); });
+      update();
+    });
+
+    // Appel initial unique, une fois tous les composants construits
+    show(initialLang);
+  })();
+</script>
+
+</body>
+</html>
