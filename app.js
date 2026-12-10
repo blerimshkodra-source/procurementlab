@@ -1,0 +1,370 @@
+  (function () {
+    var keys = ['data-lang-h','data-lang-p','data-lang-badge','data-lang-q','data-lang-f','data-lang-sec',
+                'data-lang-cta','data-lang-cta2','data-lang-t','data-lang-c1','data-lang-c2','data-lang-c3','data-lang-c4',
+                'data-lang-v','data-lang-v2'];
+    var buttons = document.querySelectorAll('[data-lang-btn]');
+    var blocks = document.querySelectorAll('[data-lang]');
+    var translated = document.querySelectorAll('[' + keys.join('],[') + ']');
+    function show(lang) {
+      blocks.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-lang') === lang); });
+      translated.forEach(function (el) {
+        var match = keys.some(function (k) { return el.getAttribute(k) === lang; });
+        el.hidden = !match;
+      });
+      buttons.forEach(function (b) {
+        var on = b.getAttribute('data-lang-btn') === lang;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      document.documentElement.setAttribute('lang', lang);
+      buildTicker(lang);
+    }
+    buttons.forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-lang-btn')); }); });
+    var fromUrl = new URLSearchParams(window.location.search).get('lang');
+    var initialLang = ['fr','en'].indexOf(fromUrl) > -1 ? fromUrl : 'fr';
+
+    // Partage LinkedIn
+    document.querySelectorAll('.share').forEach(function (el) {
+      el.addEventListener('click', function (e) {
+        e.preventDefault();
+        window.open('https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(window.location.href.split('?')[0]), '_blank', 'width=600,height=500');
+      });
+    });
+
+    // Compteurs animés
+    document.querySelectorAll('.count').forEach(function (el) {
+      var target = parseInt(el.getAttribute('data-to'), 10), start = null;
+      function step(ts) {
+        if (!start) start = ts;
+        var p = Math.min((ts - start) / 1400, 1), eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = (el.getAttribute('data-prefix') || '') + Math.round(eased * target);
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+
+    // Onglets des domaines (par bloc de langue)
+    document.querySelectorAll('.tabs').forEach(function (tabs) {
+      var scope = tabs.parentElement;
+      tabs.querySelectorAll('.tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          tabs.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
+          scope.querySelectorAll(':scope > .panel').forEach(function (p) {
+            p.classList.toggle('active', p.getAttribute('data-panel') === btn.getAttribute('data-tab'));
+          });
+        });
+      });
+    });
+
+    // ---------- TICKER ----------
+    var TICKER = {
+      fr: ['IA : <strong>&gt;60&nbsp;%</strong> des directions achats équipées', 'Agents autonomes : <strong>70&nbsp;%</strong> des appels d\'offres en ligne de mire', 'CBAM en vigueur depuis le <strong>1er janvier 2026</strong>', 'Données : frein n°1 pour <strong>77&nbsp;%</strong> des CPO européens', 'Géopolitique : risque n°1 pour <strong>52&nbsp;%</strong> des entreprises', 'P2P augmenté : <strong>+40&nbsp;%</strong> de temps gagné'],
+      en: ['AI: <strong>&gt;60&nbsp;%</strong> of procurement teams equipped', 'Autonomous agents: <strong>70&nbsp;%</strong> of tenders in scope', 'CBAM in force since <strong>1 January 2026</strong>', 'Data: the #1 barrier for <strong>77&nbsp;%</strong> of European CPOs', 'Geopolitics: the #1 risk for <strong>52&nbsp;%</strong> of companies', 'AI-augmented P2P: <strong>+40&nbsp;%</strong> time saved']
+    };
+    function buildTicker(lang) {
+      var el = document.getElementById(lang === 'fr' ? 'tickerFr' : 'tickerEn');
+      var other = document.getElementById(lang === 'fr' ? 'tickerEn' : 'tickerFr');
+      other.hidden = true; el.hidden = false;
+      if (el.dataset.built) return;
+      var items = TICKER[lang].map(function (t) { return '<span class="ticker-item">' + t + '</span>'; }).join('');
+      el.innerHTML = items + items; // doublé pour la boucle
+      el.dataset.built = '1';
+    }
+
+    // ---------- CALCULATEURS ----------
+    function fmt(n) { return n.toLocaleString(document.documentElement.lang === 'en' ? 'en-GB' : 'fr-FR', { maximumFractionDigits: 0 }); }
+    function num(form, name) { var v = parseFloat(form.querySelector('[name="' + name + '"]').value); return isNaN(v) ? 0 : v; }
+
+    document.querySelectorAll('form.tco').forEach(function (form) {
+      function compute() {
+        var vol = num(form, 'vol'), pc = num(form, 'prixC');
+        var tA = (num(form, 'puA') + num(form, 'logA') + num(form, 'co2A') * pc) * vol;
+        var tB = (num(form, 'puB') + num(form, 'logB') + num(form, 'co2B') * pc) * vol;
+        var carB = num(form, 'co2B') * pc * vol, carA = num(form, 'co2A') * pc * vol;
+        form.querySelector('.rA').textContent = fmt(tA) + ' €';
+        form.querySelector('.rB').textContent = fmt(tB) + ' €';
+        form.querySelector('.rC').textContent = '+ ' + fmt(Math.max(carB - carA, 0)) + ' €';
+        var d = tA - tB;
+        var fr = document.documentElement.lang !== 'en';
+        form.querySelector('.verdictTco').textContent = d > 0.5
+          ? (fr ? '➡️ Fournisseur B moins cher en TCO carbone (économie de ' + fmt(d) + ' €/an)' : '➡️ Supplier B cheaper on carbon TCO (saving of ' + fmt(d) + ' €/yr)')
+          : d < -0.5
+            ? (fr ? '➡️ Fournisseur A moins cher en TCO carbone (économie de ' + fmt(-d) + ' €/an)' : '➡️ Supplier A cheaper on carbon TCO (saving of ' + fmt(-d) + ' €/yr)')
+            : (fr ? '➡️ Égalité en TCO carbone' : '➡️ Tied on carbon TCO');
+      }
+      form.addEventListener('input', compute); compute();
+    });
+
+    document.querySelectorAll('form.roi').forEach(function (form) {
+      function compute() {
+        var hours = num(form, 'vol') * 52 * (num(form, 'min') / 60) * (num(form, 'pct') / 100);
+        var saving = hours * num(form, 'taux');
+        form.querySelector('.rH').textContent = fmt(hours) + ' h';
+        form.querySelector('.rE').textContent = fmt(saving) + ' €';
+        var fr = document.documentElement.lang !== 'en';
+        form.querySelector('.rT').textContent = fr
+          ? 'soit l\u2019équivalent de ' + (Math.round(hours / 160) / 10) + ' ETP à temps plein (1 600 h/an)'
+          : 'i.e. the equivalent of ' + (Math.round(hours / 160) / 10) + ' full-time roles (1,600 h/yr)';
+      }
+      form.addEventListener('input', compute); compute();
+    });
+
+    // ---------- AUDIT DE CONTRAT (v2 — base légale) ----------
+    var CLAUSES = [
+      { kw: /(r[eé]vision|indexation|price (adjustment|revision)|prix unitaire|pricing)/i, fr: 'Prix & révision / indexation', en: 'Price & revision / indexation',
+        risk: /(indexation)[^.\n]{0,80}(non|sans|not applicable|excluded)/i, rfr: 'Clause d\u2019indexation neutralisée : vérifier la formule et la périodicité.', ren: 'Indexation clause neutralised: check formula and frequency.', ref: 'Directive 2011/7/UE (intérêts) · libre négociation' },
+      { kw: /(dur[eé]e|tacite|renouvellement|term (of|of the) (contract|agreement)|renewal|expiry)/i, fr: 'Durée & renouvellement', en: 'Term & renewal',
+        risk: /(tacite reconduction|automatic(al)? renewal|evergreen)/i, rfr: 'Renouvellement tacite : exiger une fenêtre de dénonciation écrite et un rappel calendaire.', ren: 'Auto-renewal: require a written notice window and a calendar reminder.', ref: 'Pratique contractuelle · droit national' },
+      { kw: /(r[eé]siliation|r[eé]silier|termination|terminate)/i, fr: 'Résiliation (préavis, motifs)', en: 'Termination (notice, grounds)',
+        risk: /(r[eé]siliation|r[eé]silier|termination)[^.\n]{0,120}(unilat[eé]ral|unilateral|at any time|discr[eé]tionnaire)/i, rfr: 'Résiliation unilatérale : exiger la réciprocité, un préavis et des motifs définis.', ren: 'Unilateral termination: require reciprocity, notice period and defined grounds.', ref: 'Liberté contractuelle encadrée · abus de droit (art. 1240 C. civ. FR)' },
+      { kw: /(p[eé]nalit|service level|SLA|niveau de service|liquidated damages)/i, fr: 'Pénalités & niveaux de service (SLA)', en: 'Penalties & service levels (SLA)',
+        risk: /(p[eé]nalit|penalt)[^.\n]{0,80}(plafonn|capped|limited)[^.\n]{0,40}(0|absen|none)/i, rfr: 'Pénalités sans plafond clair : fixer un plafond contractuel réciproque.', ren: 'Penalties without a clear cap: set a reciprocal contractual cap.', ref: 'Directive 2011/7/UE — pénalités dues de plein droit' },
+      { kw: /(garantie|warrant)/i, fr: 'Garanties', en: 'Warranties' },
+      { kw: /(responsabilit|liabilit|indemnif)/i, fr: 'Responsabilité & plafond', en: 'Liability & cap',
+        risk: /(responsabilit|liabilit)[^.\n]{0,120}(illimit[eé]e?|sans plafond|unlimited|no cap)/i, rfr: 'Responsabilité illimitée détectée : exiger un plafond (pratique de marché : 12 mois de valeur du contrat), hors faute lourde et dommages corporels.', ren: 'Unlimited liability detected: require a cap (market practice: 12 months of contract value), excluding gross fault and personal injury.', ref: 'Pratique de marché · ordre public (dommages corporels)' },
+      { kw: /(confidentialit|NDA|non-disclosure)/i, fr: 'Confidentialité', en: 'Confidentiality' },
+      { kw: /(RGPD|GDPR|donn[eé]es personnelles|data protection|DPA|traitement des donn[eé]es)/i, fr: 'Protection des données (RGPD art. 28)', en: 'Data protection (GDPR art. 28)' },
+      { kw: /(propri[eé]t[eé] intellectuelle|intellectual property|copyright|licen[cs]e)/i, fr: 'Propriété intellectuelle', en: 'Intellectual property' },
+      { kw: /(sous[- ]traitant|subcontract)/i, fr: 'Sous-traitance', en: 'Subcontracting',
+        risk: /(sous[- ]traitant|subcontract)[^.\n]{0,80}(libre|freely|without consent|sans (accord|approbation))/i, rfr: 'Sous-traitance sans approbation : exiger l\u2019accord préalable et la responsabilité du cocontractant.', ren: 'Subcontracting without approval: require prior consent and prime-party liability.', ref: 'RGPD art. 28 (sous-traitance de données)' },
+      { kw: /(force majeure|act of god)/i, fr: 'Force majeure', en: 'Force majeure' },
+      { kw: /(ESG|RSE|durabilit|sustainability|CSRD|devoir de vigilance|carbon)/i, fr: 'ESG / durabilité', en: 'ESG / sustainability',
+        ref: 'CSRD — dir. (UE) 2022/2464 · CSDDD — dir. (UE) 2024/1760' },
+      { kw: /(loi applicable|governing law|juridiction comp[eé]tente|exclusive jurisdiction)/i, fr: 'Droit applicable & juridictions', en: 'Governing law & jurisdiction',
+        ref: 'CISG (Vienne 1980) — opt-out écrit si non souhaitée · Convention de New York 1958 (arbitrage)' },
+      { kw: /(paiement|payment|facture|invoice|delai de paiement|payment terms)/i, fr: 'Délais & conditions de paiement', en: 'Payment terms',
+        risk: /((9|9?0|1[02]0)\s*(j(ours)?|days?))/i, rfr: 'Délai de paiement de 90+ jours détecté : au-delà de 60 jours B2B, il faut une convention expresse non manifestement abusive — sinon non conforme.', ren: '90+ day payment term detected: beyond 60 days B2B, an express, not grossly unfair agreement is required — otherwise non-compliant.', ref: 'Directive 2011/7/UE · art. L.441-10 C. com. (FR)' }
+    ];
+    var PAYCAP = {
+      ue: { cap: 60, fr: 'UE — défaut 30 j, maximum 60 j B2B (dir. 2011/7/UE) ; intérêts : BCE + 8 pts ; indemnité 40 €.', en: 'EU — default 30 days, 60-day B2B maximum (dir. 2011/7/EU); interest: ECB + 8 pts; €40 fee.' },
+      fr: { cap: 60, fr: 'France — 60 j ou 45 j fin de mois (C. com. art. L.441-10) ; pénalités automatiques ; indemnité 40 €.', en: 'France — 60 days or 45 end-of-month (Fr. Commercial Code L.441-10); automatic penalties; €40 fee.' },
+      de: { cap: 60, fr: 'Allemagne — défaut 30 j (BGB §271a), 60 j max en convention expresse.', en: 'Germany — 30-day default (BGB §271a), 60-day maximum by express agreement.' },
+      es: { cap: 60, fr: 'Espagne — 60 j maximum (Ley 3/2004).', en: 'Spain — 60-day maximum (Ley 3/2004).' },
+      it: { cap: 60, fr: 'Italie — 60 j maximum (DL 231/2002).', en: 'Italy — 60-day maximum (DL 231/2002).' },
+      be: { cap: 60, fr: 'Belgique — défaut 30 j, 60 j max (loi du 2 août 2002).', en: 'Belgium — 30-day default, 60-day maximum (law of 2 Aug 2002).' },
+      nl: { cap: 60, fr: 'Pays-Bas — défaut 30 j (art. 6:83 BW).', en: 'Netherlands — 30-day default (art. 6:83 DCC).' },
+      pl: { cap: 60, fr: 'Pologne — défaut 30 j B2B, maximum 60 j sauf convention expresse (loi anti-retards 2019).', en: 'Poland — 30-day B2B default, 60-day maximum absent express agreement (2019 anti-delay act).' },
+      uk: { cap: 60, fr: 'Royaume-Uni — Late Payment Act : défaut 30 j, 60 j max conventionnel ; intérêts base + 8 %.', en: 'UK — Late Payment Act: 30-day default, 60-day contractual maximum; interest base + 8%.' },
+      ch: { cap: null, fr: 'Suisse — pas de plafond B2B strict ; intérêts légaux par défaut 5 % (CO art. 73). Vigilance contractuelle.', en: 'Switzerland — no strict B2B cap; statutory default interest 5% (CO art. 73). Contractual vigilance.' }
+    };
+    document.querySelectorAll('form.audit').forEach(function (form) {
+      function compute() {
+        var txt = form.querySelector('[name="txt"]').value || '';
+        var fr = document.documentElement.lang !== 'en';
+        var country = form.querySelector('[name="pays"]').value;
+        var wantsPd = form.querySelector('[name="pd"]').checked;
+        var wantsCbam = form.querySelector('[name="cbam"]').checked;
+        var wantsIa = form.querySelector('[name="ia"]').checked;
+        var ok = 0, warn = 0, missing = [], findings = [];
+        function line(icon, text, ref) {
+          findings.push('<div>' + icon + ' <b>' + text + '</b>' + (ref ? ' <span style="opacity:.75;">— ' + ref + '</span>' : '') + '</div>');
+        }
+        if (txt) {
+          CLAUSES.forEach(function (c) {
+            var name = fr ? c.fr : c.en;
+            if (!c.kw.test(txt)) { missing.push(name); line('❌', name, c.ref || ''); return; }
+            if (c.risk && c.risk.test(txt)) {
+              warn++; line('⚠️', name + ' — ' + (fr ? c.rfr : c.ren), c.ref || '');
+            } else { ok++; line('✅', name, c.ref || ''); }
+          });
+          if (wantsPd && !CLAUSES[7].kw.test(txt)) {
+            line('🛑', fr ? 'Données personnelles échangées mais aucune clause RGPD : obligation d\u2019un contrat de traitement (art. 28) avant signature.' : 'Personal data exchanged but no GDPR clause: an art. 28 processing agreement is mandatory before signing.', 'RGPD — règlement (UE) 2016/679, art. 28');
+          }
+          if (wantsCbam) {
+            var hasCarbon = /(CBAM|carbone|carbon|e Mission|emissions?)/i.test(txt);
+            line(hasCarbon ? '✅' : '🛑', hasCarbon
+              ? (fr ? 'Clause carbone/CBAM détectée : vérifier le partage des données d\u2019émissions et le prix du carbone dans la formule de prix.' : 'Carbon/CBAM clause detected: check emission-data sharing and the carbon price in the pricing formula.')
+              : (fr ? 'Importations hors UE sans clause CBAM : prévoir la déclaration, le partage des données d\u2019émissions et la répercussion du coût carbone.' : 'Imports from outside the EU with no CBAM clause: provide for declaration, emission-data sharing and carbon-cost pass-through.'),
+              'CBAM — règlement (UE) 2023/956, en vigueur 1er janvier 2026');
+          }
+          if (wantsIa) {
+            var hasOversight = /(supervision humaine|human oversight|human in the loop|gouvernance de l'IA|AI governance)/i.test(txt);
+            line(hasOversight ? '✅' : '🛑', hasOversight
+              ? (fr ? 'Gouvernance IA détectée : documenter le niveau de risque et la supervision humaine prévus par l\u2019AI Act.' : 'AI governance detected: document the risk level and human oversight required by the AI Act.')
+              : (fr ? 'Système d\u2019IA sans clause de gouvernance : prévoir transparence, niveau de risque, supervision humaine et gestion des données.' : 'AI system with no governance clause: provide transparency, risk level, human oversight and data handling.'),
+              'AI Act — règlement (UE) 2024/1689');
+          }
+          var cap = PAYCAP[country];
+          if (cap) {
+            findings.push('<div style="margin-top:6px;">📍 ' + (fr ? cap.fr : cap.en) + '</div>');
+          }
+        }
+        form.querySelector('.rN').textContent = txt ? ok + ' / ' + CLAUSES.length : '—';
+        form.querySelector('.rR').textContent = txt ? warn : '—';
+        form.querySelector('.rM').textContent = txt ? missing.length : '—';
+        form.querySelector('.findings').innerHTML = findings.join('');
+        var total = ok + warn + missing.length;
+        form.querySelector('.verdictAudit').textContent = !txt
+          ? (fr ? '➡️ Collez le texte de votre contrat pour lancer l\u2019analyse contre le socle légal.' : '➡️ Paste your contract text to run the analysis against the legal baseline.')
+          : (warn + missing.length === 0
+            ? (fr ? '✅ Aucune alerte contre le socle. La conformité formelle n\u2019exonère pas d\u2019une relecture du fond par votre juriste.' : '✅ No alerts against the baseline. Formal compliance does not exempt a substance review by your counsel.')
+            : (missing.length > total / 2
+              ? (fr ? '🛑 Contrat très incomplet : ' + missing.length + ' clauses du socle absentes. Ne pas signer en l\u2019état.' : '🛑 Very incomplete contract: ' + missing.length + ' baseline clauses missing. Do not sign as is.')
+              : (fr ? '⚠️ ' + warn + ' clause(s) à risque et ' + missing.length + ' manquante(s) : points à traiter listés ci-dessus, avec références.' : '⚠️ ' + warn + ' at-risk and ' + missing.length + ' missing clause(s): issues listed above, with references.')));
+      }
+      form.addEventListener('input', compute); form.addEventListener('change', compute); compute();
+    });
+
+    // ---------- PRÉPARATEUR DE NÉGOCIATION (v2 — ZOPA & garde-fous) ----------
+    var LEVIERS = {
+      vol:       { fr: 'mettez en avant la hausse de volume ou la consolidation d\u2019autres sites pour justifier une remise sur quantité', en: 'lead with the volume growth or cross-site consolidation to justify a quantity discount' },
+      duree:     { fr: 'échangez l\u2019engagement de durée contre un engagement de prix ferme (avec clause de révision)', en: 'trade the multi-year commitment for firm pricing (with a revision clause)' },
+      paiement:  { fr: 'monétisez le paiement anticipé : un acompte se paye en escompte, pas en promesse', en: 'monetise early payment: an upfront instalment is paid for with a discount, not a promise' },
+      spec:      { fr: 'proposez d\u2019ajuster les spécifications là où elles dépassent le besoin réel (sur-qualité = sur-coût)', en: 'offer to adjust specifications where they exceed the real need (over-quality = over-cost)' },
+      logistique:{ fr: 'renégociez Incoterms, conditionnement ou fréquence de livraison : c\u2019est souvent la marge cachée du fournisseur', en: 'renegotiate Incoterms, packaging or delivery frequency: that is often the supplier\u2019s hidden margin' },
+      multi:     { fr: 'rendez l\u2019alternative crédible : une offre concurrente chiffrée vaut mieux que toute menace verbale', en: 'make the alternative credible: a priced competing quote beats any verbal threat' }
+    };
+    document.querySelectorAll('form.nego').forEach(function (form) {
+      function compute() {
+        var fr = document.documentElement.lang !== 'en';
+        var spend = num(form, 'spend'), obj = num(form, 'obj') / 100;
+        var batna = num(form, 'batna'), wacc = num(form, 'wacc') / 100;
+        var d1 = num(form, 'd1'), d2 = num(form, 'd2'), esc = num(form, 'esc') / 100;
+        var country = form.querySelector('[name="pays"]').value;
+        var target = spend * obj, ceiling = spend - batna;
+        form.querySelector('.nTarget').textContent = fmt(target) + ' €';
+        form.querySelector('.nBatna').textContent = ceiling > 0 ? fmt(ceiling) + ' €' : (fr ? '— (alternative non avantageuse)' : '— (alternative not advantageous)');
+        form.querySelector('.nOpen').textContent = '- ' + fmt(spend * obj * 1.8) + ' €';
+        form.querySelector('.nFloor').textContent = '- ' + fmt(spend * obj * 0.6) + ' €';
+        form.querySelector('.nCash').textContent = fmt(spend * wacc * d1 / 365) + ' €';
+        var escRate = (d1 > 10 && esc > 0) ? (esc / (1 - esc)) * (365 / (d1 - 10)) : 0;
+        form.querySelector('.nEsc').textContent = escRate ? (Math.round(escRate * 10) / 10) + ' %/an' : '—';
+        var lines = [];
+        var cap = PAYCAP[country];
+        if (cap && fr !== null) lines.push('📍 ' + (fr ? cap.fr : cap.en));
+        if (cap && cap.cap && d2 > cap.cap) {
+          lines.push('⚠️ ' + (fr ? 'Délai visé de ' + d2 + ' j > plafond légal de ' + cap.cap + ' j : demandez-le comme ancrage, attendez-vous à devoir revenir sous le plafond.' : 'Target of ' + d2 + ' days > legal cap of ' + cap.cap + ' days: ask for it as an anchor, expect to settle under the cap.'));
+        }
+        lines.push('⚖️ ' + (fr ? 'En cas de retard de paiement : intérêts au minimum BCE + 8 points + indemnité de 40 € — à inscrire au contrat (dir. 2011/7/UE).' : 'Late payment: interest at least ECB + 8 points + €40 statutory fee — write it into the contract (dir. 2011/7/EU).'));
+        if (escRate) lines.push((escRate >= wacc * 100 ? '✅' : '⚠️') + ' ' + (fr ? 'L\u2019escompte de ' + Math.round(esc * 1000) / 10 + ' % rapporte un taux annualisé de ' + Math.round(escRate * 10) / 10 + ' %, ' + (escRate >= wacc * 100 ? 'au-dessus' : 'en dessous') + ' de votre WACC (' + Math.round(wacc * 1000) / 10 + ' %).' : 'The ' + Math.round(esc * 1000) / 10 + '% discount yields an annualised ' + Math.round(escRate * 10) / 10 + '%, ' + (escRate >= wacc * 100 ? 'above' : 'below') + ' your WACC (' + Math.round(wacc * 1000) / 10 + '%).'));
+        if (batna > 0 && target > ceiling && ceiling > 0) {
+          lines.push('🛑 ' + (fr ? 'Objectif de ' + fmt(target) + ' € au-delà de votre BATNA (' + fmt(ceiling) + ' € max) : baisser l\u2019objectif ou améliorer l\u2019alternative avant la séance.' : 'Target of ' + fmt(target) + ' € beyond your BATNA (' + fmt(ceiling) + ' € max): lower the target or improve the alternative before the meeting.'));
+        }
+        var levers = Array.prototype.slice.call(form.querySelectorAll('[name="lev"]:checked')).map(function (el) { return el.value; });
+        if (levers.length) {
+          lines.push((fr ? 'Argumentaire de séance :' : 'Meeting playbook:'));
+          levers.forEach(function (l, i) { lines.push((i + 1) + '. ' + (fr ? LEVIERS[l].fr : LEVIERS[l].en)); });
+        }
+        form.querySelector('.plan').innerHTML = lines.map(function (t) { return '<div>• ' + t + '</div>'; }).join('');
+        form.querySelector('.verdictNego').textContent = fr
+          ? (levers.length >= 3 ? '➡️ Position solide : ' + levers.length + ' leviers actifs. Ouvrez à -' + fmt(spend * obj * 1.8) + ' €, ne signez jamais sous -' + fmt(spend * obj * 0.6) + ' € sans contrepartie.' : '➡️ Position limitée : ' + levers.length + ' levier(s). Préparez des contreparties non monétaires (reporting, forecast, co-innovation).')
+          : (levers.length >= 3 ? '➡️ Strong position: ' + levers.length + ' active levers. Open at -' + fmt(spend * obj * 1.8) + ' €, never sign below -' + fmt(spend * obj * 0.6) + ' € without a trade-off.' : '➡️ Limited position: ' + levers.length + ' lever(s). Prepare non-monetary trade-offs (reporting, forecasts, co-innovation).');
+      }
+      form.addEventListener('input', compute); form.addEventListener('change', compute); compute();
+    });
+
+    // ---------- CHECKLIST ----------
+    document.querySelectorAll('.check-wrap').forEach(function (wrap) {
+      var boxes = wrap.querySelectorAll('input[type="checkbox"]'), key = 'procurelab-checklist';
+      try {
+        var saved = JSON.parse(localStorage.getItem(key) || '[]');
+        boxes.forEach(function (b, i) { b.checked = saved.indexOf(i) > -1; });
+      } catch (e) {}
+      function update() {
+        var n = 0;
+        boxes.forEach(function (b, i) { if (b.checked) { n++; b.closest('li').classList.add('done'); } else { b.closest('li').classList.remove('done'); } });
+        wrap.querySelectorAll('.pcount').forEach(function (s) { s.textContent = n + ' / ' + boxes.length; });
+        wrap.querySelectorAll('.progress i').forEach(function (b) { b.style.width = (n / boxes.length * 100) + '%'; });
+        try { localStorage.setItem(key, JSON.stringify(Array.prototype.map.call(boxes, function (b, i) { return b.checked ? i : -1; }).filter(function (i) { return i > -1; }))); } catch (e) {}
+      }
+      boxes.forEach(function (b) { b.addEventListener('change', update); });
+      update();
+    });
+
+    // Appel initial unique, une fois tous les composants construits
+    show(initialLang);
+  })();
+
+    // ---------- SÉCURITÉ : aucun envoi de formulaire (site statique, tout est local) ----------
+    document.querySelectorAll('form').forEach(function (f) {
+      f.addEventListener('submit', function (e) { e.preventDefault(); });
+    });
+
+    // ---------- SCOUT — GUIDE VISITEUR 100 % LOCAL ----------
+    var SCOUT = {
+      fr: [
+        { k: /(outil|calcul|tco|carbone|balance)/i, a: 'Le <a href="#outils">calculateur TCO carbone</a> (Balance) compare deux fournisseurs prix + logistique + carbone, avec le prix du carbone que vous choisissez. Tout se calcule dans votre navigateur.' },
+        { k: /(contrat|audit|clause|bastion)/i, a: '<a href="#outils">Bastion</a>, l\u2019audit de contrats, confronte votre texte à un socle de 14 clauses et aux règles européennes (délais de paiement, RGPD art. 28, CBAM, AI Act). Collez votre contrat — il ne quitte jamais votre machine.' },
+        { k: /(n[ée]goci|leverage|remise|escompte|batna|zopa)/i, a: '<a href="#outils">Leverage</a>, le préparateur de négociation, calcule votre ancrage, votre repli, votre plafond BATNA, le coût de trésorerie des délais et l\u2019escompte annualisé — avec les garde-fous légaux de votre pays.' },
+        { k: /(roi|retour|investissement|temps gagn)/i, a: 'Le <a href="#outils">calculateur ROI</a> chiffre les heures et les euros gagnés sur un processus automatisé, en ETP équivalents.' },
+        { k: /(chiffre|statistique|donn[ée]e de march[ée]|source)/i, a: 'Les <a href="#chiffres">chiffres de la semaine</a> sont repris tels quels d\u2019études publiées, avec le lien vers chaque source. Aucun chiffre inventé, aucune agrégation.' },
+        { k: /(domaine|transformation|capex|digital|direct|indirect)/i, a: 'La plateforme couvre <a href="#domaines">5 domaines</a> : transformation achats, CAPEX, digitalisation, achats directs et indirects — chacun avec ses onglets dédiés.' },
+        { k: /[ée]quipe|sp[ée]cialiste|blueprint|verdict|distiller|sentinel|masthead|gatekeeper|echo|beacon|compass|anchor|agora|gauge|concierge|forge|shield|watchtower|yield|catalyst|keystone|circuit|anvil|meridian|lumen/i, a: 'Découvrez <a href="#agents">l\u2019équipe du Lab</a> : 7 spécialistes achats, 13 pilotes de plateforme, 5 superviseurs par domaine et l\u2019Académie (Lumen). Chacun a un nom et un livrable.' },
+        { k: /(prix|tarif|offre|abonnement|pro|entreprise|gratuit)/i, a: 'Trois <a href="#offres">offres</a> : la veille gratuite, l\u2019offre Pro à 49 €/mois/acheteur (spécialistes illimités, grilles mémorisées) et l\u2019offre Équipe &amp; Entreprise.' },
+        { k: /(newsletter|email|abonn|r[ée]cevoir)/i, a: 'Recevez l\u2019édition chaque jeudi : <a href="#communaute">inscription à la newsletter</a> en un clic, FR et EN.' },
+        { k: /(donn[ée]e|confidentialit|rgpd|gdpr|stock|cookie|traceur|s[ée]curit|rgpd)/i, a: 'Tout est expliqué dans <a href="#donnees">Vos données</a> : stockage local dans votre navigateur, traitement 100 % local, aucun cookie ni traceur, statistiques d\u2019audience agrégées uniquement.' },
+        { k: /(blog|article|guide)/i, a: 'Le <a href="blog/ia-achats-2026-europe.html">blog</a> publie un article de fond chaque semaine, optimisé pour la recherche et sourcé.' },
+        { k: /(checklist|fournisseur ia|ia agentique|gouvernance)/i, a: 'La <a href="#checklist">checklist d\u2019évaluation d\u2019un fournisseur d\u2019IA agentique</a> couvre gouvernance, traçabilité et cadre de délégation. Elle reste dans votre navigateur.' },
+        { k: /(communaut[ée]|linkedin|d[ée]bat|partager)/i, a: 'Réagissez au <a href="#debat">débat de la semaine</a>, rejoignez la <a href="#communaute">communauté</a> et partagez l\u2019édition sur LinkedIn en un clic.' },
+        { k: /(contact|aide|support|question)/i, a: 'Une question précise ? <a href="mailto:contact@procurelab.eu">contact@procurelab.eu</a> — réponse en FR ou EN sous 24 h ouvrées.' }
+      ],
+      en: [
+        { k: /(tool|calculat|tco|carbon|balance)/i, a: 'The <a href="#outils">carbon TCO calculator</a> (Balance) compares two suppliers on price + logistics + carbon, with the carbon price you set. Everything computes in your browser.' },
+        { k: /(contract|audit|clause|bastion)/i, a: '<a href="#outils">Bastion</a>, the contract audit, checks your text against a 14-clause baseline and European rules (payment terms, GDPR art. 28, CBAM, AI Act). Paste your contract — it never leaves your machine.' },
+        { k: /(negoti|leverage|discount|batna|zopa)/i, a: '<a href="#outils">Leverage</a>, the negotiation prep, computes your anchor, fallback, BATNA ceiling, cash cost of terms and annualised discount — with your country\u2019s legal guardrails.' },
+        { k: /(roi|return|investment|time saved)/i, a: 'The <a href="#outils">ROI calculator</a> quantifies hours and euros saved on an automated process, in full-time equivalents.' },
+        { k: /(figure|statistic|market data|source)/i, a: 'The <a href="#chiffres">week\u2019s figures</a> are taken as published, with a link to every source. No invented numbers, no aggregation.' },
+        { k: /(domain|transformation|capex|digital|direct|indirect)/i, a: 'The platform covers <a href="#domaines">5 domains</a>: procurement transformation, CAPEX, digitalisation, direct and indirect procurement — each with its own tabs.' },
+        { k: /team|specialist|blueprint|verdict|distiller|sentinel|masthead|gatekeeper|echo|beacon|compass|anchor|agora|gauge|concierge|forge|shield|watchtower|yield|catalyst|keystone|circuit|anvil|meridian|lumen/i, a: 'Meet <a href="#agents">the Lab team</a>: 7 procurement specialists, 13 platform pilots, 5 domain supervisors and the Academy (Lumen). Each has a name and a deliverable.' },
+        { k: /(price|pricing|plan|subscription|pro|enterprise|free)/i, a: 'Three <a href="#offres">plans</a>: the free watch, Pro at €49/month/buyer (unlimited specialists, saved grids) and Team &amp; Enterprise.' },
+        { k: /(newsletter|email|subscri|receive)/i, a: 'Get the edition every Thursday: <a href="#communaute">one-click newsletter signup</a>, FR and EN.' },
+        { k: /(data|privacy|gdpr|storage|cookie|tracker|securit)/i, a: 'Everything is explained in <a href="#donnees">Your data</a>: local browser storage, 100% local processing, no cookies or trackers, aggregated audience stats only.' },
+        { k: /(blog|article|guide)/i, a: 'The <a href="blog/ia-achats-2026-europe.html">blog</a> publishes an in-depth article every week, search-optimised and sourced.' },
+        { k: /(checklist|ai supplier|agentic|governance)/i, a: 'The <a href="#checklist">agentic AI supplier checklist</a> covers governance, traceability and delegation frameworks. It stays in your browser.' },
+        { k: /(community|linkedin|debate|share)/i, a: 'React to the <a href="#debat">weekly debate</a>, join the <a href="#communaute">community</a> and share the edition on LinkedIn in one click.' },
+        { k: /(contact|help|support|question)/i, a: 'A specific question? <a href="mailto:contact@procurelab.eu">contact@procurelab.eu</a> — answered in FR or EN within 24 business hours.' }
+      ]
+    };
+    var SCOUT_CHIPS = {
+      fr: ['Outils', 'Tarifs', 'Vos données', 'L\u2019équipe'],
+      en: ['Tools', 'Pricing', 'Your data', 'The team']
+    };
+    (function () {
+      var fab = document.getElementById('scoutFab'), panel = document.getElementById('scoutPanel');
+      var log = document.getElementById('scoutLog'), chips = document.getElementById('scoutChips');
+      var input = document.getElementById('scoutInput');
+      if (!fab) return;
+      function opened() { return !panel.hidden; }
+      function fr() { return document.documentElement.lang !== 'en'; }
+      function addMsg(html, who) {
+        var d = document.createElement('div');
+        d.className = 'scout-msg ' + who;
+        if (who === 'user') { d.textContent = html; } else { d.innerHTML = html; }
+        log.appendChild(d); log.scrollTop = log.scrollHeight;
+      }
+      function greet() {
+        addMsg(fr()
+          ? 'Bonjour, je suis <b>Scout</b>, votre guide dans le Lab. Où voulez-vous aller ? (Tout tourne dans votre navigateur — vos questions ne sortent pas de votre machine.)'
+          : 'Hi, I am <b>Scout</b>, your guide in the Lab. Where can I take you? (Everything runs in your browser — your questions never leave your machine.)', 'bot');
+        chips.innerHTML = '';
+        (fr() ? SCOUT_CHIPS.fr : SCOUT_CHIPS.en).forEach(function (c) {
+          var b = document.createElement('button'); b.type = 'button'; b.textContent = c;
+          b.addEventListener('click', function () { ask(c); });
+          chips.appendChild(b);
+        });
+      }
+      function ask(q) {
+        addMsg(q, 'user');
+        var base = fr() ? SCOUT.fr : SCOUT.en;
+        var hit = null;
+        for (var i = 0; i < base.length; i++) { if (base[i].k.test(q)) { hit = base[i]; break; } }
+        addMsg(hit ? hit.a
+          : (fr() ? 'Je n\u2019ai pas de réponse sûre à ça — je ne devine pas. Essayez un mot-clé (outils, tarifs, données, équipe) ou écrivez à <a href="mailto:contact@procurelab.eu">contact@procurelab.eu</a>.'
+                  : 'I have no verified answer for that — I will not guess. Try a keyword (tools, pricing, data, team) or write to <a href="mailto:contact@procurelab.eu">contact@procurelab.eu</a>.'), 'bot');
+      }
+      function toggle() {
+        if (opened()) { panel.hidden = true; return; }
+        panel.hidden = false;
+        if (!log.children.length) greet();
+        input.focus();
+      }
+      fab.addEventListener('click', toggle);
+      document.getElementById('scoutClose').addEventListener('click', function () { panel.hidden = true; });
+      document.getElementById('navScout').addEventListener('click', function (e) { e.preventDefault(); toggle(); });
+      document.getElementById('scoutForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var q = input.value.trim();
+        if (!q) return;
+        input.value = ''; ask(q);
+      });
+    })();
