@@ -1073,9 +1073,11 @@
              'And at the end? A JSON export your ERP — Odoo, ERPNext — swallows without complaint. Try it: make the invoice drift and watch Flow react.'] }
     };
     var siraTimer = null;
+    var siraAudio = null;
     function stopSira() {
       try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
       if (siraTimer) { clearTimeout(siraTimer); siraTimer = null; }
+      try { if (siraAudio) { siraAudio.pause(); siraAudio = null; } } catch (e) {}
     }
     function siraVoice(wantFr) {
       try {
@@ -1135,40 +1137,67 @@
         stepEl.textContent = txt;
         dots.textContent = new Array(Math.min(idx + 1, 7) + 1).join('\u25CF ') || '\u25CF';
       }
-      if (window.speechSynthesis) {
-        try {
-          var full = steps.join(' ');
-          var u = new SpeechSynthesisUtterance(full);
-          var v = siraVoice(fr0);
-          if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = fr0 ? 'fr-FR' : 'en-GB'; }
-          u.rate = 1.0; u.pitch = 1.0;
-          var boundarySeen = false, estStopped = false;
-          function stopEst() { if (!estStopped) { estStopped = true; if (siraTimer) clearTimeout(siraTimer); } }
-          u.onboundary = function (ev) {
-            if (!boundarySeen) { boundarySeen = true; stopEst(); }
-            var idx = 0;
-            for (var k = 0; k < offsets.length; k++) { if (offsets[k] <= ev.charIndex) idx = k; }
-            showStep(idx);
-          };
-          u.onend = function () { stopEst(); showStep(steps.length); };
-          u.onerror = function () { stopEst(); showStep(steps.length); };
-          speechSynthesis.speak(u);
-          (function schedule(idx, delay) {
-            if (idx >= steps.length) return;
-            siraTimer = setTimeout(function () {
-              if (estStopped) return;
+      function runSynth() {
+        if (window.speechSynthesis) {
+          try {
+            var full = steps.join(' ');
+            var u = new SpeechSynthesisUtterance(full);
+            var v = siraVoice(fr0);
+            if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = fr0 ? 'fr-FR' : 'en-GB'; }
+            u.rate = 1.0; u.pitch = 1.0;
+            var boundarySeen = false, estStopped = false;
+            function stopEst() { if (!estStopped) { estStopped = true; if (siraTimer) clearTimeout(siraTimer); } }
+            u.onboundary = function (ev) {
+              if (!boundarySeen) { boundarySeen = true; stopEst(); }
+              var idx = 0;
+              for (var k = 0; k < offsets.length; k++) { if (offsets[k] <= ev.charIndex) idx = k; }
               showStep(idx);
-              schedule(idx + 1, (steps[idx] || '').length * 68 + 700);
-            }, delay);
-          })(0, 10);
-          return;
-        } catch (e) {}
+            };
+            u.onend = function () { stopEst(); showStep(steps.length); };
+            u.onerror = function () { stopEst(); showStep(steps.length); };
+            speechSynthesis.speak(u);
+            (function schedule(idx, delay) {
+              if (idx >= steps.length) return;
+              siraTimer = setTimeout(function () {
+                if (estStopped) return;
+                showStep(idx);
+                schedule(idx + 1, (steps[idx] || '').length * 68 + 700);
+              }, delay);
+            })(0, 10);
+            return;
+          } catch (e) {}
+        }
+        (function walk(idx) {
+          if (idx >= steps.length) { showStep(steps.length); return; }
+          showStep(idx);
+          siraTimer = setTimeout(function () { walk(idx + 1); }, 3600);
+        })(0);
       }
-      (function walk(idx) {
-        if (idx >= steps.length) { showStep(steps.length); return; }
-        showStep(idx);
-        siraTimer = setTimeout(function () { walk(idx + 1); }, 3600);
-      })(0);
+      // Voix studio ElevenLabs si le fichier existe, sinon voix du navigateur
+      var started = false;
+      function begin(f) { if (!started) { started = true; f(); } }
+      try {
+        var audio = new Audio('sira/' + key + (fr0 ? '-fr' : '-en') + '.mp3');
+        siraAudio = audio;
+        audio.addEventListener('error', function () { begin(runSynth); });
+        audio.addEventListener('loadedmetadata', function () {
+          if (!audio.duration || !isFinite(audio.duration)) { begin(runSynth); return; }
+          begin(function () {
+            var total = 0; steps.forEach(function (s) { total += s.length; });
+            (function sched(idx, delay) {
+              if (idx >= steps.length) return;
+              siraTimer = setTimeout(function () {
+                showStep(idx);
+                sched(idx + 1, (steps[idx].length / total) * audio.duration * 1000);
+              }, delay);
+            })(0, 10);
+            var p = audio.play();
+            if (p && p.catch) p.catch(function () { runSynth(); });
+          });
+        });
+        audio.load();
+        setTimeout(function () { begin(runSynth); }, 4000);
+      } catch (e) { begin(runSynth); }
     }
     document.addEventListener('click', function (e) {
       var btn = e.target.closest ? e.target.closest('.spec-sira') : null;
