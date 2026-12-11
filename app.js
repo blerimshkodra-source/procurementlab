@@ -1083,8 +1083,20 @@
         var vs = speechSynthesis.getVoices() || [];
         var pool = vs.filter(function (v) { return ((v.lang || '').toLowerCase()).indexOf(wantFr ? 'fr' : 'en') === 0; });
         var fem = /amelie|amélie|aurelie|aurélie|audrey|julie|marie|céline|celine|chantal|virginie|charlotte|female|samantha|karen|moira|tessa|fiona|serena|zira|aria|jenny|libby|sonia/i;
-        var f = pool.filter(function (v) { return fem.test(v.name); });
-        return f[0] || pool[0] || null;
+        var score = function (v) {
+          var n = (v.name || '').toLowerCase(), s = 0;
+          if (/natural/.test(n)) s += 8;
+          if (/google/.test(n)) s += 7;
+          if (/premium/.test(n)) s += 6;
+          if (/enhanced/.test(n)) s += 5;
+          if (fem.test(v.name)) s += 3;
+          if (/amelie|amélie|aurelie|aurélie|thomas|audrey/.test(n)) s += 2;
+          if (/samantha|serena|aria|jenny|libby|sonia|eva/.test(n)) s += 2;
+          if (/compact|eloquence|espeak|novelty|whisper|bad news|good news|organ|zarvox|albert|bells|bubbles|deranged|hysterical|junior|kathy|ralph|trinoids|cellos|superstar|robot/.test(n)) s -= 10;
+          return s;
+        };
+        pool.sort(function (a, b) { return score(b) - score(a); });
+        return pool[0] || null;
       } catch (e) { return null; }
     }
     function playSira(key) {
@@ -1127,15 +1139,14 @@
         function mark(d) { if (!done) { done = true; advance(d); } }
         if (window.speechSynthesis) {
           try {
-            speechSynthesis.cancel();
             var u = new SpeechSynthesisUtterance(txt);
             var v = siraVoice(fr0);
             if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = fr0 ? 'fr-FR' : 'en-GB'; }
-            u.rate = 0.97; u.pitch = 1.0;
-            u.onend = function () { mark(600); };
-            u.onerror = function () { mark(1800); };
+            u.rate = 1.0; u.pitch = 1.0;
+            u.onend = function () { mark(300); };
+            u.onerror = function () { mark(1200); };
             speechSynthesis.speak(u);
-            setTimeout(function () { mark(txt.length * 95 + 5000); }, 100);
+            setTimeout(function () { mark(txt.length * 140 + 9000); }, 100);
             return;
           } catch (e) {}
         }
