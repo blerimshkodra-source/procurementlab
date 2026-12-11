@@ -68,6 +68,28 @@ def find_or_create_partner(uid, models, db, key, name, dry=False):
     return pid
 
 
+def find_or_create_product(uid, models, db, key, dry=False):
+    """Produit service générique utilisé comme support des lignes de commande
+    (Odoo 20 exige un produit lié sur chaque ligne)."""
+    name = "ProcureLab — Service"
+    ids = models.execute_kw(db, uid, key, "product.product", "search",
+                            [[["name", "=", name]]], {"limit": 1})
+    if ids:
+        return ids[0]
+    if dry:
+        print("  · [dry-run] produit service à créer : %s" % name)
+        return 0
+    return models.execute_kw(db, uid, key, "product.product", "create", [{
+        "name": name,
+        "type": "service",
+        "purchase_ok": True,
+        "sale_ok": False,
+        "list_price": 0,
+        "standard_price": 0,
+        "description": "Produit support créé par ProcureLab Connect — les vraies déscriptions sont sur chaque ligne de commande.",
+    }])
+
+
 def push_po(uid, models, db, key, po, dry=False):
     ref = po.get("ref") or ("PL-PO-" + datetime.utcnow().strftime("%Y%m%d%H%M%S"))
     supplier = po.get("supplier") or "Fournisseur ProcureLab"
@@ -82,8 +104,10 @@ def push_po(uid, models, db, key, po, dry=False):
 
     print("Bon de commande %s — %s — %d ligne(s)" % (ref, supplier, len(lines)))
     partner_id = find_or_create_partner(uid, models, db, key, supplier, dry)
+    product_id = find_or_create_product(uid, models, db, key, dry)
 
     order_lines = [(0, 0, {
+        "product_id": product_id,
         "name": ln.get("description") or "Ligne ProcureLab",
         "product_qty": float(ln.get("quantity") or 0),
         "price_unit": float(ln.get("unit_price_excl_vat") or 0),
@@ -94,7 +118,6 @@ def push_po(uid, models, db, key, po, dry=False):
         "partner_id": partner_id,
         "origin": ref,
         "date_order": date,
-        "notes": "Importé par ProcureLab Connect (source : %s)" % po.get("source", "ProcureLab Flow"),
         "order_line": order_lines,
     }
     if dry:
