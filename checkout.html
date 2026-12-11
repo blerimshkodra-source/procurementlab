@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProcureLab — Paiement / Checkout</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; img-src 'self' data:; form-action https://buy.stripe.com; connect-src 'none'; base-uri 'none'; frame-ancestors 'none'">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#001679; --navy2:#0120a8; --teal:#68ccd1; --teal-dark:#0a9ba3; --teal-soft:#e3f6f7;
+    --bg:#f4f7fb; --card:#ffffff; --border:#dde5ef; --muted:#5b6478; --heading:'Montserrat',sans-serif; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Lato',sans-serif; background:var(--bg); color:#1c2340; line-height:1.6; }
+  .wrap { max-width:960px; margin:0 auto; padding:0 22px; }
+  header.top { background:var(--navy); color:#fff; padding:18px 0; }
+  header.top .wrap { display:flex; align-items:center; gap:14px; }
+  .brand { font-family:var(--heading); font-weight:900; letter-spacing:.14em; font-size:1.05rem; }
+  .brand span { color:var(--teal); }
+  header.top a { margin-left:auto; color:#c4cff2; font-size:.85rem; text-decoration:none; }
+  h1 { font-family:var(--heading); font-weight:800; font-size:1.7rem; color:var(--navy); margin:34px 0 6px; }
+  .sub { color:var(--muted); margin-bottom:26px; font-size:.95rem; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+  @media (max-width:760px){ .grid{grid-template-columns:1fr;} }
+  .card { background:var(--card); border:1.5px solid var(--border); border-radius:18px; padding:24px; }
+  .packs { display:grid; gap:10px; }
+  .pack { display:flex; align-items:center; gap:12px; border:2px solid var(--border); border-radius:14px;
+    padding:14px 16px; cursor:pointer; background:#fff; }
+  .pack:hover { border-color:var(--teal); }
+  .pack input { accent-color:var(--teal-dark); width:18px; height:18px; }
+  .pack b { font-family:var(--heading); color:var(--navy); }
+  .pack small { display:block; color:var(--muted); }
+  .pack .price { margin-left:auto; font-family:var(--heading); font-weight:800; color:var(--teal-dark); white-space:nowrap; }
+  label { display:block; font-size:.85rem; font-weight:700; color:var(--navy); margin:12px 0 4px; }
+  input[type=text], input[type=email], select { width:100%; padding:10px 12px; border:1.5px solid var(--border);
+    border-radius:10px; font:inherit; font-size:.92rem; background:#fbfcfe; }
+  .fine { font-size:.75rem; color:var(--muted); margin-top:10px; }
+  .chk { display:flex; gap:8px; align-items:flex-start; font-size:.8rem; color:var(--muted); margin-top:12px; }
+  .chk input { margin-top:3px; accent-color:var(--teal-dark); }
+  button.buy { width:100%; margin-top:18px; padding:14px; border:none; border-radius:999px; cursor:pointer;
+    font-family:var(--heading); font-weight:800; font-size:.95rem; color:#fff; background:linear-gradient(120deg,var(--navy2),var(--teal-dark)); }
+  button.buy:disabled { opacity:.5; cursor:not-allowed; }
+  .summary b { font-family:var(--heading); color:var(--navy); }
+  .summary .row { display:flex; justify-content:space-between; padding:7px 0; border-bottom:1px dashed var(--border); font-size:.9rem; }
+  .summary .total { font-family:var(--heading); font-weight:800; color:var(--teal-dark); font-size:1.05rem; border-bottom:none; }
+  .badge { display:inline-block; background:var(--teal-soft); color:var(--teal-dark); border:1px solid var(--teal);
+    border-radius:999px; font-family:var(--heading); font-weight:800; font-size:.7rem; padding:3px 12px; margin-bottom:10px; }
+  .note { font-size:.78rem; color:var(--muted); margin-top:14px; padding-top:12px; border-top:1px dashed var(--border); }
+  .msg { display:none; margin-top:16px; padding:14px 16px; border-radius:12px; font-size:.88rem; }
+  .msg.ok { display:block; background:#e8f7ee; border:1.5px solid #46b37a; color:#175c39; }
+  .msg.warn { display:block; background:var(--teal-soft); border:1.5px solid var(--teal); color:var(--navy); }
+  .msg a { color:var(--teal-dark); font-weight:700; }
+  footer { text-align:center; color:var(--muted); font-size:.75rem; padding:30px 0 40px; }
+  .lang { display:flex; gap:6px; }
+  .lang button { border:1.5px solid rgba(255,255,255,.35); background:none; color:#fff; border-radius:999px;
+    padding:4px 12px; font:inherit; font-size:.75rem; font-weight:700; cursor:pointer; }
+  .lang button.active { background:var(--teal); color:var(--navy); border-color:var(--teal); }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <span class="brand">PROCURE<span>LAB</span></span>
+    <div class="lang" role="tablist">
+      <button type="button" class="active" data-l="fr">FR</button>
+      <button type="button" data-l="en">EN</button>
+    </div>
+    <a href="index.html" data-fr="← Retour au site" data-en="← Back to site">← Retour au site</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- CONFIRMATION (retour Stripe : checkout.html?ok=REF) -->
+  <div id="okView" style="display:none">
+    <h1 data-fr="Merci — votre commande est confirmée 🎉" data-en="Thank you — your order is confirmed 🎉">Merci — votre commande est confirmée 🎉</h1>
+    <div class="card" style="margin-top:18px">
+      <p><b data-fr="Référence :" data-en="Reference:">Référence :</b> <span id="okRef">—</span></p>
+      <p data-fr="Vos crédits sont rattachés à votre email sous quelques minutes. Vous recevrez votre facture HT par email (TVA selon votre pays). Aucun abonnement : vos crédits sont valables 12 mois."
+         data-en="Your credits are attached to your email within minutes. Your excl.-VAT invoice arrives by email (VAT per your country). No subscription: credits are valid 12 months.">Vos crédits sont rattachés à votre email sous quelques minutes. Vous recevrez votre facture HT par email (TVA selon votre pays). Aucun abonnement : vos crédits sont valables 12 mois.</p>
+      <p class="note" data-fr="Prochaine étape : retournez sur le site, ouvrez la fiche d'un spécialiste et lancez votre premier livrable."
+         data-en="Next step: back to the site, open a specialist card and run your first deliverable.">Prochaine étape : retournez sur le site, ouvrez la fiche d'un spécialiste et lancez votre premier livrable.</p>
+      <a class="buy" style="display:block;text-align:center;text-decoration:none;margin-top:14px" href="index.html" data-fr="Retour à ProcureLab" data-en="Back to ProcureLab">Retour à ProcureLab</a>
+    </div>
+  </div>
+
+  <!-- CHECKOUT -->
+  <div id="buyView">
+    <h1 data-fr="Rechargez vos crédits" data-en="Top up your credits">Rechargez vos crédits</h1>
+    <p class="sub" data-fr="Payez à l'usage, jamais d'abonnement. 1 crédit = 1 livrable. Crédits valables 12 mois, changement de pack à tout moment."
+       data-en="Pay as you go, never a subscription. 1 credit = 1 deliverable. Credits valid 12 months, switch packs anytime.">Payez à l'usage, jamais d'abonnement. 1 crédit = 1 livrable. Crédits valables 12 mois, changement de pack à tout moment.</p>
+
+    <div class="grid">
+      <form class="card" id="buyForm">
+        <div class="packs">
+          <label class="pack"><input type="radio" name="pack" value="starter" checked>
+            <span><b data-fr="Pack Starter" data-en="Starter pack">Pack Starter</b><small data-fr="30 crédits — pour tester sur un vrai projet" data-en="30 credits — to test on a real project">30 crédits — pour tester sur un vrai projet</small></span>
+            <span class="price">29 € HT</span></label>
+          <label class="pack"><input type="radio" name="pack" value="studio">
+            <span><b data-fr="Pack Studio" data-en="Studio pack">Pack Studio</b><small data-fr="120 crédits — pour une équipe qui exécute" data-en="120 credits — for a team that runs">120 crédits — pour une équipe qui exécute</small></span>
+            <span class="price">89 € HT</span></label>
+          <label class="pack"><input type="radio" name="pack" value="entreprise">
+            <span><b data-fr="Entreprise" data-en="Enterprise">Entreprise</b><small data-fr="Volume, SSO, hébergement private — sur devis" data-en="Volume, SSO, private hosting — quote">Volume, SSO, hébergement private — sur devis</small></span>
+            <span class="price" data-fr="Sur devis" data-en="Quote">Sur devis</span></label>
+        </div>
+
+        <label data-fr="Nom et prénom" data-en="Full name">Nom et prénom</label>
+        <input type="text" name="nom" required autocomplete="name">
+        <label>Email professionnel</label>
+        <input type="email" name="email" required autocomplete="email" placeholder="vous@entreprise.eu">
+        <label data-fr="Entreprise (facultatif)" data-en="Company (optional)">Entreprise (facultatif)</label>
+        <input type="text" name="societe" autocomplete="organization">
+        <label data-fr="Pays de facturation" data-en="Billing country">Pays de facturation</label>
+        <select name="pays">
+          <option value="FR">France</option><option value="DE">Deutschland</option><option value="BE">Belgique / België</option>
+          <option value="NL">Nederland</option><option value="ES">España</option><option value="IT">Italia</option>
+          <option value="PL">Polska</option><option value="PT">Portugal</option><option value="IE">Ireland</option>
+          <option value="AT">Österreich</option><option value="DK">Danmark</option><option value="SE">Sverige</option>
+          <option value="FI">Suomi</option><option value="LU">Luxembourg</option><option value="CH">Suisse / Schweiz</option>
+          <option value="UK">United Kingdom</option><option value="OTHER">—</option>
+        </select>
+        <label data-fr="N° TVA intracommunautaire (facultatif — auto-liquidation UE)" data-en="EU VAT number (optional — EU reverse charge)">N° TVA intracommunautaire (facultatif — auto-liquidation UE)</label>
+        <input type="text" name="tva" placeholder="EX123456789">
+
+        <div class="chk"><input type="checkbox" id="cgv" required>
+          <span><label for="cgv" style="margin:0;display:inline" data-fr="J'accepte les conditions : paiement unique, sans abonnement ni reconduction ; crédits valables 12 mois ; livraison immédiate par email."
+            data-en="I accept the terms: one-off payment, no subscription or auto-renewal; credits valid 12 months; immediate delivery by email.">J'accepte les conditions : paiement unique, sans abonnement ni reconduction ; crédits valables 12 mois ; livraison immédiate par email.</label></span></div>
+        <div class="chk"><input type="checkbox" id="reno" required>
+          <span><label for="reno" style="margin:0;display:inline" data-fr="Je reconnais que le contenu numérique est livré immédiatement et renonce expressément à mon droit de rétractation de 14 jours (art. 16 m) directive 2011/83/UE)."
+            data-en="I acknowledge the digital content is delivered immediately and expressly waive my 14-day withdrawal right (art. 16(m) Directive 2011/83/EU).">Je reconnais que le contenu numérique est livré immédiatement et renonce expressément à mon droit de rétractation de 14 jours (art. 16 m) directive 2011/83/UE).</label></span></div>
+
+        <button class="buy" type="submit" id="buyBtn" data-fr="Payer en toute sécurité →" data-en="Pay securely →">Payer en toute sécurité →</button>
+        <div class="msg warn" id="pendingMsg"></div>
+        <div class="msg ok" id="doneMsg"></div>
+        <p class="note" data-fr="Paiement traité par Stripe. La TVA est calculée selon votre pays au moment du paiement. Facture HT par email. Vos données de paiement ne transitent jamais par ProcureLab."
+           data-en="Payment processed by Stripe. VAT is computed for your country at payment time. Excl.-VAT invoice by email. Your payment data never touches ProcureLab.">Paiement traité par Stripe. La TVA est calculée selon votre pays au moment du paiement. Facture HT par email. Vos données de paiement ne transitent jamais par ProcureLab.</p>
+      </form>
+
+      <aside class="card summary">
+        <span class="badge" data-fr="Récapitulatif" data-en="Summary">Récapitulatif</span>
+        <div class="row"><span id="sPack">—</span><b id="sPrice">—</b></div>
+        <div class="row"><span data-fr="Crédits inclus" data-en="Credits included">Crédits inclus</span><b id="sCredits">—</b></div>
+        <div class="row"><span data-fr="Abonnement" data-en="Subscription">Abonnement</span><b data-fr="Aucun — jamais" data-en="None — ever">Aucun — jamais</b></div>
+        <div class="row"><span data-fr="Validité des crédits" data-en="Credit validity">Validité des crédits</span><b data-fr="12 mois" data-en="12 months">12 mois</b></div>
+        <div class="row total"><span data-fr="Total HT" data-en="Total excl. VAT">Total HT</span><span id="sTotal">—</span></div>
+        <p class="note" data-fr="Ce que débloquent vos crédits : 1 cahier des charges Blueprint, 1 analyse d'offres Prism, 1 audit de contrats Anchor, 1 plan de négociation Leverage, 1 nettoyage de dépenses Distiller, 1 fiche Radar, 1 comparaison TCO Gauge… Chaque spécialiste coûte 1 à 3 crédits selon la profondeur."
+           data-en="What your credits unlock: 1 Blueprint spec, 1 Prism bid analysis, 1 Anchor contract audit, 1 Leverage negotiation plan, 1 Distiller spend clean-up, 1 Radar brief, 1 Gauge TCO comparison… Each specialist costs 1 to 3 credits by depth.">Ce que débloquent vos crédits : 1 cahier des charges Blueprint, 1 analyse d'offres Prism, 1 audit de contrats Anchor, 1 plan de négociation Leverage, 1 nettoyage de dépenses Distiller, 1 fiche Radar, 1 comparaison TCO Gauge… Chaque spécialiste coûte 1 à 3 crédits selon la profondeur.</p>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer>ProcureLab · procurementlab.io · <span data-fr="Paiement unique — jamais d'abonnement" data-en="One-off payment — never a subscription">Paiement unique — jamais d'abonnement</span></footer>
+
+<script src="checkout.js"></script>
+</body>
+</html>

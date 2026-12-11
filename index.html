@@ -342,7 +342,8 @@
     .ag-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 18px;
       box-shadow: var(--shadow-sm); transition: transform .15s, box-shadow .15s; }
     .ag-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
-    .ag-card .ico { font-size: 1.5rem; }
+    .ag-card .ico { font-size: 1.5rem; display: flex; align-items: center; }
+    .ag-card .ico svg { display: block; }
     .ag-card h3 { font-family: var(--heading); color: var(--navy); font-size: .95rem; margin: 8px 0 6px; }
     .ag-card p { font-size: .9rem; color: #3c4358; margin: 0; line-height: 1.6; }
     .ag-sub { font-family: var(--heading); color: var(--teal-dark); font-weight: 800;
@@ -429,6 +430,13 @@
     .ag-card.spec { cursor: pointer; }
     .ag-card.spec:hover { border-color: var(--teal); box-shadow: 0 12px 28px rgba(10,155,163,.18); }
     .ag-card.spec:focus-visible { outline: 3px solid var(--teal-dark); outline-offset: 2px; }
+    .e2e { display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 6px; margin: 6px 0 18px; }
+    .e2e-step { display: flex; flex-direction: column; align-items: center; gap: 2px; background: var(--card);
+      border: 1.5px solid var(--border); border-radius: 12px; padding: 8px 14px; font-family: var(--heading);
+      font-weight: 700; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .e2e-step b { font-size: .92rem; letter-spacing: .02em; color: var(--teal-dark); text-transform: none; }
+    .e2e-arrow { align-self: center; color: var(--teal); font-weight: 700; }
+    @media (max-width: 640px) { .e2e-arrow { display: none; } }
     .ag-hint { text-align: center; color: var(--teal-dark); font-size: .84rem; margin: 4px 0 14px; }
     #specOverlay { position: fixed; inset: 0; z-index: 95; background: rgba(0,10,61,.55); backdrop-filter: blur(4px);
       display: flex; align-items: center; justify-content: center; padding: 20px; }
@@ -607,7 +615,7 @@
         <div class="hub-ico">🧪</div>
         <div>
           <h3><span data-lang-sec="fr">Outils &amp; accompagnement</span><span data-lang-sec="en" hidden>Tools &amp; guidance</span></h3>
-          <p><span data-lang-sec="fr">Passez à l'action : calculateur TCO carbone (Balance), ROI (via le Lab), audit de contrats (Bastion), préparation de négociation (Leverage) — 100 % dans votre navigateur.</span><span data-lang-sec="en" hidden>Take action: carbon TCO calculator (Balance), ROI, contract audit (Bastion), negotiation prep (Leverage) — 100% in your browser.</span></p>
+          <p><span data-lang-sec="fr">Passez à l'action : calculateur TCO carbone (Gauge), ROI (via le Lab), audit de contrats (Anchor), préparation de négociation (Leverage) — 100 % dans votre navigateur.</span><span data-lang-sec="en" hidden>Take action: carbon TCO calculator (Gauge), ROI, contract audit (Anchor), negotiation prep (Leverage) — 100% in your browser.</span></p>
           <span class="hub-go"><span data-lang-sec="fr">Ouvrir les outils →</span><span data-lang-sec="en" hidden>Open the tools →</span></span>
         </div>
       </a>
@@ -1327,6 +1335,24 @@
     <p class="sub" data-lang-sec="fr">ProcureLab n'est pas seulement une veille : c'est une équipe de spécialistes achats dopés à l'IA, prêts à exécuter vos tâches récurrentes. Chaque spécialiste produit un livrable structuré — jamais une réponse au hasard.</p>
     <p class="sub" data-lang-sec="en" hidden>ProcureLab is more than a watch: it's a team of AI-powered procurement specialists, ready to run your recurring tasks. Every specialist delivers a structured output — never a random answer.</p>
 
+    <div data-lang="fr" class="active"><div class="e2e">
+      <span class="e2e-step">01 · Veiller<b>Radar</b></span><span class="e2e-arrow">→</span>
+      <span class="e2e-step">02 · Spécifier<b>Blueprint</b></span><span class="e2e-arrow">→</span>
+      <span class="e2e-step">03 · Choisir<b>Prism</b></span><span class="e2e-arrow">→</span>
+      <span class="e2e-step">04 · Négocier<b>Leverage</b></span><span class="e2e-arrow">→</span>
+      <span class="e2e-step">05 · Contracter<b>Anchor</b></span><span class="e2e-arrow">→</span>
+      <span class="e2e-step">06 · Piloter<b>Distiller</b></span><span class="e2e-arrow">→</span>
+      <span class="e2e-step">07 · Mesurer<b>Gauge</b></span>
+    </div><p class="ag-hint" style="margin-top:-6px;">Du besoin au paiement : la chaîne achats complète, bout à bout.</p></div>
+    <div data-lang="en"><div class="e2e">
+      <span class="e2e-step">01 · Watch<b>Radar</b></span><span class="e2e-arrow">→</span>
+      <span class="e2e-step">02 · Specify<b>Blueprint</b></span><span class="e2e-arrow">→</span>
+      <span class="e2e-step">03 · Choose<b>Prism</b></span><span class="e2e-arrow">→</span>
+      <span class="e2e-step">04 · Negotiate<b>Leverage</b></span><span class="e2e-arrow">→</span>
+      <span class="e2e-step">05 · Contract<b>Anchor</b></span><span class="e2e-arrow">→</span>
+      <span class="e2e-step">06 · Run<b>Distiller</b></span><span class="e2e-arrow">→</span>
+      <span class="e2e-step">07 · Measure<b>Gauge</b></span>
+    </div><p class="ag-hint" style="margin-top:-6px;">From need to payment: the full procurement chain, end to end.</p></div>
     <p class="ag-sub" data-lang-sec="fr">Vos spécialistes achats, au quotidien</p>
     <p class="ag-hint" data-lang-sec="fr">Cliquez sur un spécialiste pour voir sa méthode, ses calculs et ses sources.</p>
     <p class="ag-hint" data-lang-sec="en" hidden>Click a specialist to see its method, calculations and sources.</p>
@@ -1334,13 +1360,13 @@
     <p class="team-sign" data-lang-sec="fr"><b>7</b> spécialistes achats · <b>5</b> superviseurs par domaine · <b>1</b> académie — chacun a un nom, un livrable, une responsabilité.</p>
     <p class="team-sign" data-lang-sec="en" hidden><b>7</b> procurement specialists · <b>5</b> domain supervisors · <b>1</b> academy — each with a name, a deliverable, an accountability.</p>
     <div class="ag-grid">
-      <div class="ag-card spec" data-spec="blueprint" role="button" tabindex="0" aria-haspopup="dialog"><div class="ico">📋</div><h3 data-lang-sec="fr">Blueprint · Cahier des charges</h3><h3 data-lang-sec="en" hidden>Blueprint · Specifications (RFP)</h3><p data-lang-sec="fr">Transforme un besoin flou en consultation structurée : critères pondérés, grille de scoring, prêt à lancer.</p><p data-lang-sec="en" hidden>Turns a vague need into a structured consultation: weighted criteria, scoring grid, ready to launch.</p></div>
-      <div class="ag-card spec" data-spec="verdict" role="button" tabindex="0" aria-haspopup="dialog"><div class="ico">⚖️</div><h3 data-lang-sec="fr">Analyse d'offres</h3><h3 data-lang-sec="en" hidden>Verdict · Bid analysis</h3><p data-lang-sec="fr">Compare les réponses fournisseurs à votre grille, détecte les anomalies et rédige le rapport d'analyse.</p><p data-lang-sec="en" hidden>Compares supplier bids against your grid, flags anomalies and writes the analysis report.</p></div>
-      <div class="ag-card spec" data-spec="distiller" role="button" tabindex="0" aria-haspopup="dialog"><div class="ico">🧹</div><h3 data-lang-sec="fr">Distiller · Nettoyeur de dépenses</h3><h3 data-lang-sec="en" hidden>Distiller · Spend cleaner</h3><p data-lang-sec="fr">Classe vos dépenses par familles, détecte achats sauvages et doublons, recommande des consolidations.</p><p data-lang-sec="en" hidden>Classifies spend by category, spots maverick buying and duplicates, recommends consolidation.</p></div>
-      <div class="ag-card spec" data-spec="sentinel" role="button" tabindex="0" aria-haspopup="dialog"><div class="ico">📡</div><h3 data-lang-sec="fr">Sentinel · Veille fournisseurs</h3><h3 data-lang-sec="en" hidden>Sentinel · Supplier watch</h3><p data-lang-sec="fr">Santé financière, actualités, ESG, risques géopolitiques : la fiche complète de votre fournisseur, sourcée.</p><p data-lang-sec="en" hidden>Financial health, news, ESG, geopolitical risk: the full supplier brief, with sources.</p></div>
-      <div class="ag-card spec" data-spec="leverage" role="button" tabindex="0" aria-haspopup="dialog"><div class="ico">🤝</div><h3 data-lang-sec="fr">Préparation négociation</h3><h3 data-lang-sec="en" hidden>Leverage · Negotiation prep</h3><p data-lang-sec="fr">Décode la structure de coûts, fixe ouverture/cible/repli et construit votre scénario de séance.</p><p data-lang-sec="en" hidden>Decodes cost structures, sets opening/target/fallback and builds your meeting playbook.</p></div>
-      <div class="ag-card spec" data-spec="bastion" role="button" tabindex="0" aria-haspopup="dialog"><div class="ico">🔍</div><h3 data-lang-sec="fr">Bastion · Audit de contrats</h3><h3 data-lang-sec="en" hidden>Bastion · Contract audit</h3><p data-lang-sec="fr">Extrait les clauses clés, signale les absences face au socle standard et les avenants à négocier.</p><p data-lang-sec="en" hidden>Extracts key clauses, flags gaps against your standard and clauses to renegotiate.</p></div>
-      <div class="ag-card spec" data-spec="balance" role="button" tabindex="0" aria-haspopup="dialog"><div class="ico">🌍</div><h3 data-lang-sec="fr">Balance · TCO carbone &amp; CBAM</h3><h3 data-lang-sec="en" hidden>Balance · Carbon &amp; CBAM TCO</h3><p data-lang-sec="fr">Compare des scénarios fournisseurs prix + logistique + carbone, avec sensibilité au prix du carbone.</p><p data-lang-sec="en" hidden>Compares supplier scenarios on price + logistics + carbon, with carbon-price sensitivity.</p></div>
+      <div class="ag-card spec" data-spec="blueprint" role="button" tabindex="0" aria-haspopup="dialog"><div class="ico"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0a9ba3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17 17 3l4 4L7 21z"/><path d="m8 16 1.5 1.5"/><path d="m11 13 1.5 1.5"/><path d="m14 10 1.5 1.5"/></svg></div><h3 data-lang-sec="fr">Blueprint · Cahier des charges</h3><h3 data-lang-sec="en" hidden>Blueprint · Specifications (RFP)</h3><p data-lang-sec="fr">Transforme un besoin flou en consultation structurée : critères pondérés, grille de scoring, prêt à lancer.</p><p data-lang-sec="en" hidden>Turns a vague need into a structured consultation: weighted criteria, scoring grid, ready to launch.</p></div>
+      <div class="ag-card spec" data-spec="verdict" role="button" tabindex="0" aria-haspopup="dialog"><div class="ico"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0a9ba3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 21 19H3z"/><path d="M12 3v16"/><path d="M3 19c3-1.5 6-1.5 9 0 3-1.5 6-1.5 9 0" opacity=".45"/></svg></div><h3 data-lang-sec="fr">Prism · Analyse d’offres</h3><h3 data-lang-sec="en" hidden>Prism · Bid analysis</h3><p data-lang-sec="fr">Compare les réponses fournisseurs à votre grille, détecte les anomalies et rédige le rapport d'analyse.</p><p data-lang-sec="en" hidden>Compares supplier bids against your grid, flags anomalies and writes the analysis report.</p></div>
+      <div class="ag-card spec" data-spec="distiller" role="button" tabindex="0" aria-haspopup="dialog"><div class="ico"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0a9ba3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/><path d="M7 9h10" opacity=".45"/></svg></div><h3 data-lang-sec="fr">Distiller · Dépenses &amp; anomalies</h3><h3 data-lang-sec="en" hidden>Distiller · Spend cleaner</h3><p data-lang-sec="fr">Classe vos dépenses par familles, détecte achats sauvages et doublons, recommande des consolidations.</p><p data-lang-sec="en" hidden>Classifies spend by category, spots maverick buying and duplicates, recommends consolidation.</p></div>
+      <div class="ag-card spec" data-spec="sentinel" role="button" tabindex="0" aria-haspopup="dialog"><div class="ico"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0a9ba3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.1 4.9A10 10 0 0 0 4.9 4.9"/><path d="M16.2 7.8a6 6 0 0 0-8.4 0"/><circle cx="12" cy="12" r="2"/><path d="m13.4 13.4 6.4 6.4"/></svg></div><h3 data-lang-sec="fr">Radar · Veille fournisseurs</h3><h3 data-lang-sec="en" hidden>Radar · Supplier watch</h3><p data-lang-sec="fr">Santé financière, actualités, ESG, risques géopolitiques : la fiche complète de votre fournisseur, sourcée.</p><p data-lang-sec="en" hidden>Financial health, news, ESG, geopolitical risk: the full supplier brief, with sources.</p></div>
+      <div class="ag-card spec" data-spec="leverage" role="button" tabindex="0" aria-haspopup="dialog"><div class="ico"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0a9ba3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 19 15-13"/><path d="M18 6 21 9"/><path d="M12 19h-2a2 2 0 0 1 2-2z"/><circle cx="13" cy="19" r="0"/></svg></div><h3 data-lang-sec="fr">Leverage · Négociation</h3><h3 data-lang-sec="en" hidden>Leverage · Negotiation prep</h3><p data-lang-sec="fr">Décode la structure de coûts, fixe ouverture/cible/repli et construit votre scénario de séance.</p><p data-lang-sec="en" hidden>Decodes cost structures, sets opening/target/fallback and builds your meeting playbook.</p></div>
+      <div class="ag-card spec" data-spec="bastion" role="button" tabindex="0" aria-haspopup="dialog"><div class="ico"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0a9ba3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><path d="M12 7.5V21"/><path d="M8 10h8"/><path d="M5 13a7 7 0 0 0 14 0"/></svg></div><h3 data-lang-sec="fr">Anchor · Contrats &amp; conformité</h3><h3 data-lang-sec="en" hidden>Anchor · Contract audit</h3><p data-lang-sec="fr">Extrait les clauses clés, signale les absences face au socle standard et les avenants à négocier.</p><p data-lang-sec="en" hidden>Extracts key clauses, flags gaps against your standard and clauses to renegotiate.</p></div>
+      <div class="ag-card spec" data-spec="balance" role="button" tabindex="0" aria-haspopup="dialog"><div class="ico"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0a9ba3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19a9 9 0 1 1 15 0"/><path d="m12 13 4-4.5"/><circle cx="12" cy="13" r="1.4"/><path d="M2.5 19h19" opacity=".45"/></svg></div><h3 data-lang-sec="fr">Gauge · TCO carbone &amp; CBAM</h3><h3 data-lang-sec="en" hidden>Gauge · Carbon &amp; CBAM TCO</h3><p data-lang-sec="fr">Compare des scénarios fournisseurs prix + logistique + carbone, avec sensibilité au prix du carbone.</p><p data-lang-sec="en" hidden>Compares supplier scenarios on price + logistics + carbon, with carbon-price sensitivity.</p></div>
     </div>
 
         <div class="ag-grid">
@@ -1357,9 +1383,9 @@
     <p class="intro" data-lang-sec="fr">Aperçu en temps réel de l'activité de cette page — compteur par outil, journal des actions. Tout est compté dans votre navigateur, rien ne sort de votre appareil. Avec les comptes (bientôt), ce dashboard suivra aussi vos crédits et se synchronisera sur tous vos appareils.</p>
     <p class="intro" data-lang-sec="en" hidden>Live view of this page's activity — one counter per tool, action log. Everything is counted in your browser, nothing leaves your device. With accounts (coming soon), this dashboard will also track your credits and sync across devices.</p>
     <div class="dash-grid">
-      <div class="dash-card"><div class="dn" id="d-audit">0</div><div class="dl" data-lang-sec="fr">audits de contrats (Bastion)</div><div class="dl" data-lang-sec="en" hidden>contract audits (Bastion)</div></div>
+      <div class="dash-card"><div class="dn" id="d-audit">0</div><div class="dl" data-lang-sec="fr">audits de contrats (Anchor)</div><div class="dl" data-lang-sec="en" hidden>contract audits (Anchor)</div></div>
       <div class="dash-card"><div class="dn" id="d-nego">0</div><div class="dl" data-lang-sec="fr">plans de négociation (Leverage)</div><div class="dl" data-lang-sec="en" hidden>negotiation plans (Leverage)</div></div>
-      <div class="dash-card"><div class="dn" id="d-tco">0</div><div class="dl" data-lang-sec="fr">simulations TCO carbone (Balance)</div><div class="dl" data-lang-sec="en" hidden>carbon TCO runs (Balance)</div></div>
+      <div class="dash-card"><div class="dn" id="d-tco">0</div><div class="dl" data-lang-sec="fr">simulations TCO carbone (Gauge)</div><div class="dl" data-lang-sec="en" hidden>carbon TCO runs (Gauge)</div></div>
       <div class="dash-card"><div class="dn" id="d-roi">0</div><div class="dl" data-lang-sec="fr">calculs de ROI</div><div class="dl" data-lang-sec="en" hidden>ROI calculations</div></div>
       <div class="dash-card"><div class="dn" id="d-fiches">0</div><div class="dl" data-lang-sec="fr">fiches de spécialistes consultées</div><div class="dl" data-lang-sec="en" hidden>specialist cards opened</div></div>
       <div class="dash-card"><div class="dn" id="d-demos">0</div><div class="dl" data-lang-sec="fr">exemples testés</div><div class="dl" data-lang-sec="en" hidden>examples tried</div></div>
@@ -1380,8 +1406,8 @@
         <span class="eyebrow"><span data-lang-sec="fr">Tarifs</span><span data-lang-sec="en" hidden>Pricing</span></span>
     <h2 data-lang-sec="fr">Payez à l'usage, <span class="hl">jamais d'abonnement</span></h2>
     <h2 data-lang-sec="en" hidden>Pay as you go, <span class="hl">never a subscription</span></h2>
-    <p class="intro" data-lang-sec="fr">Un crédit = un livrable d'un spécialiste : 1 cahier des charges Blueprint, 1 audit Bastion, 1 plan de négociation Leverage… Vous choisissez un pack, vous consommez, vous rechargiez quand vous voulez — ou pas.</p>
-    <p class="intro" data-lang-sec="en" hidden>One credit = one specialist deliverable: 1 Blueprint spec pack, 1 Bastion audit, 1 Leverage negotiation plan… Pick a pack, use it, top up when you want — or not.</p>
+    <p class="intro" data-lang-sec="fr">Un crédit = un livrable d'un spécialiste : 1 cahier des charges Blueprint, 1 audit Anchor, 1 plan de négociation Leverage… Vous choisissez un pack, vous consommez, vous rechargiez quand vous voulez — ou pas.</p>
+    <p class="intro" data-lang-sec="en" hidden>One credit = one specialist deliverable: 1 Blueprint spec pack, 1 Anchor audit, 1 Leverage negotiation plan… Pick a pack, use it, top up when you want — or not.</p>
     <div class="payg-rules">
       <span data-lang-sec="fr">✅ Pas d'abonnement, pas de reconduction · ✅ Changement de pack à tout moment · ✅ Crédits acquis 12 mois · ✅ Prix HT, facture par email</span>
       <span data-lang-sec="en" hidden>✅ No subscription, no auto-renewal · ✅ Switch packs anytime · ✅ Credits valid 12 months · ✅ Prices excl. VAT, invoice by email</span>
@@ -1393,11 +1419,11 @@
         <div class="price" data-lang-sec="en" hidden>€0<small> / forever</small></div>
         <ul>
           <li data-lang-sec="fr">L'édition hebdomadaire FR/EN, chiffres vérifiés et sourcés</li>
-          <li data-lang-sec="fr">Les 4 outils gratuits : TCO carbone (Balance), audit de contrats (Bastion), négociation (Leverage), ROI</li>
+          <li data-lang-sec="fr">Les 4 outils gratuits : TCO carbone (Gauge), audit de contrats (Anchor), négociation (Leverage), ROI</li>
           <li data-lang-sec="fr">Les exemples de démonstration de chaque spécialiste</li>
           <li data-lang-sec="fr">La communauté et le débat hebdomadaire</li>
           <li data-lang-sec="en" hidden>The weekly FR/EN edition, verified and sourced figures</li>
-          <li data-lang-sec="en" hidden>The 4 free tools: carbon TCO (Balance), contract audit (Bastion), negotiation (Leverage), ROI</li>
+          <li data-lang-sec="en" hidden>The 4 free tools: carbon TCO (Gauge), contract audit (Anchor), negotiation (Leverage), ROI</li>
           <li data-lang-sec="en" hidden>Every specialist's worked example</li>
           <li data-lang-sec="en" hidden>Community and weekly debate</li>
         </ul>
@@ -1412,16 +1438,16 @@
         <div class="price" data-lang-sec="en" hidden>€29<small> excl. VAT · one-off</small></div>
         <ul>
           <li data-lang-sec="fr"><b>30 crédits</b> — 1 crédit = 1 livrable (ex. 30 cahiers des charges, ou 12 audits + 10 plans de négo + 8 analyses d'offres)</li>
-          <li data-lang-sec="fr">Les 7 spécialistes : Blueprint, Verdict, Distiller, Sentinel, Leverage, Bastion, Balance</li>
+          <li data-lang-sec="fr">Les 7 spécialistes : Blueprint, Prism, Distiller, Radar, Leverage, Anchor, Gauge</li>
           <li data-lang-sec="fr">Vos grilles et votre socle contractuel mémorisés</li>
           <li data-lang-sec="fr">Dashboard d'utilisation : chaque crédit dépensé est tracé et justifié</li>
           <li data-lang-sec="en" hidden><b>30 credits</b> — 1 credit = 1 deliverable (e.g. 30 spec packs, or 12 audits + 10 negotiation plans + 8 bid analyses)</li>
-          <li data-lang-sec="en" hidden>All 7 specialists: Blueprint, Verdict, Distiller, Sentinel, Leverage, Bastion, Balance</li>
+          <li data-lang-sec="en" hidden>All 7 specialists: Blueprint, Prism, Distiller, Radar, Leverage, Anchor, Gauge</li>
           <li data-lang-sec="en" hidden>Your grids and contract baseline remembered</li>
           <li data-lang-sec="en" hidden>Usage dashboard: every credit spent is logged and justified</li>
         </ul>
-        <a class="btn-sm" href="mailto:contact@procurelab.eu?subject=Pack%20Starter" data-lang-sec="fr">Obtenir le pack Starter</a>
-        <a class="btn-sm" href="mailto:contact@procurelab.eu?subject=Starter%20pack" hidden data-lang-sec="en">Get the Starter pack</a>
+        <a class="btn-sm" href="checkout.html?pack=starter" data-lang-sec="fr">Obtenir le pack Starter</a>
+        <a class="btn-sm" href="checkout.html?pack=starter&lang=en" hidden data-lang-sec="en">Get the Starter pack</a>
       </div>
       <div class="offer">
         <h3 data-lang-sec="fr">Pack Studio</h3><h3 data-lang-sec="en" hidden>Studio pack</h3>
@@ -1437,8 +1463,8 @@
           <li data-lang-sec="en" hidden>Monthly usage statement, broken down by specialist</li>
           <li data-lang-sec="en" hidden>Priority support within 24 business hours</li>
         </ul>
-        <a class="btn-sm" href="mailto:contact@procurelab.eu?subject=Pack%20Studio" data-lang-sec="fr">Obtenir le pack Studio</a>
-        <a class="btn-sm" href="mailto:contact@procurelab.eu?subject=Studio%20pack" hidden data-lang-sec="en">Get the Studio pack</a>
+        <a class="btn-sm" href="checkout.html?pack=studio" data-lang-sec="fr">Obtenir le pack Studio</a>
+        <a class="btn-sm" href="checkout.html?pack=studio&lang=en" hidden data-lang-sec="en">Get the Studio pack</a>
       </div>
       <div class="offer">
         <h3 data-lang-sec="fr">Entreprise</h3><h3 data-lang-sec="en" hidden>Enterprise</h3>
@@ -1652,8 +1678,12 @@
         <p data-lang-sec="fr">Dans votre navigateur, et nulle part ailleurs. L'audit de contrats, le préparateur de négociation, la checklist et vos grilles vivent dans le stockage local (localStorage) de votre navigateur, sous des clés lisibles (ex. <code>procurelab-checklist</code>). Rien n'est écrit sur nos serveurs — la plateforme n'en a pas : c'est un site statique.</p>
         <p data-lang-sec="en" hidden>In your browser, and nowhere else. The contract audit, negotiation prep, checklist and your grids live in your browser's local storage (localStorage), under readable keys (e.g. <code>procurelab-checklist</code>). Nothing is written to our servers — the platform has none: it is a static site.</p></div>
       <div class="don-card"><div class="don-ico">⚙️</div><h4 data-lang-sec="fr">Comment elles sont traitées</h4><h4 data-lang-sec="en" hidden>How it is processed</h4>
-        <p data-lang-sec="fr">100 % localement, en JavaScript, dans votre navigateur. Le texte d'un contrat collé dans Bastion n'est jamais transmis : l'analyse est exécutée sur votre machine. Aucun cookie, aucun traceur publicitaire, aucune revente. Pour effacer vos données : videz le stockage du site depuis votre navigateur.</p>
-        <p data-lang-sec="en" hidden>100% locally, in JavaScript, in your browser. Contract text pasted into Bastion is never transmitted: the analysis runs on your machine. No cookies, no ad trackers, no resale. To erase your data: clear the site's storage in your browser.</p></div>
+        <p data-lang-sec="fr">100 % localement, en JavaScript, dans votre navigateur. Le texte d'un contrat collé dans Anchor n'est jamais transmis : l'analyse est exécutée sur votre machine. Aucun cookie, aucun traceur publicitaire, aucune revente. Pour effacer vos données : videz le stockage du site depuis votre navigateur.</p>
+        <p data-lang-sec="en" hidden>100% locally, in JavaScript, in your browser. Contract text pasted into Anchor is never transmitted: the analysis runs on your machine. No cookies, no ad trackers, no resale. To erase your data: clear the site's storage in your browser.</p></div>
+      <div class="don-card"><div class="don-ico">⬇️</div><h4 data-lang-sec="fr">ProcureLab Local — la version hors ligne</h4><h4 data-lang-sec="en" hidden>ProcureLab Local — the offline version</h4>
+        <p data-lang-sec="fr">Téléchargez la plateforme en un seul fichier et utilisez-la hors ligne, sur votre poste ou sur le réseau de votre entreprise : mêmes outils, même équipe, même confidentialité — rien ne quitte jamais votre machine. Idéal pour les environnements à accès restreint.</p>
+        <p data-lang-sec="en" hidden>Download the platform as a single file and use it offline, on your laptop or your company network: same tools, same team, same privacy — nothing ever leaves your machine. Ideal for restricted environments.</p>
+        <p><a class="btn-sm" href="offline.html" download="procurelab-local.html" style="display:inline-block;margin-top:8px;"><span data-lang-sec="fr">⬇️ Télécharger ProcureLab Local</span><span data-lang-sec="en" hidden>⬇️ Download ProcureLab Local</span></a></p></div>
       <div class="don-card"><div class="don-ico">📊</div><h4 data-lang-sec="fr">Mesure d'audience</h4><h4 data-lang-sec="en" hidden>Audience measurement</h4>
         <p data-lang-sec="fr">Uniquement les statistiques agrégées de GitHub (nombre de visites, pages vues) — aucune donnée personnelle, aucun profilage individuel, pas de fingerprinting.</p>
         <p data-lang-sec="en" hidden>Only GitHub's aggregated statistics (visit counts, page views) — no personal data, no individual profiling, no fingerprinting.</p></div>
