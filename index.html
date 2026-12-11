@@ -505,7 +505,7 @@
       <p style="font-size:.86rem;color:#3c4358;margin:6px 0 0;">Chaque semaine, les mouvements de l’achats européen — chaque chiffre vérifié et lié à sa source.</p>
     </div>
     <div style="border:1.5px solid var(--border);border-radius:16px;padding:18px 20px;background:var(--card);">
-      <b style="font-family:var(--heading);color:var(--navy);">🧪 7 spécialistes à tester tout de suite</b>
+      <b style="font-family:var(--heading);color:var(--navy);">🧪 9 spécialistes à tester tout de suite</b>
       <p style="font-size:.86rem;color:#3c4358;margin:6px 0 0;">Cahier des charges, analyse d’offres, contrats, négociation… ouvrez une fiche et essayez un cas concret.</p>
     </div>
     <div style="border:1.5px solid var(--border);border-radius:16px;padding:18px 20px;background:var(--card);">
@@ -542,8 +542,8 @@
       <span class="kicker" data-lang-badge="en" hidden>Weekly edition · Week 50 · 10 December 2026</span>
       <h1 data-lang-h="fr">Le pouls de l'achats européen, <span class="hl">en 5 domaines</span>.</h1>
       <h1 data-lang-h="en" hidden>Europe's procurement pulse, <span class="hl">across 5 domains</span>.</h1>
-      <p class="sub" data-lang-p="fr">ProcureLab équipe les acheteurs européens : la veille sourcée chaque semaine sur la transformation, la digitalisation, le CAPEX, le direct et l’indirect — et une équipe de 7 spécialistes prêts à l’emploi, testables immédiatement. Payez à l’usage, jamais d’abonnement.</p>
-      <p class="sub" data-lang-p="en" hidden>ProcureLab equips Europe’s buyers: weekly sourced insights on transformation, digitalisation, CAPEX, direct and indirect procurement — plus a team of 7 ready-to-use specialists you can test immediately. Pay as you go, never a subscription.</p>
+      <p class="sub" data-lang-p="fr">ProcureLab équipe les acheteurs européens : la veille sourcée chaque semaine sur la transformation, la digitalisation, le CAPEX, le direct et l’indirect — et une équipe de 9 spécialistes prêts à l’emploi, testables immédiatement. Payez à l’usage, jamais d’abonnement.</p>
+      <p class="sub" data-lang-p="en" hidden>ProcureLab equips Europe’s buyers: weekly sourced insights on transformation, digitalisation, CAPEX, direct and indirect procurement — plus a team of 9 ready-to-use specialists you can test immediately. Pay as you go, never a subscription.</p>
       <div class="hero-cta">
         <a class="btn btn-teal" href="#chiffres" data-lang-cta="fr">Explorer l'édition ↓</a>
         <a class="btn btn-teal" href="#chiffres" data-lang-cta="en" hidden>Explore the edition ↓</a>
@@ -1098,6 +1098,70 @@
           </div>
           <p class="note">Règles appliquées : seuils de délégation ajustables ci-dessus — votre politique achats · émissions réelles exigées pour les marchandises visées par le <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A32023R0956" target="_blank" rel="noopener noreferrer">CBAM (règl. (UE) 2023/956)</a>, en vigueur depuis le 1<sup>er</sup> janvier 2026 · données personnelles : contrat de sous-traitance <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A02016R0679-20160504" target="_blank" rel="noopener noreferrer">RGPD art. 28</a> · reconduction tacite : clause de revue obligatoire. Chaque décision est horodatée et journalisée — elle rejoint le dossier d’achat.</p>
         </form>
+        <form class="tool harbor">
+          <h3>⚓ Harbor — onboarding fournisseurs</h3>
+          <p class="desc">Un fournisseur n'entre chez vous que complet : identité, compte bancaire validé par calcul, conformité documentée. Score de complétude en temps réel.</p>
+          <div class="two">
+            <div><label>Nom du fournisseur</label><input name="fnom" type="text" placeholder="Fournisseur Y GmbH" style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font:inherit;font-size:.92rem;background:#fbfcfe;"></div>
+            <div>
+              <label>Pays du compte bancaire</label>
+              <select name="fpays" style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font:inherit;font-size:.92rem;background:#fbfcfe;">
+                <option value="FR">France (FR)</option><option value="DE">Allemagne (DE)</option><option value="BE">Belgique (BE)</option>
+                <option value="NL">Pays-Bas (NL)</option><option value="ES">Espagne (ES)</option><option value="IT">Italie (IT)</option>
+                <option value="PL">Pologne (PL)</option><option value="CH">Suisse (CH)</option><option value="UK">Royaume-Uni (GB)</option>
+              </select>
+            </div>
+          </div>
+          <label>IBAN du fournisseur (validité calculée — checksum ISO 13616)</label>
+          <input name="iban" type="text" value="DE89370400440532013000" style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font:inherit;font-size:.92rem;background:#fbfcfe;font-family:monospace;">
+          <label>Conformité documentaire (chacune compte pour le score)</label>
+          <div class="levers" style="display:grid;gap:4px 14px;font-size:.85rem;">
+            <label style="font-weight:400;margin:2px 0;"><input type="checkbox" name="c1" style="width:auto;accent-color:var(--teal-dark);margin-right:8px;vertical-align:-2px;">Identité vérifiée au registre officiel (fiche Radar)</label>
+            <label style="font-weight:400;margin:2px 0;"><input type="checkbox" name="c2" style="width:auto;accent-color:var(--teal-dark);margin-right:8px;vertical-align:-2px;">Sanctions UE : aucune correspondance</label>
+            <label style="font-weight:400;margin:2px 0;"><input type="checkbox" name="c3" style="width:auto;accent-color:var(--teal-dark);margin-right:8px;vertical-align:-2px;">Assurance RC en cours de validité</label>
+            <label style="font-weight:400;margin:2px 0;"><input type="checkbox" name="c4" style="width:auto;accent-color:var(--teal-dark);margin-right:8px;vertical-align:-2px;">Contrat / conditions générales signés</label>
+            <label style="font-weight:400;margin:2px 0;"><input type="checkbox" name="c5" style="width:auto;accent-color:var(--teal-dark);margin-right:8px;vertical-align:-2px;">Clause RGPD art. 28 signée (si données personnelles)</label>
+          </div>
+          <div class="res">
+            <div class="row"><span>IBAN — checksum ISO 13616</span><b class="hIban">—</b></div>
+            <div class="row"><span>Score de complétude</span><b class="hScore">—</b></div>
+            <div class="verdict verdictH">—</div>
+          </div>
+          <p class="note">La validité de l'IBAN est calculée localement par le mod-97 de la norme <a href="https://www.iso13616.org/" target="_blank" rel="noopener noreferrer">ISO 13616</a> (clé de contrôle à 2 chiffres) — une faute de frappe dans un RIB coûte des semaines de recouvrement. La vérification d'identité s'appuie sur Radar (registres officiels) et les <a href="https://webgate.ec.europa.eu/fsd-online/" target="_blank" rel="noopener noreferrer">listes de sanctions UE</a>. Rien ne quitte votre navigateur.</p>
+        </form>
+        <form class="tool conduit">
+          <h3>📦 Conduit — de la demande au bon de commande</h3>
+          <p class="desc">La demande est validée (Warrant) ? Conduit contrôle le budget, génère la référence de commande et fait le rapprochement à 3 voies au moment de la facture.</p>
+          <div class="two">
+            <div><label>Ligne 1 — description</label><input name="d1x" type="text" value="Licences SaaS — 120 mois" style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font:inherit;font-size:.92rem;background:#fbfcfe;"></div>
+            <div><label>Ligne 2 — description</label><input name="d2x" type="text" value="Formation équipe (2 j)" style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font:inherit;font-size:.92rem;background:#fbfcfe;"></div>
+          </div>
+          <div class="two">
+            <div><label>Ligne 1 — quantité × PU HT (€)</label><div style="display:flex;gap:6px;"><input name="q1" type="number" value="120" style="width:50%;"><input name="p1" type="number" step="0.01" value="95" style="width:50%;"></div></div>
+            <div><label>Ligne 2 — quantité × PU HT (€)</label><div style="display:flex;gap:6px;"><input name="q2" type="number" value="2" style="width:50%;"><input name="p2" type="number" step="0.01" value="1400" style="width:50%;"></div></div>
+          </div>
+          <div class="two">
+            <div><label>TVA (%)</label><input name="tva" type="number" step="0.1" value="20"></div>
+            <div><label>Budget approuvé TTC (€)</label><input name="budget" type="number" value="14000"></div>
+          </div>
+          <label>Rapprochement à 3 voies (au moment de la facture)</label>
+          <div class="two">
+            <div><label>Montant réceptionné (€ HT)</label><input name="recu" type="number" step="0.01" value="14240"></div>
+            <div><label>Montant facturé (€ HT)</label><input name="fact" type="number" step="0.01" value="14240"></div>
+          </div>
+          <div class="res">
+            <div class="row"><span>Total HT / TVA / TTC</span><b class="cTot">—</b></div>
+            <div class="row"><span>Budget approuvé</span><b class="cBud">—</b></div>
+            <div class="row"><span>Rapprochement 3 voies (tolérance 2 %)</span><b class="cMatch">—</b></div>
+            <div class="verdict verdictC">—</div>
+            <div class="plan" style="margin-top:8px;font-size:.85rem;line-height:1.7;color:#c4cff2;"></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+              <button type="button" class="c-gen" style="padding:8px 14px;border:1.5px solid var(--teal-dark);border-radius:999px;background:var(--teal-dark);color:#fff;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;">Générer le bon de commande</button>
+              <button type="button" class="c-exp" style="padding:8px 14px;border:1.5px solid var(--teal-dark);border-radius:999px;background:transparent;color:var(--teal-dark);font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;">Exporter (JSON — importable Odoo / ERPNext)</button>
+            </div>
+          </div>
+          <p class="note">Le rapprochement 3 voies compare commande, réception et facture avec une tolérance paramétrable (2 % par défaut) — au-delà, le paiement est bloqué jusqu'à résolution, la pratique standard anti-fraude. Les délais de paiement de la facture restent soumis à la <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32011L0007" target="_blank" rel="noopener noreferrer">directive 2011/7/UE</a> (60 j max). L'export JSON utilise un format générique mappable vers Odoo (purchase.order) et ERPNext (Purchase Order).</p>
+        </form>
       </div>
     </div>
 
@@ -1276,11 +1340,106 @@
           </div>
           <p class="note">Rules applied: delegation thresholds adjustable above — your own procurement policy · actual emissions required for goods in scope of the <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32023R0956" target="_blank" rel="noopener noreferrer">CBAM (reg. (EU) 2023/956)</a>, in force since 1 January 2026 · personal data: a <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02016R0679-20160504" target="_blank" rel="noopener noreferrer">GDPR art. 28</a> processor agreement · automatic renewal: a review clause is mandatory. Every decision is timestamped and logged — it joins the procurement file.</p>
         </form>
+        <form class="tool harbor">
+          <h3>⚓ Harbor — supplier onboarding</h3>
+          <p class="desc">A supplier joins only when complete: identity, bank account validated by calculation, documented compliance. Live completeness score.</p>
+          <div class="two">
+            <div><label>Supplier name</label><input name="fnom" type="text" placeholder="Fournisseur Y GmbH" style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font:inherit;font-size:.92rem;background:#fbfcfe;"></div>
+            <div>
+              <label>Bank account country</label>
+              <select name="fpays" style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font:inherit;font-size:.92rem;background:#fbfcfe;">
+                <option value="FR">France (FR)</option><option value="DE">Germany (DE)</option><option value="BE">Belgium (BE)</option>
+                <option value="NL">Netherlands (NL)</option><option value="ES">Spain (ES)</option><option value="IT">Italy (IT)</option>
+                <option value="PL">Poland (PL)</option><option value="CH">Switzerland (CH)</option><option value="UK">United Kingdom (GB)</option>
+              </select>
+            </div>
+          </div>
+          <label>Supplier IBAN (validity computed — ISO 13616 checksum)</label>
+          <input name="iban" type="text" value="DE89370400440532013000" style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font:inherit;font-size:.92rem;background:#fbfcfe;font-family:monospace;">
+          <label>Documentary compliance (each counts toward the score)</label>
+          <div class="levers" style="display:grid;gap:4px 14px;font-size:.85rem;">
+            <label style="font-weight:400;margin:2px 0;"><input type="checkbox" name="c1" style="width:auto;accent-color:var(--teal-dark);margin-right:8px;vertical-align:-2px;">Identity verified in the official registry (Radar brief)</label>
+            <label style="font-weight:400;margin:2px 0;"><input type="checkbox" name="c2" style="width:auto;accent-color:var(--teal-dark);margin-right:8px;vertical-align:-2px;">EU sanctions: no match</label>
+            <label style="font-weight:400;margin:2px 0;"><input type="checkbox" name="c3" style="width:auto;accent-color:var(--teal-dark);margin-right:8px;vertical-align:-2px;">Liability insurance in force</label>
+            <label style="font-weight:400;margin:2px 0;"><input type="checkbox" name="c4" style="width:auto;accent-color:var(--teal-dark);margin-right:8px;vertical-align:-2px;">Contract / terms and conditions signed</label>
+            <label style="font-weight:400;margin:2px 0;"><input type="checkbox" name="c5" style="width:auto;accent-color:var(--teal-dark);margin-right:8px;vertical-align:-2px;">GDPR art. 28 clause signed (if personal data)</label>
+          </div>
+          <div class="res">
+            <div class="row"><span>IBAN — ISO 13616 checksum</span><b class="hIban">—</b></div>
+            <div class="row"><span>Completeness score</span><b class="hScore">—</b></div>
+            <div class="verdict verdictH">—</div>
+          </div>
+          <p class="note">IBAN validity is computed locally with the <a href="https://www.iso13616.org/" target="_blank" rel="noopener noreferrer">ISO 13616</a> mod-97 check digits — a typo in bank details costs weeks of recovery. Identity checks rely on Radar (official registries) and the <a href="https://webgate.ec.europa.eu/fsd-online/" target="_blank" rel="noopener noreferrer">EU sanctions lists</a>. Nothing leaves your browser.</p>
+        </form>
+        <form class="tool conduit">
+          <h3>📦 Conduit — from request to purchase order</h3>
+          <p class="desc">Request approved (Warrant)? Conduit checks the budget, generates the order reference and runs the 3-way match when the invoice lands.</p>
+          <div class="two">
+            <div><label>Line 1 — description</label><input name="d1x" type="text" value="SaaS licences — 120 months" style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font:inherit;font-size:.92rem;background:#fbfcfe;"></div>
+            <div><label>Line 2 — description</label><input name="d2x" type="text" value="Team training (2 days)" style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font:inherit;font-size:.92rem;background:#fbfcfe;"></div>
+          </div>
+          <div class="two">
+            <div><label>Line 1 — qty × unit price (€ excl. VAT)</label><div style="display:flex;gap:6px;"><input name="q1" type="number" value="120" style="width:50%;"><input name="p1" type="number" step="0.01" value="95" style="width:50%;"></div></div>
+            <div><label>Line 2 — qty × unit price (€ excl. VAT)</label><div style="display:flex;gap:6px;"><input name="q2" type="number" value="2" style="width:50%;"><input name="p2" type="number" step="0.01" value="1400" style="width:50%;"></div></div>
+          </div>
+          <div class="two">
+            <div><label>VAT (%)</label><input name="tva" type="number" step="0.1" value="20"></div>
+            <div><label>Approved budget incl. VAT (€)</label><input name="budget" type="number" value="14000"></div>
+          </div>
+          <label>3-way match (at invoice time)</label>
+          <div class="two">
+            <div><label>Received amount (€ excl. VAT)</label><input name="recu" type="number" step="0.01" value="14240"></div>
+            <div><label>Invoiced amount (€ excl. VAT)</label><input name="fact" type="number" step="0.01" value="14240"></div>
+          </div>
+          <div class="res">
+            <div class="row"><span>Total excl. VAT / VAT / incl. VAT</span><b class="cTot">—</b></div>
+            <div class="row"><span>Approved budget</span><b class="cBud">—</b></div>
+            <div class="row"><span>3-way match (2% tolerance)</span><b class="cMatch">—</b></div>
+            <div class="verdict verdictC">—</div>
+            <div class="plan" style="margin-top:8px;font-size:.85rem;line-height:1.7;color:#c4cff2;"></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+              <button type="button" class="c-gen" style="padding:8px 14px;border:1.5px solid var(--teal-dark);border-radius:999px;background:var(--teal-dark);color:#fff;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;">Generate purchase order</button>
+              <button type="button" class="c-exp" style="padding:8px 14px;border:1.5px solid var(--teal-dark);border-radius:999px;background:transparent;color:var(--teal-dark);font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;">Export (JSON — Odoo / ERPNext importable)</button>
+            </div>
+          </div>
+          <p class="note">The 3-way match compares order, receipt and invoice with a configurable tolerance (2% default) — beyond it, payment is blocked until resolution, standard anti-fraud practice. Invoice payment terms remain subject to <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011L0007" target="_blank" rel="noopener noreferrer">Directive 2011/7/EU</a> (60 days max). The JSON export uses a generic format mappable to Odoo (purchase.order) and ERPNext (Purchase Order).</p>
+        </form>
       </div>
     </div>
   </section>
 
   
+
+<!-- ==================== CONNECT ==================== -->
+  <section id="connect" style="background:linear-gradient(140deg,#011040,var(--navy));">
+        <span class="eyebrow"><span data-lang-sec="fr">Intégrations</span><span data-lang-sec="en" hidden>Integrations</span></span>
+    <h2 data-lang-sec="fr">ProcureLab <span class="hl">Connect</span> — vos spécialistes produisent, votre ERP exécute</h2>
+    <h2 data-lang-sec="en" hidden>ProcureLab <span class="hl">Connect</span> — your specialists produce, your ERP executes</h2>
+    <div data-lang="fr" class="active">
+      <p class="intro" style="color:#c4cff2;">Pas de mini-ERP à apprendre, pas de double saisie : chaque livrable s'exporte dans un format que votre système avale nativement. ProcureLab tient le rôle des suites qui coûtent des centaines de milliers d'euros — l'intelligence — sans remplacer l'ERP que vous avez déjà.</p>
+      <div class="don-grid">
+        <div class="don-card"><div class="don-ico">🟪</div><h4>Odoo</h4>
+          <p>Le bon de commande Conduit s'exporte en JSON mappable sur <code>purchase.order</code> et ses lignes. Fournisseurs Harbor → <code>res.partner</code>. Import standard ou connecteur dédié sur l'offre Entreprise.</p></div>
+        <div class="don-card"><div class="don-ico">🟩</div><h4>ERPNext</h4>
+          <p>Chaque export porte un <code>erpnext_doctype</code> (Purchase Order, Supplier). Le format suit les conventions d'import de données ERPNext — Data Import natif, sans développement.</p></div>
+        <div class="don-card"><div class="don-ico">📄</div><h4>CSV universel &amp; SI maison</h4>
+          <p>Distiller lit n'importe quel export de dépenses ; Conduit ré-exporte en CSV/JSON que SAP, Sage ou votre developpement interne peuvent consommer. Votre SI garde la main.</p></div>
+      </div>
+      <p class="ag-hint" style="color:#8ea0c9;">La chaîne complète : Radar → Blueprint → Prism → Leverage → Anchor → Harbor → Conduit → Distiller → Gauge — de la veille au paiement, sans trous ni doublons.</p>
+    </div>
+    <div data-lang="en">
+      <p class="intro" style="color:#c4cff2;">No mini-ERP to learn, no double entry: every deliverable exports in a format your system natively ingests. ProcureLab plays the role of suites costing hundreds of thousands — the intelligence layer — without replacing the ERP you already have.</p>
+      <div class="don-grid">
+        <div class="don-card"><div class="don-ico">🟪</div><h4>Odoo</h4>
+          <p>Conduit's purchase order exports as JSON mappable to <code>purchase.order</code> and its lines. Harbor suppliers → <code>res.partner</code>. Standard import or a dedicated connector on the Enterprise plan.</p></div>
+        <div class="don-card"><div class="don-ico">🟩</div><h4>ERPNext</h4>
+          <p>Every export carries an <code>erpnext_doctype</code> (Purchase Order, Supplier). The format follows ERPNext data-import conventions — native Data Import, zero development.</p></div>
+        <div class="don-card"><div class="don-ico">📄</div><h4>Universal CSV &amp; in-house systems</h4>
+          <p>Distiller reads any spend export; Conduit re-exports as CSV/JSON that SAP, Sage or your internal build can consume. Your IT stays in control.</p></div>
+      </div>
+      <p class="ag-hint" style="color:#8ea0c9;">The full chain: Radar → Blueprint → Prism → Leverage → Anchor → Harbor → Conduit → Distiller → Gauge — from watch to payment, no gaps, no duplicates.</p>
+    </div>
+  </section>
 <!-- ==================== DEBAT ==================== -->
   <section id="debat">
         <span class="eyebrow"><span data-lang-sec="fr">Grand angle</span><span data-lang-sec="en" hidden>The big question</span></span>
@@ -1341,8 +1500,10 @@
       <span class="e2e-step">03 · Choisir<b>Prism</b></span><span class="e2e-arrow">→</span>
       <span class="e2e-step">04 · Négocier<b>Leverage</b></span><span class="e2e-arrow">→</span>
       <span class="e2e-step">05 · Contracter<b>Anchor</b></span><span class="e2e-arrow">→</span>
-      <span class="e2e-step">06 · Piloter<b>Distiller</b></span><span class="e2e-arrow">→</span>
-      <span class="e2e-step">07 · Mesurer<b>Gauge</b></span>
+      <span class="e2e-step">06 · Accueillir<b>Harbor</b></span><span class="e2e-arrow">→</span>
+      <span class="e2e-step">07 · Exécuter<b>Conduit</b></span><span class="e2e-arrow">→</span>
+      <span class="e2e-step">08 · Piloter<b>Distiller</b></span><span class="e2e-arrow">→</span>
+      <span class="e2e-step">09 · Mesurer<b>Gauge</b></span>
     </div><p class="ag-hint" style="margin-top:-6px;">Du besoin au paiement : la chaîne achats complète, bout à bout.</p></div>
     <div data-lang="en"><div class="e2e">
       <span class="e2e-step">01 · Watch<b>Radar</b></span><span class="e2e-arrow">→</span>
@@ -1350,18 +1511,22 @@
       <span class="e2e-step">03 · Choose<b>Prism</b></span><span class="e2e-arrow">→</span>
       <span class="e2e-step">04 · Negotiate<b>Leverage</b></span><span class="e2e-arrow">→</span>
       <span class="e2e-step">05 · Contract<b>Anchor</b></span><span class="e2e-arrow">→</span>
-      <span class="e2e-step">06 · Run<b>Distiller</b></span><span class="e2e-arrow">→</span>
-      <span class="e2e-step">07 · Measure<b>Gauge</b></span>
+      <span class="e2e-step">06 · Onboard<b>Harbor</b></span><span class="e2e-arrow">→</span>
+      <span class="e2e-step">07 · Execute<b>Conduit</b></span><span class="e2e-arrow">→</span>
+      <span class="e2e-step">08 · Run<b>Distiller</b></span><span class="e2e-arrow">→</span>
+      <span class="e2e-step">09 · Measure<b>Gauge</b></span>
     </div><p class="ag-hint" style="margin-top:-6px;">From need to payment: the full procurement chain, end to end.</p></div>
     <p class="ag-sub" data-lang-sec="fr">Vos spécialistes achats, au quotidien</p>
     <p class="ag-hint" data-lang-sec="fr">Cliquez sur un spécialiste pour voir sa méthode, ses calculs et ses sources.</p>
     <p class="ag-hint" data-lang-sec="en" hidden>Click a specialist to see its method, calculations and sources.</p>
     <p class="ag-sub" data-lang-sec="en" hidden>Your everyday procurement specialists</p>
-    <p class="team-sign" data-lang-sec="fr"><b>7</b> spécialistes achats · <b>5</b> superviseurs par domaine · <b>1</b> académie — chacun a un nom, un livrable, une responsabilité.</p>
+    <p class="team-sign" data-lang-sec="fr"><b>9</b> spécialistes achats · <b>5</b> superviseurs par domaine · <b>1</b> académie — chacun a un nom, un livrable, une responsabilité.</p>
     <p class="team-sign" data-lang-sec="en" hidden><b>7</b> procurement specialists · <b>5</b> domain supervisors · <b>1</b> academy — each with a name, a deliverable, an accountability.</p>
     <div class="ag-grid">
       <div class="ag-card spec" data-spec="blueprint" role="button" tabindex="0" aria-haspopup="dialog"><div class="ico"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0a9ba3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17 17 3l4 4L7 21z"/><path d="m8 16 1.5 1.5"/><path d="m11 13 1.5 1.5"/><path d="m14 10 1.5 1.5"/></svg></div><h3 data-lang-sec="fr">Blueprint · Cahier des charges</h3><h3 data-lang-sec="en" hidden>Blueprint · Specifications (RFP)</h3><p data-lang-sec="fr">Transforme un besoin flou en consultation structurée : critères pondérés, grille de scoring, prêt à lancer.</p><p data-lang-sec="en" hidden>Turns a vague need into a structured consultation: weighted criteria, scoring grid, ready to launch.</p></div>
       <div class="ag-card spec" data-spec="verdict" role="button" tabindex="0" aria-haspopup="dialog"><div class="ico"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0a9ba3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 21 19H3z"/><path d="M12 3v16"/><path d="M3 19c3-1.5 6-1.5 9 0 3-1.5 6-1.5 9 0" opacity=".45"/></svg></div><h3 data-lang-sec="fr">Prism · Analyse d’offres</h3><h3 data-lang-sec="en" hidden>Prism · Bid analysis</h3><p data-lang-sec="fr">Compare les réponses fournisseurs à votre grille, détecte les anomalies et rédige le rapport d'analyse.</p><p data-lang-sec="en" hidden>Compares supplier bids against your grid, flags anomalies and writes the analysis report.</p></div>
+      <div class="ag-card spec" data-spec="harbor" role="button" tabindex="0" aria-haspopup="dialog"><div class="ico"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0a9ba3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20c1.5-1.5 3-1.5 4.5 0 1.5-1.5 3-1.5 4.5 0 1.5-1.5 3-1.5 4.5 0 1-1 1.5-2 1.5-2"/><path d="M4 20h16"/><path d="M6 17V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11"/><path d="M9 8h6"/><path d="M9 12h6"/></svg></div><h3 data-lang-sec="fr">Harbor · Onboarding fournisseurs</h3><h3 data-lang-sec="en" hidden>Harbor · Supplier onboarding</h3><p data-lang-sec="fr">Active un fournisseur en règle : identité vérifiée via Radar, IBAN validé (checksum ISO 13616), sanctions UE, assurance, RGPD art. 28 — score de complétude avant premier commande.</p><p data-lang-sec="en" hidden>Activates a compliant supplier: identity verified via Radar, IBAN validated (ISO 13616 checksum), EU sanctions, insurance, GDPR art. 28 — completeness score before the first order.</p></div>
+      <div class="ag-card spec" data-spec="conduit" role="button" tabindex="0" aria-haspopup="dialog"><div class="ico"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0a9ba3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M7 14h6"/><path d="M7 17h4"/></svg></div><h3 data-lang-sec="fr">Conduit · Exécution &amp; commandes</h3><h3 data-lang-sec="en" hidden>Conduit · Execution &amp; orders</h3><p data-lang-sec="fr">De la demande validée au bon de commande : budget contrôlé, référence générée, rapprochement à 3 voies (commande / réception / facture) avec tolérances paramétrables.</p><p data-lang-sec="en" hidden>From approved request to purchase order: budget checked, reference generated, 3-way match (order / receipt / invoice) with configurable tolerances.</p></div>
       <div class="ag-card spec" data-spec="distiller" role="button" tabindex="0" aria-haspopup="dialog"><div class="ico"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0a9ba3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/><path d="M7 9h10" opacity=".45"/></svg></div><h3 data-lang-sec="fr">Distiller · Dépenses &amp; anomalies</h3><h3 data-lang-sec="en" hidden>Distiller · Spend cleaner</h3><p data-lang-sec="fr">Classe vos dépenses par familles, détecte achats sauvages et doublons, recommande des consolidations.</p><p data-lang-sec="en" hidden>Classifies spend by category, spots maverick buying and duplicates, recommends consolidation.</p></div>
       <div class="ag-card spec" data-spec="sentinel" role="button" tabindex="0" aria-haspopup="dialog"><div class="ico"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0a9ba3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.1 4.9A10 10 0 0 0 4.9 4.9"/><path d="M16.2 7.8a6 6 0 0 0-8.4 0"/><circle cx="12" cy="12" r="2"/><path d="m13.4 13.4 6.4 6.4"/></svg></div><h3 data-lang-sec="fr">Radar · Veille fournisseurs</h3><h3 data-lang-sec="en" hidden>Radar · Supplier watch</h3><p data-lang-sec="fr">Santé financière, actualités, ESG, risques géopolitiques : la fiche complète de votre fournisseur, sourcée.</p><p data-lang-sec="en" hidden>Financial health, news, ESG, geopolitical risk: the full supplier brief, with sources.</p></div>
       <div class="ag-card spec" data-spec="leverage" role="button" tabindex="0" aria-haspopup="dialog"><div class="ico"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0a9ba3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 19 15-13"/><path d="M18 6 21 9"/><path d="M12 19h-2a2 2 0 0 1 2-2z"/><circle cx="13" cy="19" r="0"/></svg></div><h3 data-lang-sec="fr">Leverage · Négociation</h3><h3 data-lang-sec="en" hidden>Leverage · Negotiation prep</h3><p data-lang-sec="fr">Décode la structure de coûts, fixe ouverture/cible/repli et construit votre scénario de séance.</p><p data-lang-sec="en" hidden>Decodes cost structures, sets opening/target/fallback and builds your meeting playbook.</p></div>

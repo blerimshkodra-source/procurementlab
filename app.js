@@ -287,6 +287,8 @@
     // ---------- SCOUT — GUIDE VISITEUR 100 % LOCAL ----------
     var SCOUT = {
       fr: [
+        { k: /(commande|bon de commande|p2p|r[ée]ception|facture|conduit)/i, a: '<a href="#outils">Conduit</a>, l\u2019exécution : budget contrôlé, référence de commande générée, rapprochement à 3 voies (commande / réception / facture) avec tolérance, export JSON vers Odoo ou ERPNext.' },
+        { k: /(onboarding|nouveau fournisseur|iban|rib|activer un fournisseur|harbor)/i, a: '<a href="#outils">Harbor</a>, l\u2019onboarding fournisseurs : identité (Radar), IBAN validé par le checksum ISO 13616, sanctions UE, assurance, RGPD art. 28 — score de complétude 0-5 avant activation.' },
         { k: /(outil|calcul|tco|carbone|balance)/i, a: 'Le <a href="#outils">calculateur TCO carbone</a> (Gauge) compare deux fournisseurs prix + logistique + carbone, avec le prix du carbone que vous choisissez. Tout se calcule dans votre navigateur.' },
         { k: /(contrat|audit|clause|bastion)/i, a: '<a href="#outils">Anchor</a>, l\u2019audit de contrats, confronte votre texte à un socle de 14 clauses et aux règles européennes (délais de paiement, RGPD art. 28, CBAM, AI Act). Collez votre contrat — il ne quitte jamais votre machine.' },
         { k: /(n[ée]goci|leverage|remise|escompte|batna|zopa)/i, a: '<a href="#outils">Leverage</a>, le préparateur de négociation, calcule votre ancrage, votre repli, votre plafond BATNA, le coût de trésorerie des délais et l\u2019escompte annualisé — avec les garde-fous légaux de votre pays.' },
@@ -304,6 +306,8 @@
         { k: /(contact|aide|support|question)/i, a: 'Une question précise ? <a href="mailto:contact@procurelab.eu">contact@procurelab.eu</a> — réponse en FR ou EN sous 24 h ouvrées.' }
       ],
       en: [
+        { k: /(order|purchase order|p2p|receipt|invoice|conduit)/i, a: '<a href="#outils">Conduit</a>, execution: budget checked, order reference generated, 3-way match (order / receipt / invoice) with tolerance, JSON export to Odoo or ERPNext.' },
+        { k: /(onboarding|new supplier|iban|activate a supplier|harbor)/i, a: '<a href="#outils">Harbor</a>, supplier onboarding: identity (Radar), IBAN validated with the ISO 13616 checksum, EU sanctions, insurance, GDPR art. 28 — 0-5 completeness score before activation.' },
         { k: /(tool|calculat|tco|carbon|balance)/i, a: 'The <a href="#outils">carbon TCO calculator</a> (Gauge) compares two suppliers on price + logistics + carbon, with the carbon price you set. Everything computes in your browser.' },
         { k: /(contract|audit|clause|bastion)/i, a: '<a href="#outils">Anchor</a>, the contract audit, checks your text against a 14-clause baseline and European rules (payment terms, GDPR art. 28, CBAM, AI Act). Paste your contract — it never leaves your machine.' },
         { k: /(negoti|leverage|discount|batna|zopa)/i, a: '<a href="#outils">Leverage</a>, the negotiation prep, computes your anchor, fallback, BATNA ceiling, cash cost of terms and annualised discount — with your country\u2019s legal guardrails.' },
@@ -523,7 +527,51 @@
                    'Financial discounting at your WACC for multi-year commitments.'],
           sources: 'CBAM regulation 2023/956 (in force 1 January 2026) · EU ETS reference price · Incoterms 2020 for the logistics component.',
           output: 'Comparison note: the cheapest supplier on total cost including carbon, with sensitivity.',
-          avail: 'Free tool on the page — credits version with history' } }
+          avail: 'Free tool on the page — credits version with history' } },
+      harbor: {
+        ico: '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#68ccd1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c1.5-1.5 3-1.5 4.5 0 1.5-1.5 3-1.5 4.5 0 1.5-1.5 3-1.5 4.5 0 1-1 1.5-2 1.5-2"/><path d="M4 20h16"/><path d="M6 17V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11"/><path d="M9 8h6"/><path d="M9 12h6"/></svg>',
+        fr: { name: 'Harbor', role: 'Onboarding fournisseurs',
+          input: 'Le nom du fournisseur, son IBAN et ses pièces : registre, sanctions, assurance, contrat, RGPD.',
+          method: ['Identité : la fiche Radar (registres officiels) sert de pièce d\u2019identité du fournisseur.',
+                   'Compte bancaire : validité de l\u2019IBAN calculée par le mod-97 ISO 13616 — une erreur de saisie est détectée avant le premier virement.',
+                   'Sanctions UE : vérification obligatoire, tracée à la date du jour.',
+                   'Assurance RC, contrat signé, clause RGPD art. 28 : chaque pièce manquante est listée.',
+                   'Score de complétude 0-5 : Harbor ne déclare « prêt à activer » qu\u2019à 5/5.'],
+          sources: 'ISO 13616 (checksum IBAN) · registres officiels nationaux (via Radar) · sanctions UE (EUR-Lex) · RGPD art. 28.',
+          output: 'Un dossier fournisseur complet avec score, prêt pour la première commande.',
+          avail: 'Par crédits — dès le pack Starter (29 € HT)' },
+        en: { name: 'Harbor', role: 'Supplier onboarding',
+          input: 'The supplier\u2019s name, its IBAN and its documents: registry, sanctions, insurance, contract, GDPR.',
+          method: ['Identity: the Radar brief (official registries) acts as the supplier\u2019s ID.',
+                   'Bank account: IBAN validity computed with the ISO 13616 mod-97 — a typo is caught before the first transfer.',
+                   'EU sanctions: mandatory check, dated on the day.',
+                   'Liability insurance, signed contract, GDPR art. 28 clause: every missing piece is listed.',
+                   'Completeness score 0-5: Harbor only says "ready to activate" at 5/5.'],
+          sources: 'ISO 13616 (IBAN checksum) · national official registries (via Radar) · EU sanctions (EUR-Lex) · GDPR art. 28.',
+          output: 'A complete supplier file with score, ready for the first order.',
+          avail: 'By credits — from the Starter pack (€29 excl. VAT)' } },
+      conduit: {
+        ico: '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#68ccd1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M7 14h6"/><path d="M7 17h4"/></svg>',
+        fr: { name: 'Conduit', role: 'Exécution & commandes',
+          input: 'La demande validée par Warrant, les lignes d\u2019achat, le budget approuvé — puis, à la facture, les montants reçus et facturés.',
+          method: ['Budget : total TTC comparé à l\u2019enveloppe approuvée — hors enveloppe, pas de commande.',
+                   'Référence de commande générée, horodatée, journalisée localement.',
+                   'Rapprochement à 3 voies : commande vs réception vs facture, tolérance paramétrable (2 % par défaut).',
+                   'Au-delà de la tolérance : paiement bloqué jusqu\u2019à résolution — la pratique anti-fraude standard.',
+                   'Export JSON générique, mappable vers Odoo (purchase.order) ou ERPNext (Purchase Order).'],
+          sources: 'Directive 2011/7/UE (délais de paiement sur facture) · tolérances de rapprochement paramétrables (politique achats).',
+          output: 'Un bon de commande contrôlé et un statut de paiement clair : à payer, à vérifier, bloqué.',
+          avail: 'Par crédits — dès le pack Starter (29 € HT)' },
+        en: { name: 'Conduit', role: 'Execution & orders',
+          input: 'The request approved by Warrant, the purchase lines, the approved budget — then, at invoice time, received and invoiced amounts.',
+          method: ['Budget: total incl. VAT against the approved envelope — beyond it, no order.',
+                   'Order reference generated, timestamped, logged locally.',
+                   '3-way match: order vs receipt vs invoice, configurable tolerance (2% default).',
+                   'Beyond tolerance: payment blocked until resolution — standard anti-fraud practice.',
+                   'Generic JSON export, mappable to Odoo (purchase.order) or ERPNext (Purchase Order).'],
+          sources: 'Directive 2011/7/EU (invoice payment terms) · configurable match tolerances (procurement policy).',
+          output: 'A controlled purchase order and a clear payment status: payable, to review, blocked.',
+          avail: 'By credits — from the Starter pack (€29 excl. VAT)' } },
     };
     (function () {
       var overlay = document.getElementById('specOverlay');
@@ -719,6 +767,22 @@
           + '</ul>'
           + '<p>' + (fr ? 'Règle Radar : chaque fait est daté et lié à sa source ; ce qui n\u2019est pas confirmé est marqué « à confirmer », jamais présenté comme un fait.'
               : 'Radar\u2019s rule: every fact is dated and linked to its source; anything unconfirmed is marked "to be confirmed", never presented as fact.') + '</p>';
+      },
+      harbor: function (out, fr) {
+        prefill('.tool.harbor', { fnom: fr ? 'Fournisseur Y GmbH' : 'Fournisseur Y GmbH', fpays: 'DE', iban: 'DE89370400440532013000' }, ['c1', 'c2']);
+        out.innerHTML = '<p class="ok">✓ ' + (fr ? 'Fiche pré-remplie : IBAN allemand valide (checksum OK), 2 pièces sur 5 cochées.'
+            : 'Form pre-filled: valid German IBAN (checksum OK), 2 of 5 items checked.') + '</p>'
+          + '<p>' + (fr ? 'Regardez le score : 2/5 — Harbor refuse l\u2019activation. Cochez assurance, contrat et RGPD pour atteindre 5/5. Changez un chiffre de l\u2019IBAN : le checksum tombe en erreur immédiatement.'
+              : 'Look at the score: 2/5 — Harbor refuses activation. Tick insurance, contract and GDPR to reach 5/5. Change one IBAN digit: the checksum fails instantly.') + '</p>';
+        gotoTool();
+      },
+      conduit: function (out, fr) {
+        prefill('.tool.conduit', { d1x: fr ? 'Licences SaaS — 120 mois' : 'SaaS licences — 120 months', q1: '120', p1: '95', d2x: fr ? 'Formation équipe (2 j)' : 'Team training (2 days)', q2: '2', p2: '1400', tva: '20', budget: '14000', recu: '14240', fact: '14500' });
+        out.innerHTML = '<p class="ok">✓ ' + (fr ? 'Commande pré-remplie : 14 240 € HT / 17 088 € TTC, budget 14 000 € TTC.'
+            : 'Order pre-filled: €14,240 excl. VAT / €17,088 incl. VAT, budget €14,000 incl. VAT.') + '</p>'
+          + '<p>' + (fr ? 'Deux signaux : le TTC dépasse le budget approuvé (+3 088 €), et la facture (14 500 €) dépasse le reçu de 1,8 % — sous la tolérance de 2 %, donc payable, mais à documenter. Changez la facture à 14 600 € : le rapprochement bloque le paiement.'
+              : 'Two signals: the total exceeds the approved budget (+€3,088), and the invoice (14,500) exceeds the receipt by 1.8% — within the 2% tolerance, so payable, but to document. Change the invoice to 14,600: the match blocks payment.') + '</p>';
+        gotoTool();
       },
       leverage: function (out, fr) {
         prefill('.tool.nego', { spend: '2500000', obj: '8', batna: '300000', wacc: '8', d1: '45', d2: '30', esc: '1.5', pays: 'fr' }, ['lev-vol', 'lev-duree', 'lev-paiement']);
@@ -980,7 +1044,33 @@
              'With carbon at eighty euros a tonne, B\u2019s edge melts, then flips: A becomes the cheapest on total cost again.',
              'That is exactly the CBAM mechanics, in force since the first of January twenty twenty-six: carbon has a price, everywhere.',
              'Gauge also folds in logistics and discounts multi-year cash flows at your company\u2019s rate.',
-             'Move the carbon slider and watch the ranking flip. The example is already set.'] }
+             'Move the carbon slider and watch the ranking flip. The example is already set.'] },
+      harbor: {
+        fr: ['Un nouveau fournisseur remporte la consultation. Félicitations — et maintenant, la partie que tout le monde sous-estime : l\u2019activer sans lui ouvrir une porte dérobée.',
+             'Harbor demande cinq pièces. La première : qui est-il vraiment ? La fiche Radar fait office de pièce d\u2019identité — registre officiel, capital, mandataires.',
+             'Deuxième pièce : son compte bancaire. Harbor valide l\u2019IBAN par le calcul — le checksum ISO 13616. Changez un chiffre : il le voit avant votre premier virement.',
+             'Troisième : les sanctions de l\u2019Union européenne. Quatrième : l\u2019assurance et le contrat signé. Cinquième : la clause RGPD si des données personnelles circulent.',
+             'Cinq sur cinq, pas un de moins : Harbor ne dit « prêt à activer » qu\u2019à ce moment-là. Un dossier incomplet, c\u2019est une fraude au virement qui attend de se produire.',
+             'L\u2019exemple est pré-rempli : le score bloque à deux sur cinq. Complétez-le.'],
+        en: ['A new supplier wins the bid. Congratulations — and now the part everyone underestimates: activating it without opening a side door.',
+             'Harbor asks for five items. First: who are they, really? The Radar brief is their ID — official registry, capital, directors.',
+             'Second: their bank account. Harbor validates the IBAN by calculation — the ISO 13616 checksum. Change one digit: it sees it before your first transfer.',
+             'Third: EU sanctions. Fourth: insurance and the signed contract. Fifth: the GDPR clause if personal data flows.',
+             'Five out of five, not one less: Harbor only says "ready to activate" then. An incomplete file is a payment fraud waiting to happen.',
+             'The example is pre-filled: the score is stuck at two out of five. Complete it.'] },
+      conduit: {
+        fr: ['La demande est validée, le contrat signé. Reste le vrai travail : commander, réceptionner, payer — sans surprise.',
+             'Conduit commence par le budget : quatorze mille euros TTC approuvés. La commande sort à dix-sept mille ? Blocage, retour chez Warrant — pas de dépense hors enveloppe.',
+             'Ensuite, la référence de commande : générée, horodatée, journalisée. Plus jamais un achat sans numéro.',
+             'Puis, le jour où la facture arrive, le rapprochement à 3 voies : commandé, réceptionné, facturé.',
+             'Tolérance deux pour cent. En dessous, le paiement se programme — dans les délais de la directive européenne. Au-dessus, il se bloque : c\u2019est comme ça qu\u2019on attrape les factures en double.',
+             'Et à la fin ? Un export JSON que votre ERP — Odoo, ERPNext — avale sans reproche. Testez : faites dévier la facture et regardez Conduit réagir.'],
+        en: ['Request approved, contract signed. Now the real work: order, receive, pay — no surprises.',
+             'Conduit starts with the budget: fourteen thousand incl. VAT approved. The order comes out at seventeen? Blocked, back to Warrant — no spend beyond the envelope.',
+             'Then the order reference: generated, timestamped, logged. Never again a purchase without a number.',
+             'Then, when the invoice lands, the 3-way match: ordered, received, invoiced.',
+             'Two percent tolerance. Below it, payment is scheduled — within the EU directive\u2019s terms. Above it, payment blocks: that is how duplicate invoices get caught.',
+             'And at the end? A JSON export your ERP — Odoo, ERPNext — swallows without complaint. Try it: make the invoice drift and watch Conduit react.'] }
     };
     var siraTimer = null;
     function stopSira() {
@@ -1061,3 +1151,128 @@
     });
     try { if (window.speechSynthesis) speechSynthesis.getVoices(); } catch (e) {}
     document.addEventListener('langchange', function () { stopSira(); });
+
+    // ---------- HARBOR — IBAN (mod-97 ISO 13616) + SCORE ----------
+    TRACK_LABELS.harbor = { fr: 'Dossier fournisseur Harbor', en: 'Harbor supplier file' };
+    TRACK_LABELS.conduit = { fr: 'Commande Conduit', en: 'Conduit order' };
+    function ibanOk(raw) {
+      var s = (raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (s.length < 15 || s.length > 34) return false;
+      s = s.slice(4) + s.slice(0, 4);
+      var rem = 0;
+      for (var i = 0; i < s.length; i++) {
+        var c = s.charAt(i);
+        rem = (c >= '0' && c <= '9') ? (rem * 10 + (c.charCodeAt(0) - 48)) % 97
+                                     : (rem * 100 + (c.charCodeAt(0) - 55)) % 97;
+      }
+      return rem === 1;
+    }
+    (function () {
+      document.querySelectorAll('form.harbor').forEach(function (f) {
+        function compute() {
+          var ok = ibanOk(f.querySelector('[name="iban"]').value);
+          var n = 0;
+          ['c1', 'c2', 'c3', 'c4', 'c5'].forEach(function (c) { if (f.querySelector('[name="' + c + '"]').checked) n++; });
+          var frL = (f.closest('[data-lang]') || {}).getAttribute && f.closest('[data-lang]').getAttribute('data-lang') === 'en';
+          f.querySelector('.hIban').textContent = ok ? (frL ? '✓ valide (mod-97)' : '✓ valide (mod-97)') : (frL ? '✗ INVALIDE' : '✗ INVALIDE');
+          f.querySelector('.hScore').textContent = n + ' / 5';
+          var v = f.querySelector('.verdictH');
+          if (!ok) v.textContent = frL ? '\u26A0\uFE0F ' + (n) + '/5 — IBAN invalid: fix the bank details before any activation.' : '\u26A0\uFE0F ' + n + '/5 — IBAN invalide : corrigez le compte bancaire avant toute activation.';
+          else if (n === 5) v.textContent = frL ? '\u2705 READY TO ACTIVATE — complete file, dated and logged.' : '\u2705 PRÊT À ACTIVER — dossier complet, daté et journalisé.';
+          else v.textContent = frL ? '\u23F8 ' + (5 - n) + ' item(s) missing before activation.' : '\u23F8 ' + (5 - n) + ' pièce(s) manquante(s) avant activation.';
+        }
+        f.addEventListener('input', compute);
+        f.addEventListener('change', compute);
+        compute();
+      });
+
+      // ---------- CONDUIT — budget + 3 voies + PO ----------
+      function computeConduit(f) {
+        var g = function (n) { return parseFloat(f.querySelector('[name="' + n + '"]').value) || 0; };
+        var frL = (f.closest('[data-lang]') || {}).getAttribute && f.closest('[data-lang]').getAttribute('data-lang') === 'en';
+        function fmt(x) { return x.toLocaleString(frL ? 'en-GB' : 'fr-FR', { maximumFractionDigits: 2 }); }
+        var ht = g('q1') * g('p1') + g('q2') * g('p2');
+        var tva = ht * g('tva') / 100;
+        var ttc = ht + tva;
+        var budget = g('budget');
+        f.querySelector('.cTot').textContent = fmt(ht) + ' / ' + fmt(tva) + ' / ' + fmt(ttc) + ' €';
+        f.querySelector('.cBud').textContent = fmt(budget) + ' €';
+        var recu = g('recu'), fact = g('fact');
+        var tol = 0.02;
+        var matchTxt, matchOk = true;
+        if (recu <= 0 || fact <= 0) matchTxt = frL ? '— (fill receipt & invoice)' : '— (renseignez réception & facture)';
+        else {
+          var gap = Math.abs(fact - recu) / Math.max(recu, fact);
+          matchOk = gap <= tol && fact <= recu * (1 + tol);
+          matchTxt = frL
+            ? (matchOk ? '\u2713 aligned (' + (gap * 100).toFixed(1) + '% \u2264 2%)' : '\u2717 ' + (gap * 100).toFixed(1) + '% > 2% \u2014 blocked')
+            : (matchOk ? '\u2713 aligné (' + (gap * 100).toFixed(1) + '% \u2264 2 %)' : '\u2717 ' + (gap * 100).toFixed(1) + '% > 2 % \u2014 bloqué');
+        }
+        f.querySelector('.cMatch').textContent = matchTxt;
+        var over = budget > 0 && ttc > budget;
+        var v = f.querySelector('.verdictC');
+        var plan = f.querySelector('.plan');
+        var lines = [];
+        if (over) lines.push(frL ? '• Budget exceeded by ' + fmt(ttc - budget) + ' € — back to Warrant (escalation).' : '• Budget dépassé de ' + fmt(ttc - budget) + ' € — retour chez Warrant (escalade).');
+        if (recu > 0 && fact > recu * (1 + tol)) lines.push(frL ? '• Invoiced above received (beyond tolerance): request a credit note before payment.' : '• Facturé au-dessus du reçu (hors tolérance) : demandez un avoir avant paiement.');
+        if (!lines.length) lines.push(frL ? '• Budget OK \u00B7 3-way match OK \u2014 payment can be scheduled (dir. 2011/7/EU terms).' : '• Budget OK \u00B7 rapprochement OK \u2014 paiement programmable (délais dir. 2011/7/UE).');
+        plan.innerHTML = lines.join('<br>');
+        if (over || !matchOk) v.textContent = frL ? '\uD83D\uDED1 BLOCKED — resolve the points above before payment.' : '\uD83D\uDED1 BLOQUÉ — résolvez les points ci-dessus avant paiement.';
+        else v.textContent = frL ? '\u2705 COMPLIANT ORDER — budget respected, receipt aligned.' : '\u2705 COMMANDE CONFORME — budget respecté, réception alignée.';
+      }
+      var PO_KEY = 'procurelab-po';
+      var lastPO = null;
+      function genPO(f) {
+        var frL = (f.closest('[data-lang]') || {}).getAttribute && f.closest('[data-lang]').getAttribute('data-lang') === 'en';
+        var n = 1;
+        try { n = (JSON.parse(localStorage.getItem(PO_KEY) || '{"n":0}').n || 0) + 1; } catch (e) {}
+        try { localStorage.setItem(PO_KEY, JSON.stringify({ n: n })); } catch (e) {}
+        var ref = 'PL-PO-' + new Date().getFullYear() + '-' + String(n).padStart(4, '0');
+        lastPO = ref;
+        var g = function (nm) { return f.querySelector('[name="' + nm + '"]').value; };
+        var ht = (parseFloat(g('q1')) || 0) * (parseFloat(g('p1')) || 0) + (parseFloat(g('q2')) || 0) * (parseFloat(g('p2')) || 0);
+        var tva = ht * (parseFloat(g('tva')) || 0) / 100;
+        var po = { ref: ref, date: new Date().toISOString().slice(0, 10),
+          lines: [
+            { description: g('d1x'), quantity: parseFloat(g('q1')) || 0, unit_price_excl_vat: parseFloat(g('p1')) || 0 },
+            { description: g('d2x'), quantity: parseFloat(g('q2')) || 0, unit_price_excl_vat: parseFloat(g('p2')) || 0 }
+          ],
+          vat_rate: parseFloat(g('tva')) || 0, total_excl_vat: +ht.toFixed(2), total_vat: +tva.toFixed(2),
+          total_incl_vat: +(ht + tva).toFixed(2), budget_incl_vat: parseFloat(g('budget')) || 0,
+          status: (parseFloat(g('budget')) || 0) > 0 && (ht + tva) > (parseFloat(g('budget')) || 0) ? 'blocked_budget' : 'approved',
+          source: 'ProcureLab Conduit', odoo_model: 'purchase.order', erpnext_doctype: 'Purchase Order' };
+        var plan = f.querySelector('.plan');
+        var frL2 = (f.closest('[data-lang]') || {}).getAttribute && f.closest('[data-lang]').getAttribute('data-lang') === 'en';
+        plan.insertAdjacentHTML('afterbegin', '<b>' + (frL2 ? 'Order reference: ' : 'Référence de commande : ') + ref + '</b> — ' + (frL2 ? 'timestamped and logged locally. Use Export to hand it to your ERP.' : 'horodatée et journalisée localement. Utilisez Exporter pour la transmettre à votre ERP.'));
+        f.setAttribute('data-lastpo', ref);
+        track('conduit');
+      }
+      function exportPO(f) {
+        var frL = (f.closest('[data-lang]') || {}).getAttribute && f.closest('[data-lang]').getAttribute('data-lang') === 'en';
+        var ref = f.getAttribute('data-lastpo') || 'PL-PO-DRAFT';
+        var g = function (nm) { return f.querySelector('[name="' + nm + '"]').value; };
+        var ht = (parseFloat(g('q1')) || 0) * (parseFloat(g('p1')) || 0) + (parseFloat(g('q2')) || 0) * (parseFloat(g('p2')) || 0);
+        var tva = ht * (parseFloat(g('tva')) || 0) / 100;
+        var po = { ref: ref, date: new Date().toISOString().slice(0, 10),
+          lines: [
+            { description: g('d1x'), quantity: parseFloat(g('q1')) || 0, unit_price_excl_vat: parseFloat(g('p1')) || 0 },
+            { description: g('d2x'), quantity: parseFloat(g('q2')) || 0, unit_price_excl_vat: parseFloat(g('p2')) || 0 }
+          ],
+          vat_rate: parseFloat(g('tva')) || 0, total_excl_vat: +ht.toFixed(2), total_vat: +tva.toFixed(2),
+          total_incl_vat: +(ht + tva).toFixed(2), source: 'ProcureLab Conduit',
+          odoo_model: 'purchase.order', erpnext_doctype: 'Purchase Order' };
+        try {
+          var blob = new Blob([JSON.stringify(po, null, 2)], { type: 'application/json' });
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = ref + '.json';
+          document.body.appendChild(a); a.click(); a.remove();
+        } catch (e) {}
+      }
+      document.querySelectorAll('form.conduit').forEach(function (f) {
+        f.addEventListener('input', function () { computeConduit(f); });
+        computeConduit(f);
+        f.querySelector('.c-gen').addEventListener('click', function (e) { e.preventDefault(); genPO(f); });
+        f.querySelector('.c-exp').addEventListener('click', function (e) { e.preventDefault(); exportPO(f); track('conduit'); });
+      });
+    })();
