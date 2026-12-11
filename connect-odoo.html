@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProcureLab — Connecter Odoo</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; frame-ancestors 'none'">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#001679; --navy2:#0120a8; --teal:#68ccd1; --teal-dark:#0a9ba3; --teal-soft:#e3f6f7;
+    --bg:#f4f7fb; --card:#ffffff; --border:#dde5ef; --muted:#5b6478; --heading:'Montserrat',sans-serif; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Lato',sans-serif; background:var(--bg); color:#1c2340; line-height:1.6; }
+  .wrap { max-width:960px; margin:0 auto; padding:0 22px; }
+  header.top { background:var(--navy); color:#fff; padding:18px 0; }
+  header.top .wrap { display:flex; align-items:center; gap:14px; }
+  .brand { font-family:var(--heading); font-weight:900; letter-spacing:.14em; font-size:1.05rem; }
+  .brand span { color:var(--teal); }
+  header.top a { margin-left:auto; color:#c4cff2; font-size:.85rem; text-decoration:none; }
+  .lang { display:flex; gap:6px; }
+  .lang button { border:1.5px solid rgba(255,255,255,.35); background:none; color:#fff; border-radius:999px;
+    padding:4px 12px; font:inherit; font-size:.75rem; font-weight:700; cursor:pointer; }
+  .lang button.active { background:var(--teal); color:var(--navy); border-color:var(--teal); }
+  h1 { font-family:var(--heading); font-weight:800; font-size:1.7rem; color:var(--navy); margin:34px 0 6px; }
+  .sub { color:var(--muted); margin-bottom:26px; font-size:.95rem; }
+  .card { background:var(--card); border:1.5px solid var(--border); border-radius:18px; padding:24px; margin-bottom:20px; }
+  .step { display:flex; gap:16px; margin:18px 0; }
+  .step .num { flex:0 0 34px; height:34px; border-radius:999px; background:var(--teal-soft); color:var(--teal-dark);
+    font-family:var(--heading); font-weight:800; display:flex; align-items:center; justify-content:center; border:1.5px solid var(--teal); }
+  .step h3 { font-family:var(--heading); font-weight:800; color:var(--navy); font-size:1rem; }
+  .step p { font-size:.9rem; color:#33405e; margin-top:4px; }
+  code { background:var(--teal-soft); border-radius:6px; padding:1px 7px; font-size:.85em; color:var(--navy); }
+  pre { background:#0a1040; color:#c8f5f7; border-radius:12px; padding:16px 18px; font-size:.8rem; overflow-x:auto; margin:10px 0; }
+  table { width:100%; border-collapse:collapse; font-size:.86rem; margin-top:8px; }
+  th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--border); }
+  th { font-family:var(--heading); color:var(--navy); font-size:.8rem; }
+  .badge { display:inline-block; background:var(--teal-soft); color:var(--teal-dark); border:1px solid var(--teal);
+    border-radius:999px; font-family:var(--heading); font-weight:800; font-size:.7rem; padding:3px 12px; margin-bottom:10px; }
+  .warn { background:#fff7ec; border:1.5px solid #e8b661; border-radius:14px; padding:14px 16px; font-size:.86rem; margin-top:14px; }
+  a.btn { display:inline-block; margin-top:14px; padding:12px 26px; border-radius:999px; text-decoration:none;
+    font-family:var(--heading); font-weight:800; font-size:.9rem; color:#fff; background:linear-gradient(120deg,var(--navy2),var(--teal-dark)); }
+  a.lnk { color:var(--teal-dark); font-weight:700; }
+  .opt { border:2px solid var(--border); border-radius:14px; padding:14px 16px; margin-top:10px; }
+  .opt b { font-family:var(--heading); color:var(--navy); }
+  .opt small { display:block; color:var(--muted); }
+  footer { text-align:center; color:var(--muted); font-size:.75rem; padding:30px 0 40px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <span class="brand">PROCURE<span>LAB</span></span>
+    <div class="lang" role="tablist">
+      <button type="button" class="active" data-l="fr">FR</button>
+      <button type="button" data-l="en">EN</button>
+    </div>
+    <a href="index.html" data-fr="← Retour au site" data-en="← Back to site">← Retour au site</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1 data-fr="Connecter ProcureLab à Odoo" data-en="Connect ProcureLab to Odoo">Connecter ProcureLab à Odoo</h1>
+  <p class="sub" data-fr="ProcureLab Connect — guide d'intégration, open source. Vos bons de commande (Flow) et vos fournisseurs validés (Vault) entrent dans Odoo en une commande. Aucune donnée ne transite par ProcureLab : le script parle directement à votre instance, depuis votre machine."
+     data-en="ProcureLab Connect — open-source integration guide. Your purchase orders (Flow) and validated suppliers (Vault) enter Odoo in one command. No data transits through ProcureLab: the script talks straight to your instance, from your machine.">ProcureLab Connect — guide d'intégration, open source. Vos bons de commande (Flow) et vos fournisseurs validés (Vault) entrent dans Odoo en une commande. Aucune donnée ne transite par ProcureLab : le script parle directement à votre instance, depuis votre machine.</p>
+
+  <div class="card">
+    <span class="badge" data-fr="Étape 1 — choisir votre Odoo" data-en="Step 1 — choose your Odoo">Étape 1 — choisir votre Odoo</span>
+    <div class="opt"><b data-fr="Odoo Online (essai gratuit, puis à partir d'environ 25 €/utilisateur/mois)" data-en="Odoo Online (free trial, then from about €25/user/month)">Odoo Online (essai gratuit, puis à partir d'environ 25 €/utilisateur/mois)</b>
+      <small data-fr="Le plus simple : rien à installer, connecteur compatible tel quel. Créez votre instance sur odoo.com, notez l'URL, le nom de la base et votre email." data-en="Simplest: nothing to install, the connector works as-is. Create your instance on odoo.com, note the URL, the database name and your email.">Le plus simple : rien à installer, connecteur compatible tel quel. Créez votre instance sur odoo.com, notez l'URL, le nom de la base et votre email.</small></div>
+    <div class="opt"><b data-fr="Odoo Community auto-hébergé (gratuit, open source LGPL)" data-en="Self-hosted Odoo Community (free, LGPL open source)">Odoo Community auto-hébergé (gratuit, open source LGPL)</b>
+      <small data-fr="Vous l'installez sur votre serveur (Docker ou paquet Debian/Ubuntu) : les données restent 100 % chez vous. Même connecteur, même protocole XML-RPC." data-en="Install it on your own server (Docker or Debian/Ubuntu package): data stays 100% with you. Same connector, same XML-RPC protocol.">Vous l'installez sur votre serveur (Docker ou paquet Debian/Ubuntu) : les données restent 100 % chez vous. Même connecteur, même protocole XML-RPC.</small></div>
+    <div class="opt"><b data-fr="Odoo.sh (cloud géré, dès ~38 €/mois, projets personnalisés)" data-en="Odoo.sh (managed cloud, from ~€38/month, custom projects)">Odoo.sh (cloud géré, dès ~38 €/mois, projets personnalisés)</b>
+      <small data-fr="Pour les équipes qui veulent du sur-mesure sans gérer un serveur." data-en="For teams that want customisation without running a server.">Pour les équipes qui veulent du sur-mesure sans gérer un serveur.</small></div>
+  </div>
+
+  <div class="card">
+    <span class="badge" data-fr="Étape 2 — créer la clé d'API (2 minutes)" data-en="Step 2 — create the API key (2 minutes)">Étape 2 — créer la clé d'API (2 minutes)</span>
+    <div class="step"><span class="num">1</span><div><h3 data-fr="Ouvrez vos préférences Odoo" data-en="Open your Odoo preferences">Ouvrez vos préférences Odoo</h3>
+      <p data-fr="Cliquez sur votre avatar (en haut à droite) → Préférences → rubrique Sécurité du compte → Clés d'API → Nouvelle clé." data-en="Click your avatar (top right) → Preferences → Account Security → API Keys → New Key.">Cliquez sur votre avatar (en haut à droite) → Préférences → rubrique Sécurité du compte → Clés d'API → Nouvelle clé.</p></div></div>
+    <div class="step"><span class="num">2</span><div><h3 data-fr="Copiez la clé affichée (une seule fois)" data-en="Copy the key shown (displayed once)">Copiez la clé affichée (une seule fois)</h3>
+      <p data-fr="Elle remplace votre mot de passe pour les connexions externes : c'est le standard Odoo." data-en="It replaces your password for external connections: that is the Odoo standard.">Elle remplace votre mot de passe pour les connexions externes : c'est le standard Odoo.</p></div></div>
+    <div class="warn">🔒 <b data-fr="Sécurité :" data-en="Security:">Sécurité :</b> <span data-fr="la clé reste sur votre machine (option --key ou variable d'environnement ODOO_API_KEY). Ne la commitez jamais dans Git, ne l'envoyez par email à personne. Révoquez-la dans Odoo dès qu'elle n'est plus utilisée. Aucune donnée achats ne transite par ProcureLab — le script parle uniquement à l'hôte que vous indiquez."
+      data-en="the key stays on your machine (--key option or ODOO_API_KEY environment variable). Never commit it to Git, never email it to anyone. Revoke it in Odoo once no longer used. No procurement data transits through ProcureLab — the script only talks to the host you specify.">la clé reste sur votre machine (option --key ou variable d'environnement ODOO_API_KEY). Ne la commitez jamais dans Git, ne l'envoyez par email à personne. Révoquez-la dans Odoo dès qu'elle n'est plus utilisée. Aucune donnée achats ne transite par ProcureLab — le script parle uniquement à l'hôte que vous indiquez.</span></div>
+  </div>
+
+  <div class="card">
+    <span class="badge" data-fr="Étape 3 — télécharger et lancer le connecteur" data-en="Step 3 — download and run the connector">Étape 3 — télécharger et lancer le connecteur</span>
+    <div class="step"><span class="num">1</span><div><h3 data-fr="Téléchargez le script (Python 3, aucune dépendance)" data-en="Download the script (Python 3, zero dependencies)">Téléchargez le script (Python 3, aucune dépendance)</h3>
+      <p><a class="lnk" href="tools/odoo-connector.py" download>⬇ odoo-connector.py</a> — <span data-fr="code source ouvert, lisible en 2 minutes, uniquement la bibliothèque standard Python." data-en="open source, readable in 2 minutes, Python standard library only.">code source ouvert, lisible en 2 minutes, uniquement la bibliothèque standard Python.</span></p></div></div>
+    <div class="step"><span class="num">2</span><div><h3 data-fr="Exportez un bon de commande depuis Flow (bouton Exporter) — puis poussez-le :" data-en="Export a purchase order from Flow (Export button) — then push it:">Exportez un bon de commande depuis Flow (bouton Exporter) — puis poussez-le :</h3>
+      <pre>export ODOO_API_KEY="votre-clé"
+python3 odoo-connector.py \
+  --host https://votre-instance.odoo.com \
+  --db   votre-base \
+  --user vous@entreprise.eu \
+  --po   PL-PO-2026-0001.json</pre>
+      <p data-fr="Ajoutez --dry-run pour valider le fichier sans rien écrire. Pour un fournisseur Vault : --supplier fournisseur.json." data-en="Add --dry-run to validate the file without writing anything. For a Vault supplier: --supplier supplier.json.">Ajoutez --dry-run pour valider le fichier sans rien écrire. Pour un fournisseur Vault : --supplier fournisseur.json.</p></div></div>
+    <div class="step"><span class="num">3</span><div><h3 data-fr="Contrôlez dans Odoo, puis confirmez" data-en="Review in Odoo, then confirm">Contrôlez dans Odoo, puis confirmez</h3>
+      <p data-fr="La commande arrive en brouillon dans Achats → Commandes, avec son référence ProcureLab dans le champ Origine. Vous confirmez après contrôle : vous gardez la main." data-en="The order lands as a draft in Purchase → Orders, with its ProcureLab reference in the Origin field. You confirm after review: you stay in control.">La commande arrive en brouillon dans Achats → Commandes, avec son référence ProcureLab dans le champ Origine. Vous confirmez après contrôle : vous gardez la main.</p></div></div>
+  </div>
+
+  <div class="card">
+    <span class="badge" data-fr="Ce que le connecteur écrit, exactement" data-en="What the connector writes, exactly">Ce que le connecteur écrit, exactement</span>
+    <table>
+      <tr><th data-fr="Depuis ProcureLab" data-en="From ProcureLab">Depuis ProcureLab</th><th data-fr="Modèle Odoo" data-en="Odoo model">Modèle Odoo</th><th data-fr="Champs" data-en="Fields">Champs</th></tr>
+      <tr><td>Flow — bon de commande (JSON)</td><td>purchase.order</td><td>partner_id, origin (référence PL), date_order, order_line (name, product_qty, price_unit, date_planned)</td></tr>
+      <tr><td>Vault — fournisseur validé (JSON)</td><td>res.partner</td><td>name, supplier_rank=1, email, phone, vat, adresse</td></tr>
+      <tr><td data-fr="Aucune autre donnée" data-en="Nothing else">Aucune autre donnée</td><td>—</td><td data-fr="Le script ne lit et n'écrit rien d'autre dans votre instance." data-en="The script reads and writes nothing else in your instance.">Le script ne lit et n'écrit rien d'autre dans votre instance.</td></tr>
+    </table>
+    <p class="sub" style="margin-top:14px;margin-bottom:0" data-fr="Vous n'avez pas encore d'ERP ? Les mêmes exports JSON/CSV s'importent aussi dans ERPNext (open source) et dans tout tableur — le format est documenté dans chaque fichier." data-en="No ERP yet? The same JSON/CSV exports import into ERPNext (open source) and any spreadsheet — the format is documented in each file.">Vous n'avez pas encore d'ERP ? Les mêmes exports JSON/CSV s'importent aussi dans ERPNext (open source) et dans tout tableur — le format est documenté dans chaque fichier.</p>
+  </div>
+
+  <div style="text-align:center;margin:26px 0 10px">
+    <a class="btn" href="index.html#connect" data-fr="← Retour aux connecteurs" data-en="← Back to connectors">← Retour aux connecteurs</a>
+  </div>
+</main>
+
+<footer>ProcureLab · procurementlab.io · <span data-fr="Vos données restent chez vous — toujours." data-en="Your data stays with you — always.">Vos données restent chez vous — toujours.</span></footer>
+
+<script src="connect-odoo.js"></script>
+</body>
+</html>

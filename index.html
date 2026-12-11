@@ -1132,6 +1132,7 @@
         <form class="tool conduit">
           <h3>📦 Flow — de la demande au bon de commande</h3>
           <p class="desc">La demande est validée (Warrant) ? Flow contrôle le budget, génère la référence de commande et fait le rapprochement à 3 voies au moment de la facture.</p>
+          <div style="margin-bottom:10px;"><label>Fournisseur (déjà activé dans Vault)</label><input name="fourn" type="text" value="Fournisseur Y GmbH" style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font:inherit;font-size:.92rem;background:#fbfcfe;"></div>
           <div class="two">
             <div><label>Ligne 1 — description</label><input name="d1x" type="text" value="Licences SaaS — 120 mois" style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font:inherit;font-size:.92rem;background:#fbfcfe;"></div>
             <div><label>Ligne 2 — description</label><input name="d2x" type="text" value="Formation équipe (2 j)" style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font:inherit;font-size:.92rem;background:#fbfcfe;"></div>
@@ -1374,6 +1375,7 @@
         <form class="tool conduit">
           <h3>📦 Flow — from request to purchase order</h3>
           <p class="desc">Request approved (Warrant)? Flow checks the budget, generates the order reference and runs the 3-way match when the invoice lands.</p>
+          <div style="margin-bottom:10px;"><label>Supplier (already onboarded in Vault)</label><input name="fourn" type="text" value="Supplier Y GmbH" style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font:inherit;font-size:.92rem;background:#fbfcfe;"></div>
           <div class="two">
             <div><label>Line 1 — description</label><input name="d1x" type="text" value="SaaS licences — 120 months" style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font:inherit;font-size:.92rem;background:#fbfcfe;"></div>
             <div><label>Line 2 — description</label><input name="d2x" type="text" value="Team training (2 days)" style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font:inherit;font-size:.92rem;background:#fbfcfe;"></div>
@@ -1419,7 +1421,8 @@
       <p class="intro" style="color:#c4cff2;">Pas de mini-ERP à apprendre, pas de double saisie : chaque livrable s'exporte dans un format que votre système avale nativement. ProcureLab tient le rôle des suites qui coûtent des centaines de milliers d'euros — l'intelligence — sans remplacer l'ERP que vous avez déjà.</p>
       <div class="don-grid">
         <div class="don-card"><div class="don-ico">🟪</div><h4>Odoo</h4>
-          <p>Le bon de commande Flow s'exporte en JSON mappable sur <code>purchase.order</code> et ses lignes. Fournisseurs Vault → <code>res.partner</code>. Import standard ou connecteur dédié sur l'offre Entreprise.</p></div>
+          <p>Le bon de commande Flow s'exporte en JSON mappable sur <code>purchase.order</code> et ses lignes. Fournisseurs Vault → <code>res.partner</code>. Connecteur open source prêt à l'emploi.</p>
+          <p style="margin-top:8px;"><a href="connect-odoo.html" style="color:var(--teal);font-weight:700;">Guide &amp; script →</a></p></div>
         <div class="don-card"><div class="don-ico">🟩</div><h4>ERPNext</h4>
           <p>Chaque export porte un <code>erpnext_doctype</code> (Purchase Order, Supplier). Le format suit les conventions d'import de données ERPNext — Data Import natif, sans développement.</p></div>
         <div class="don-card"><div class="don-ico">📄</div><h4>CSV universel &amp; SI maison</h4>
@@ -1431,7 +1434,8 @@
       <p class="intro" style="color:#c4cff2;">No mini-ERP to learn, no double entry: every deliverable exports in a format your system natively ingests. ProcureLab plays the role of suites costing hundreds of thousands — the intelligence layer — without replacing the ERP you already have.</p>
       <div class="don-grid">
         <div class="don-card"><div class="don-ico">🟪</div><h4>Odoo</h4>
-          <p>Flow's purchase order exports as JSON mappable to <code>purchase.order</code> and its lines. Vault suppliers → <code>res.partner</code>. Standard import or a dedicated connector on the Enterprise plan.</p></div>
+          <p>Flow's purchase order exports as JSON mappable to <code>purchase.order</code> and its lines. Vault suppliers → <code>res.partner</code>. Ready-to-use open-source connector.</p>
+          <p style="margin-top:8px;"><a href="connect-odoo.html" style="color:var(--teal);font-weight:700;">Guide &amp; script →</a></p></div>
         <div class="don-card"><div class="don-ico">🟩</div><h4>ERPNext</h4>
           <p>Every export carries an <code>erpnext_doctype</code> (Purchase Order, Supplier). The format follows ERPNext data-import conventions — native Data Import, zero development.</p></div>
         <div class="don-card"><div class="don-ico">📄</div><h4>Universal CSV &amp; in-house systems</h4>

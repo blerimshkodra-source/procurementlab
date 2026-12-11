@@ -1232,7 +1232,7 @@
         var g = function (nm) { return f.querySelector('[name="' + nm + '"]').value; };
         var ht = (parseFloat(g('q1')) || 0) * (parseFloat(g('p1')) || 0) + (parseFloat(g('q2')) || 0) * (parseFloat(g('p2')) || 0);
         var tva = ht * (parseFloat(g('tva')) || 0) / 100;
-        var po = { ref: ref, date: new Date().toISOString().slice(0, 10),
+        var po = { ref: ref, date: new Date().toISOString().slice(0, 10), supplier: g('fourn'),
           lines: [
             { description: g('d1x'), quantity: parseFloat(g('q1')) || 0, unit_price_excl_vat: parseFloat(g('p1')) || 0 },
             { description: g('d2x'), quantity: parseFloat(g('q2')) || 0, unit_price_excl_vat: parseFloat(g('p2')) || 0 }
@@ -1253,7 +1253,7 @@
         var g = function (nm) { return f.querySelector('[name="' + nm + '"]').value; };
         var ht = (parseFloat(g('q1')) || 0) * (parseFloat(g('p1')) || 0) + (parseFloat(g('q2')) || 0) * (parseFloat(g('p2')) || 0);
         var tva = ht * (parseFloat(g('tva')) || 0) / 100;
-        var po = { ref: ref, date: new Date().toISOString().slice(0, 10),
+        var po = { ref: ref, date: new Date().toISOString().slice(0, 10), supplier: g('fourn'),
           lines: [
             { description: g('d1x'), quantity: parseFloat(g('q1')) || 0, unit_price_excl_vat: parseFloat(g('p1')) || 0 },
             { description: g('d2x'), quantity: parseFloat(g('q2')) || 0, unit_price_excl_vat: parseFloat(g('p2')) || 0 }
