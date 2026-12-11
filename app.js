@@ -287,15 +287,15 @@
     // ---------- SCOUT — GUIDE VISITEUR 100 % LOCAL ----------
     var SCOUT = {
       fr: [
-        { k: /(commande|bon de commande|p2p|r[ée]ception|facture|conduit)/i, a: '<a href="#outils">Conduit</a>, l\u2019exécution : budget contrôlé, référence de commande générée, rapprochement à 3 voies (commande / réception / facture) avec tolérance, export JSON vers Odoo ou ERPNext.' },
-        { k: /(onboarding|nouveau fournisseur|iban|rib|activer un fournisseur|harbor)/i, a: '<a href="#outils">Harbor</a>, l\u2019onboarding fournisseurs : identité (Radar), IBAN validé par le checksum ISO 13616, sanctions UE, assurance, RGPD art. 28 — score de complétude 0-5 avant activation.' },
-        { k: /(outil|calcul|tco|carbone|balance)/i, a: 'Le <a href="#outils">calculateur TCO carbone</a> (Gauge) compare deux fournisseurs prix + logistique + carbone, avec le prix du carbone que vous choisissez. Tout se calcule dans votre navigateur.' },
-        { k: /(contrat|audit|clause|bastion)/i, a: '<a href="#outils">Anchor</a>, l\u2019audit de contrats, confronte votre texte à un socle de 14 clauses et aux règles européennes (délais de paiement, RGPD art. 28, CBAM, AI Act). Collez votre contrat — il ne quitte jamais votre machine.' },
-        { k: /(n[ée]goci|leverage|remise|escompte|batna|zopa)/i, a: '<a href="#outils">Leverage</a>, le préparateur de négociation, calcule votre ancrage, votre repli, votre plafond BATNA, le coût de trésorerie des délais et l\u2019escompte annualisé — avec les garde-fous légaux de votre pays.' },
+        { k: /(commande|bon de commande|p2p|r[ée]ception|facture|conduit)/i, a: '<a href="#outils">Flow</a>, l\u2019exécution : budget contrôlé, référence de commande générée, rapprochement à 3 voies (commande / réception / facture) avec tolérance, export JSON vers Odoo ou ERPNext.' },
+        { k: /(onboarding|nouveau fournisseur|iban|rib|activer un fournisseur|harbor)/i, a: '<a href="#outils">Vault</a>, l\u2019onboarding fournisseurs : identité (Pulse), IBAN validé par le checksum ISO 13616, sanctions UE, assurance, RGPD art. 28 — score de complétude 0-5 avant activation.' },
+        { k: /(outil|calcul|tco|carbone|balance)/i, a: 'Le <a href="#outils">calculateur TCO carbone</a> (Scale) compare deux fournisseurs prix + logistique + carbone, avec le prix du carbone que vous choisissez. Tout se calcule dans votre navigateur.' },
+        { k: /(contrat|audit|clause|bastion)/i, a: '<a href="#outils">Clause</a>, l\u2019audit de contrats, confronte votre texte à un socle de 14 clauses et aux règles européennes (délais de paiement, RGPD art. 28, CBAM, AI Act). Collez votre contrat — il ne quitte jamais votre machine.' },
+        { k: /(n[ée]goci|leverage|remise|escompte|batna|zopa)/i, a: '<a href="#outils">Deal</a>, le préparateur de négociation, calcule votre ancrage, votre repli, votre plafond BATNA, le coût de trésorerie des délais et l\u2019escompte annualisé — avec les garde-fous légaux de votre pays.' },
         { k: /(roi|retour|investissement|temps gagn)/i, a: 'Le <a href="#outils">calculateur ROI</a> chiffre les heures et les euros gagnés sur un processus automatisé, en ETP équivalents.' },
         { k: /(chiffre|statistique|donn[ée]e de march[ée]|source)/i, a: 'Les <a href="#chiffres">chiffres de la semaine</a> sont repris tels quels d\u2019études publiées, avec le lien vers chaque source. Aucun chiffre inventé, aucune agrégation.' },
         { k: /(domaine|transformation|capex|digital|direct|indirect)/i, a: 'La plateforme couvre <a href="#domaines">5 domaines</a> : transformation achats, CAPEX, digitalisation, achats directs et indirects — chacun avec ses onglets dédiés.' },
-        { k: /[ée]quipe|sp[ée]cialiste|blueprint|verdict|distiller|sentinel|masthead|gatekeeper|echo|beacon|compass|anchor|agora|gauge|concierge|forge|shield|watchtower|yield|catalyst|keystone|circuit|anvil|meridian|lumen/i, a: 'Découvrez <a href="#agents">l\u2019équipe du Lab</a> : 7 spécialistes achats, 5 superviseurs par domaine et l\u2019Académie (Lumen). Chacun a un nom et un livrable.' },
+        { k: /[ée]quipe|sp[ée]cialiste|draft|rank|sift|pulse|masthead|gatekeeper|echo|beacon|compass|anchor|agora|gauge|concierge|forge|shield|watchtower|yield|catalyst|keystone|circuit|anvil|meridian|lumen/i, a: 'Découvrez <a href="#agents">l\u2019équipe du Lab</a> : 7 spécialistes achats, 5 superviseurs par domaine et l\u2019Académie (Lumen). Chacun a un nom et un livrable.' },
         { k: /(prix|tarif|offre|abonnement|pro|entreprise|gratuit)/i, a: 'Pas d\u2019abonnement ici : <a href="#offres">payez à l\u2019usage</a>. 1 crédit = 1 livrable d\u2019un spécialiste. Pack Starter : 30 crédits à 29 € HT, valables 12 mois, changeables à tout moment. Les outils restent gratuits.' },
         { k: /(newsletter|email|abonn|r[ée]cevoir)/i, a: 'Recevez l\u2019édition chaque jeudi : <a href="#communaute">inscription à la newsletter</a> en un clic, FR et EN.' },
         { k: /(donn[ée]e|confidentialit|rgpd|gdpr|stock|cookie|traceur|s[ée]curit|rgpd)/i, a: 'Tout est expliqué dans <a href="#donnees">Vos données</a> : stockage local dans votre navigateur, traitement 100 % local, aucun cookie ni traceur, statistiques d\u2019audience agrégées uniquement.' },
@@ -306,15 +306,15 @@
         { k: /(contact|aide|support|question)/i, a: 'Une question précise ? <a href="mailto:contact@procurelab.eu">contact@procurelab.eu</a> — réponse en FR ou EN sous 24 h ouvrées.' }
       ],
       en: [
-        { k: /(order|purchase order|p2p|receipt|invoice|conduit)/i, a: '<a href="#outils">Conduit</a>, execution: budget checked, order reference generated, 3-way match (order / receipt / invoice) with tolerance, JSON export to Odoo or ERPNext.' },
-        { k: /(onboarding|new supplier|iban|activate a supplier|harbor)/i, a: '<a href="#outils">Harbor</a>, supplier onboarding: identity (Radar), IBAN validated with the ISO 13616 checksum, EU sanctions, insurance, GDPR art. 28 — 0-5 completeness score before activation.' },
-        { k: /(tool|calculat|tco|carbon|balance)/i, a: 'The <a href="#outils">carbon TCO calculator</a> (Gauge) compares two suppliers on price + logistics + carbon, with the carbon price you set. Everything computes in your browser.' },
-        { k: /(contract|audit|clause|bastion)/i, a: '<a href="#outils">Anchor</a>, the contract audit, checks your text against a 14-clause baseline and European rules (payment terms, GDPR art. 28, CBAM, AI Act). Paste your contract — it never leaves your machine.' },
-        { k: /(negoti|leverage|discount|batna|zopa)/i, a: '<a href="#outils">Leverage</a>, the negotiation prep, computes your anchor, fallback, BATNA ceiling, cash cost of terms and annualised discount — with your country\u2019s legal guardrails.' },
+        { k: /(order|purchase order|p2p|receipt|invoice|conduit)/i, a: '<a href="#outils">Flow</a>, execution: budget checked, order reference generated, 3-way match (order / receipt / invoice) with tolerance, JSON export to Odoo or ERPNext.' },
+        { k: /(onboarding|new supplier|iban|activate a supplier|harbor)/i, a: '<a href="#outils">Vault</a>, supplier onboarding: identity (Pulse), IBAN validated with the ISO 13616 checksum, EU sanctions, insurance, GDPR art. 28 — 0-5 completeness score before activation.' },
+        { k: /(tool|calculat|tco|carbon|balance)/i, a: 'The <a href="#outils">carbon TCO calculator</a> (Scale) compares two suppliers on price + logistics + carbon, with the carbon price you set. Everything computes in your browser.' },
+        { k: /(contract|audit|clause|bastion)/i, a: '<a href="#outils">Clause</a>, the contract audit, checks your text against a 14-clause baseline and European rules (payment terms, GDPR art. 28, CBAM, AI Act). Paste your contract — it never leaves your machine.' },
+        { k: /(negoti|leverage|discount|batna|zopa)/i, a: '<a href="#outils">Deal</a>, the negotiation prep, computes your anchor, fallback, BATNA ceiling, cash cost of terms and annualised discount — with your country\u2019s legal guardrails.' },
         { k: /(roi|return|investment|time saved)/i, a: 'The <a href="#outils">ROI calculator</a> quantifies hours and euros saved on an automated process, in full-time equivalents.' },
         { k: /(figure|statistic|market data|source)/i, a: 'The <a href="#chiffres">week\u2019s figures</a> are taken as published, with a link to every source. No invented numbers, no aggregation.' },
         { k: /(domain|transformation|capex|digital|direct|indirect)/i, a: 'The platform covers <a href="#domaines">5 domains</a>: procurement transformation, CAPEX, digitalisation, direct and indirect procurement — each with its own tabs.' },
-        { k: /team|specialist|blueprint|verdict|distiller|sentinel|masthead|gatekeeper|echo|beacon|compass|anchor|agora|gauge|concierge|forge|shield|watchtower|yield|catalyst|keystone|circuit|anvil|meridian|lumen/i, a: 'Meet <a href="#agents">the Lab team</a>: 7 procurement specialists, 5 domain supervisors and the Academy (Lumen). Each has a name and a deliverable.' },
+        { k: /team|specialist|draft|rank|sift|pulse|masthead|gatekeeper|echo|beacon|compass|anchor|agora|gauge|concierge|forge|shield|watchtower|yield|catalyst|keystone|circuit|anvil|meridian|lumen/i, a: 'Meet <a href="#agents">the Lab team</a>: 7 procurement specialists, 5 domain supervisors and the Academy (Lumen). Each has a name and a deliverable.' },
         { k: /(price|pricing|plan|subscription|pro|enterprise|free)/i, a: 'No subscription here: <a href="#offres">pay as you go</a>. 1 credit = 1 specialist deliverable. Starter pack: 30 credits for €29 excl. VAT, valid 12 months, switchable anytime. The tools stay free.' },
         { k: /(newsletter|email|subscri|receive)/i, a: 'Get the edition every Thursday: <a href="#communaute">one-click newsletter signup</a>, FR and EN.' },
         { k: /(data|privacy|gdpr|storage|cookie|tracker|securit)/i, a: 'Everything is explained in <a href="#donnees">Your data</a>: local browser storage, 100% local processing, no cookies or trackers, aggregated audience stats only.' },
@@ -392,18 +392,18 @@
     // ---------- FICHES SPÉCIALISTES (100 % local) ----------
     var SPECS = {
       blueprint: {
-        ico: '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#68ccd1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17 17 3l4 4L7 21z"/><path d="m8 16 1.5 1.5"/><path d="m11 13 1.5 1.5"/><path d="m14 10 1.5 1.5"/></svg>', fr: { name: 'Blueprint', role: 'Cahier des charges',
+        ico: '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#68ccd1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17 17 3l4 4L7 21z"/><path d="m8 16 1.5 1.5"/><path d="m11 13 1.5 1.5"/><path d="m14 10 1.5 1.5"/></svg>', fr: { name: 'Draft', role: 'Cahier des charges',
           input: 'Votre besoin, même flou : une phrase, un cahier des charges existant, ou une liste de contraintes.',
-          method: ['Critères pondérés : la somme des pondérations est vérifiée = 100 %, sinon Blueprint refuse de livrer.',
+          method: ['Critères pondérés : la somme des pondérations est vérifiée = 100 %, sinon Draft refuse de livrer.',
                    'Échelle de notation 0-4 avec descripteurs par niveau (pas de note libre, donc pas de biais).',
                    'Grilles prêtes pour l\u2019AI Act (niveau de risque, supervision humaine) et le RGPD art. 28 si données personnelles.',
                    'Exigence d\u2019émissions intégrée quand le besoin relève du CBAM.'],
           sources: 'Directive marchés publics 2014/24/UE (art. 69 pour les offres anormalement basses) · RGPD art. 28 · Règlement CBAM 2023/956 · AI Act 2024/1689.',
           output: 'Un cahier des charges structuré + une grille de scoring pondérée, prêts à lancer en consultation.',
           avail: 'Par crédits — dès le pack Starter (29 € HT)' },
-        en: { name: 'Blueprint', role: 'Specifications (RFP)',
+        en: { name: 'Draft', role: 'Specifications (RFP)',
           input: 'Your need, even vague: one sentence, an existing spec, or a list of constraints.',
-          method: ['Weighted criteria: the sum of weights is checked to equal 100%, otherwise Blueprint refuses to deliver.',
+          method: ['Weighted criteria: the sum of weights is checked to equal 100%, otherwise Draft refuses to deliver.',
                    '0-4 rating scale with descriptors per level (no free-form scores, so no bias).',
                    'Ready-made grids for the AI Act (risk level, human oversight) and GDPR art. 28 when personal data is involved.',
                    'Emissions requirement built in when the need falls under CBAM.'],
@@ -411,8 +411,8 @@
           output: 'A structured specification pack + a weighted scoring grid, ready to launch your consultation.',
           avail: 'By credits — from the Starter pack (€29 excl. VAT)' } },
       verdict: {
-        ico: '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#68ccd1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 21 19H3z"/><path d="M12 3v16"/><path d="M3 19c3-1.5 6-1.5 9 0 3-1.5 6-1.5 9 0" opacity=".45"/></svg>', fr: { name: 'Prism', role: 'Analyse d\u2019offres',
-          input: 'Les réponses fournisseurs + votre grille Blueprint (pondérations et échelle).',
+        ico: '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#68ccd1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 21 19H3z"/><path d="M12 3v16"/><path d="M3 19c3-1.5 6-1.5 9 0 3-1.5 6-1.5 9 0" opacity=".45"/></svg>', fr: { name: 'Rank', role: 'Analyse d\u2019offres',
+          input: 'Les réponses fournisseurs + votre grille Draft (pondérations et échelle).',
           method: ['Score = somme de (note × poids) sur chaque critère — calcul transparent, reproductible.',
                    'Normalisation du prix pour comparer des volumes ou périmètres différents.',
                    'TCO carbone intégré au score quand des émissions sont fournies.',
@@ -420,8 +420,8 @@
           sources: 'Directive 2014/24/UE, art. 69 (offres anormalement basses) · méthode de scoring de votre grille.',
           output: 'Matrice notée + rapport d\u2019analyse prêt à présenter en comité d\u2019attribution.',
           avail: 'Par crédits — dès le pack Starter (29 € HT)' },
-        en: { name: 'Prism', role: 'Bid analysis',
-          input: 'Supplier responses + your Blueprint grid (weights and scale).',
+        en: { name: 'Rank', role: 'Bid analysis',
+          input: 'Supplier responses + your Draft grid (weights and scale).',
           method: ['Score = sum of (rating × weight) per criterion — transparent, reproducible maths.',
                    'Price normalisation to compare different volumes or scopes.',
                    'Carbon TCO built into the score when emissions data is provided.',
@@ -430,7 +430,7 @@
           output: 'A scored matrix + analysis report ready for your award committee.',
           avail: 'By credits — from the Starter pack (€29 excl. VAT)' } },
       distiller: {
-        ico: '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#68ccd1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v6l-4 2v-8z"/><path d="M7 9h10" opacity=".45"/></svg>', fr: { name: 'Distiller', role: 'Nettoyeur de dépenses',
+        ico: '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#68ccd1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v6l-4 2v-8z"/><path d="M7 9h10" opacity=".45"/></svg>', fr: { name: 'Sift', role: 'Nettoyeur de dépenses',
           input: 'Un export de vos données de dépenses (CSV, Excel) — traité localement, jamais envoyé.',
           method: ['Classification par familles d\u2019achat et détection des doublons.',
                    'Achats sauvages : dépenses hors contrats identifiées par les libellés fournisseurs.',
@@ -440,7 +440,7 @@
           sources: 'Directive 2011/7/UE (délais de paiement) + plafonds nationaux FR/DE/ES/IT/BE/NL/PL/UK/CH · Règlement CBAM 2023/956, annexe I.',
           output: 'CSV classé + rapport d\u2019anomalies avec recommandations de consolidation.',
           avail: 'Par crédits — dès le pack Starter (29 € HT)' },
-        en: { name: 'Distiller', role: 'Spend cleaner',
+        en: { name: 'Sift', role: 'Spend cleaner',
           input: 'An export of your spend data (CSV, Excel) — processed locally, never sent.',
           method: ['Category classification and duplicate detection.',
                    'Maverick buying: off-contract spend flagged via supplier names.',
@@ -451,8 +451,8 @@
           output: 'A classified CSV + anomaly report with consolidation recommendations.',
           avail: 'By credits — from the Starter pack (€29 excl. VAT)' } },
       sentinel: {
-        ico: '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#68ccd1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19.1 4.9A10 10 0 0 0 4.9 4.9"/><path d="M16.2 7.8a6 6 0 0 0-8.4 0"/><circle cx="12" cy="12" r="2"/><path d="m13.4 13.4 6.4 6.4"/></svg>', fr: { name: 'Radar', role: 'Veille fournisseurs',
-          input: 'Le nom d\u2019un fournisseur critique — Radar construit sa fiche complète.',
+        ico: '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#68ccd1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19.1 4.9A10 10 0 0 0 4.9 4.9"/><path d="M16.2 7.8a6 6 0 0 0-8.4 0"/><circle cx="12" cy="12" r="2"/><path d="m13.4 13.4 6.4 6.4"/></svg>', fr: { name: 'Pulse', role: 'Veille fournisseurs',
+          input: 'Le nom d\u2019un fournisseur critique — Pulse construit sa fiche complète.',
           method: ['Santé financière : registres officiels par pays (Infogreffe, Handelsregister, Companies House, KVK…).',
                    'Listes de sanctions de l\u2019UE vérifiées systématiquement.',
                    'Actualités, risques géopolitiques et signaux ESG — chaque fait est daté et lié.',
@@ -460,8 +460,8 @@
           sources: 'Registres officiels nationaux · sanctions UE (EUR-Lex) · presse et sources citées article par article.',
           output: 'Une fiche de veille sourcée, prête pour votre revue fournisseurs.',
           avail: 'Par crédits — dès le pack Starter (29 € HT)' },
-        en: { name: 'Radar', role: 'Supplier watch',
-          input: 'The name of a critical supplier — Radar builds the full brief.',
+        en: { name: 'Pulse', role: 'Supplier watch',
+          input: 'The name of a critical supplier — Pulse builds the full brief.',
           method: ['Financial health: official registries per country (Infogreffe, Handelsregister, Companies House, KVK…).',
                    'EU sanctions lists checked systematically.',
                    'News, geopolitical risk and ESG signals — every fact is dated and linked.',
@@ -470,7 +470,7 @@
           output: 'A sourced supplier brief, ready for your supplier review.',
           avail: 'By credits — from the Starter pack (€29 excl. VAT)' } },
       leverage: {
-        ico: '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#68ccd1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 19 15-13"/><path d="M18 6 21 9"/><path d="M12 19h-2a2 2 0 0 1 2-2z"/></svg>', fr: { name: 'Leverage', role: 'Préparation de négociation',
+        ico: '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#68ccd1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 19 15-13"/><path d="M18 6 21 9"/><path d="M12 19h-2a2 2 0 0 1 2-2z"/></svg>', fr: { name: 'Deal', role: 'Préparation de négociation',
           input: 'La dépense annuelle, votre objectif de gain, le coût de votre alternative (BATNA), vos délais de paiement.',
           method: ['ZOPA : ancrage = objectif × 1,8 · repli = objectif × 0,6 · plafond = dépense − coût de l\u2019alternative.',
                    'Coût de trésorerie des délais = dépense × WACC × jours / 365.',
@@ -480,7 +480,7 @@
           sources: 'Directive 2011/7/UE (60 j B2B max, intérêts BCE + 8 pts, indemnité 40 €) + spécificités nationales · WACC à votre taux.',
           output: 'Plan de négociation : ouverture, cible, repli, plafond BATNA + mémo 1 page et argumentaire de séance.',
           avail: 'Par crédits — calculateur gratuit sur la page' },
-        en: { name: 'Leverage', role: 'Negotiation prep',
+        en: { name: 'Deal', role: 'Negotiation prep',
           input: 'Annual spend, your savings target, the cost of your alternative (BATNA), your payment terms.',
           method: ['ZOPA: anchor = target × 1.8 · fallback = target × 0.6 · ceiling = spend − alternative cost.',
                    'Cash cost of terms = spend × WACC × days / 365.',
@@ -491,7 +491,7 @@
           output: 'Negotiation plan: opening, target, fallback, BATNA ceiling + 1-page memo and meeting playbook.',
           avail: 'By credits — free calculator on the page' } },
       bastion: {
-        ico: '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#68ccd1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><path d="M12 7.5V21"/><path d="M8 10h8"/><path d="M5 13a7 7 0 0 0 14 0"/></svg>', fr: { name: 'Anchor', role: 'Audit de contrats',
+        ico: '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#68ccd1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><path d="M12 7.5V21"/><path d="M8 10h8"/><path d="M5 13a7 7 0 0 0 14 0"/></svg>', fr: { name: 'Clause', role: 'Audit de contrats',
           input: 'Le texte de votre contrat — collé dans l\u2019outil ou l\u2019offre Pro. Rien ne quitte votre machine.',
           method: ['Socle de 14 clauses confrontées à votre texte : prix & révision, durée & reconduction, résiliation, SLA, garanties, responsabilité, confidentialité, RGPD, PI, sous-traitance, force majeure, ESG, droit applicable, paiement.',
                    '8 détections de risque : indexation neutralisée, reconduction tacite, résiliation unilatérale, pénalités sans plafond, responsabilité illimitée, sous-traitance libre, délai 90 j+, absence de clause RGPD.',
@@ -500,7 +500,7 @@
           sources: 'Dir. 2011/7/UE + caps nationaux · RGPD art. 28 · CSRD 2022/2464 · CSDDD 2024/1760 · CBAM 2023/956 · AI Act 2024/1689 · CISG · Convention de New York 1958 · Incoterms 2020.',
           output: 'Rapport d\u2019audit : clauses OK / à risque / manquantes, avec références légales et avenants à négocier.',
           avail: 'Audit gratuit sur la page — version crédits avec votre socle mémorisé' },
-        en: { name: 'Anchor', role: 'Contract audit',
+        en: { name: 'Clause', role: 'Contract audit',
           input: 'Your contract text — pasted into the tool or in the Pro plan. Nothing leaves your machine.',
           method: ['A 14-clause baseline checked against your text: price & revision, term & renewal, termination, SLAs, warranties, liability, confidentiality, GDPR, IP, subcontracting, force majeure, ESG, governing law, payment.',
                    '8 risk detections: neutralised indexation, auto-renewal, unilateral termination, uncapped penalties, unlimited liability, free subcontracting, 90-day terms, missing GDPR clause.',
@@ -510,7 +510,7 @@
           output: 'Audit report: OK / at-risk / missing clauses, with legal references and clauses to renegotiate.',
           avail: 'Free audit tool on the page — credits version with your saved baseline' } },
       balance: {
-        ico: '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#68ccd1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19a9 9 0 1 1 15 0"/><path d="m12 13 4-4.5"/><circle cx="12" cy="13" r="1.4"/><path d="M2.5 19h19" opacity=".45"/></svg>', fr: { name: 'Gauge', role: 'TCO carbone & CBAM',
+        ico: '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#68ccd1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19a9 9 0 1 1 15 0"/><path d="m12 13 4-4.5"/><circle cx="12" cy="13" r="1.4"/><path d="M2.5 19h19" opacity=".45"/></svg>', fr: { name: 'Scale', role: 'TCO carbone & CBAM',
           input: 'Deux scénarios fournisseurs : prix unitaire, logistique, émissions (à obtenir de vos fournisseurs — c\u2019est l\u2019exigence CBAM).',
           method: ['TCO = (prix unitaire + logistique + émissions × prix du carbone) × volume, par fournisseur.',
                    'Prix du carbone : le vôtre (prix interne) ou une référence de marché — vous le fixez.',
@@ -519,7 +519,7 @@
           sources: 'Règlement CBAM 2023/956 (en vigueur 1er janvier 2026) · prix EU ETS de référence · Incoterms 2020 pour la composante logistique.',
           output: 'Note comparative : fournisseur le moins cher en coût total carbone inclus, avec sensibilité.',
           avail: 'Outil gratuit sur la page — version crédits avec historique' },
-        en: { name: 'Gauge', role: 'Carbon & CBAM TCO',
+        en: { name: 'Scale', role: 'Carbon & CBAM TCO',
           input: 'Two supplier scenarios: unit price, logistics, emissions (to obtain from suppliers — exactly what CBAM requires).',
           method: ['TCO = (unit price + logistics + emissions × carbon price) × volume, per supplier.',
                    'Carbon price: yours (internal price) or a market reference — you set it.',
@@ -530,29 +530,29 @@
           avail: 'Free tool on the page — credits version with history' } },
       harbor: {
         ico: '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#68ccd1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c1.5-1.5 3-1.5 4.5 0 1.5-1.5 3-1.5 4.5 0 1.5-1.5 3-1.5 4.5 0 1-1 1.5-2 1.5-2"/><path d="M4 20h16"/><path d="M6 17V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11"/><path d="M9 8h6"/><path d="M9 12h6"/></svg>',
-        fr: { name: 'Harbor', role: 'Onboarding fournisseurs',
+        fr: { name: 'Vault', role: 'Onboarding fournisseurs',
           input: 'Le nom du fournisseur, son IBAN et ses pièces : registre, sanctions, assurance, contrat, RGPD.',
-          method: ['Identité : la fiche Radar (registres officiels) sert de pièce d\u2019identité du fournisseur.',
+          method: ['Identité : la fiche Pulse (registres officiels) sert de pièce d\u2019identité du fournisseur.',
                    'Compte bancaire : validité de l\u2019IBAN calculée par le mod-97 ISO 13616 — une erreur de saisie est détectée avant le premier virement.',
                    'Sanctions UE : vérification obligatoire, tracée à la date du jour.',
                    'Assurance RC, contrat signé, clause RGPD art. 28 : chaque pièce manquante est listée.',
-                   'Score de complétude 0-5 : Harbor ne déclare « prêt à activer » qu\u2019à 5/5.'],
-          sources: 'ISO 13616 (checksum IBAN) · registres officiels nationaux (via Radar) · sanctions UE (EUR-Lex) · RGPD art. 28.',
+                   'Score de complétude 0-5 : Vault ne déclare « prêt à activer » qu\u2019à 5/5.'],
+          sources: 'ISO 13616 (checksum IBAN) · registres officiels nationaux (via Pulse) · sanctions UE (EUR-Lex) · RGPD art. 28.',
           output: 'Un dossier fournisseur complet avec score, prêt pour la première commande.',
           avail: 'Par crédits — dès le pack Starter (29 € HT)' },
-        en: { name: 'Harbor', role: 'Supplier onboarding',
+        en: { name: 'Vault', role: 'Supplier onboarding',
           input: 'The supplier\u2019s name, its IBAN and its documents: registry, sanctions, insurance, contract, GDPR.',
-          method: ['Identity: the Radar brief (official registries) acts as the supplier\u2019s ID.',
+          method: ['Identity: the Pulse brief (official registries) acts as the supplier\u2019s ID.',
                    'Bank account: IBAN validity computed with the ISO 13616 mod-97 — a typo is caught before the first transfer.',
                    'EU sanctions: mandatory check, dated on the day.',
                    'Liability insurance, signed contract, GDPR art. 28 clause: every missing piece is listed.',
-                   'Completeness score 0-5: Harbor only says "ready to activate" at 5/5.'],
-          sources: 'ISO 13616 (IBAN checksum) · national official registries (via Radar) · EU sanctions (EUR-Lex) · GDPR art. 28.',
+                   'Completeness score 0-5: Vault only says "ready to activate" at 5/5.'],
+          sources: 'ISO 13616 (IBAN checksum) · national official registries (via Pulse) · EU sanctions (EUR-Lex) · GDPR art. 28.',
           output: 'A complete supplier file with score, ready for the first order.',
           avail: 'By credits — from the Starter pack (€29 excl. VAT)' } },
       conduit: {
         ico: '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#68ccd1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M7 14h6"/><path d="M7 17h4"/></svg>',
-        fr: { name: 'Conduit', role: 'Exécution & commandes',
+        fr: { name: 'Flow', role: 'Exécution & commandes',
           input: 'La demande validée par Warrant, les lignes d\u2019achat, le budget approuvé — puis, à la facture, les montants reçus et facturés.',
           method: ['Budget : total TTC comparé à l\u2019enveloppe approuvée — hors enveloppe, pas de commande.',
                    'Référence de commande générée, horodatée, journalisée localement.',
@@ -562,7 +562,7 @@
           sources: 'Directive 2011/7/UE (délais de paiement sur facture) · tolérances de rapprochement paramétrables (politique achats).',
           output: 'Un bon de commande contrôlé et un statut de paiement clair : à payer, à vérifier, bloqué.',
           avail: 'Par crédits — dès le pack Starter (29 € HT)' },
-        en: { name: 'Conduit', role: 'Execution & orders',
+        en: { name: 'Flow', role: 'Execution & orders',
           input: 'The request approved by Warrant, the purchase lines, the approved budget — then, at invoice time, received and invoiced amounts.',
           method: ['Budget: total incl. VAT against the approved envelope — beyond it, no order.',
                    'Order reference generated, timestamped, logged locally.',
@@ -618,10 +618,10 @@
     // ---------- SUIVI D'UTILISATION LOCAL + DASHBOARD ----------
     var UKEY = 'procurelab-usage';
     var TRACK_LABELS = {
-      tco:  { fr: 'Simulation TCO carbone (Gauge)', en: 'Carbon TCO run (Gauge)' },
+      tco:  { fr: 'Simulation TCO carbone (Scale)', en: 'Carbon TCO run (Scale)' },
       roi:  { fr: 'Calcul de ROI', en: 'ROI calculation' },
-      audit:{ fr: 'Audit de contrats (Anchor)', en: 'Contract audit (Anchor)' },
-      nego: { fr: 'Plan de négociation (Leverage)', en: 'Negotiation plan (Leverage)' },
+      audit:{ fr: 'Audit de contrats (Clause)', en: 'Contract audit (Clause)' },
+      nego: { fr: 'Plan de négociation (Deal)', en: 'Negotiation plan (Deal)' },
       fiches:{ fr: 'Fiche de spécialiste consultée', en: 'Specialist card opened' },
       demos:{ fr: 'Exemple testé', en: 'Example tried' },
       checklist: { fr: 'Checklist remplie', en: 'Checklist used' }
@@ -704,8 +704,8 @@
           + '<table><tr><th>' + (fr ? 'Critère' : 'Criterion') + '</th><th>' + (fr ? 'Pondération' : 'Weight') + '</th></tr>'
           + rows.map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }).join('')
           + '</table>'
-          + '<p class="ok">✓ ' + (fr ? 'Somme des pondérations = 100 % — Blueprint livre.'
-              : 'Weights sum to 100% — Blueprint delivers.') + '</p>'
+          + '<p class="ok">✓ ' + (fr ? 'Somme des pondérations = 100 % — Draft livre.'
+              : 'Weights sum to 100% — Draft delivers.') + '</p>'
           + '<p>' + (fr ? 'Chaque critère est noté de 0 à 4 avec descripteurs : ex. « Garantie » — 0 : 1 an · 2 : 3 ans pièces · 4 : 3 ans pièces + main-d\u2019œuvre + sur site.'
               : 'Each criterion is scored 0-4 with descriptors: e.g. "Warranty" — 0: 1 yr · 2: 3-yr parts · 4: 3-yr parts + labour + on-site.') + '</p>';
       },
@@ -765,15 +765,15 @@
           + '<li>⚠️ ' + (fr ? 'Risque géopolitique : dépendance à un sous-traitant asiatique — <i>à confirmer</i> avec le fournisseur.'
               : 'Geopolitical risk: reliance on one Asian subcontractor — <i>to be confirmed</i> with the supplier.') + '</li>'
           + '</ul>'
-          + '<p>' + (fr ? 'Règle Radar : chaque fait est daté et lié à sa source ; ce qui n\u2019est pas confirmé est marqué « à confirmer », jamais présenté comme un fait.'
-              : 'Radar\u2019s rule: every fact is dated and linked to its source; anything unconfirmed is marked "to be confirmed", never presented as fact.') + '</p>';
+          + '<p>' + (fr ? 'Règle Pulse : chaque fait est daté et lié à sa source ; ce qui n\u2019est pas confirmé est marqué « à confirmer », jamais présenté comme un fait.'
+              : 'Pulse\u2019s rule: every fact is dated and linked to its source; anything unconfirmed is marked "to be confirmed", never presented as fact.') + '</p>';
       },
       harbor: function (out, fr) {
         prefill('.tool.harbor', { fnom: fr ? 'Fournisseur Y GmbH' : 'Fournisseur Y GmbH', fpays: 'DE', iban: 'DE89370400440532013000' }, ['c1', 'c2']);
         out.innerHTML = '<p class="ok">✓ ' + (fr ? 'Fiche pré-remplie : IBAN allemand valide (checksum OK), 2 pièces sur 5 cochées.'
             : 'Form pre-filled: valid German IBAN (checksum OK), 2 of 5 items checked.') + '</p>'
-          + '<p>' + (fr ? 'Regardez le score : 2/5 — Harbor refuse l\u2019activation. Cochez assurance, contrat et RGPD pour atteindre 5/5. Changez un chiffre de l\u2019IBAN : le checksum tombe en erreur immédiatement.'
-              : 'Look at the score: 2/5 — Harbor refuses activation. Tick insurance, contract and GDPR to reach 5/5. Change one IBAN digit: the checksum fails instantly.') + '</p>';
+          + '<p>' + (fr ? 'Regardez le score : 2/5 — Vault refuse l\u2019activation. Cochez assurance, contrat et RGPD pour atteindre 5/5. Changez un chiffre de l\u2019IBAN : le checksum tombe en erreur immédiatement.'
+              : 'Look at the score: 2/5 — Vault refuses activation. Tick insurance, contract and GDPR to reach 5/5. Change one IBAN digit: the checksum fails instantly.') + '</p>';
         gotoTool();
       },
       conduit: function (out, fr) {
@@ -801,8 +801,8 @@
         if (sel) { sel.value = 'fr'; sel.dispatchEvent(new Event('input', { bubbles: true })); }
         out.innerHTML = '<p class="ok">✓ ' + (fr ? 'Contrat exemple collé dans l\u2019outil (France).'
             : 'Sample contract pasted into the tool (France).') + '</p>'
-          + '<p>' + (fr ? 'Faites défiler : Anchor signale la reconduction tacite, le délai de 90 j (dir. 2011/7/UE), la responsabilité illimitée, la sous-traitance libre et l\u2019absence de clause RGPD art. 28.'
-              : 'Scroll down: Anchor flags the auto-renewal, the 90-day terms (dir. 2011/7/EU), unlimited liability, free subcontracting and the missing GDPR art. 28 clause.') + '</p>';
+          + '<p>' + (fr ? 'Faites défiler : Clause signale la reconduction tacite, le délai de 90 j (dir. 2011/7/UE), la responsabilité illimitée, la sous-traitance libre et l\u2019absence de clause RGPD art. 28.'
+              : 'Scroll down: Clause flags the auto-renewal, the 90-day terms (dir. 2011/7/EU), unlimited liability, free subcontracting and the missing GDPR art. 28 clause.') + '</p>';
         gotoTool();
       },
       balance: function (out, fr) {
@@ -863,7 +863,7 @@
         cbam: 'Marchandises visées par le CBAM : émissions réelles exigées du fournisseur (règl. (UE) 2023/956, en vigueur depuis le 1er janvier 2026).',
         rgpd: 'Données personnelles : contrat de sous-traitance art. 28 RGPD obligatoire avant tout traitement.',
         tacite: 'Reconduction tacite : clause de revue et date de sortie à inscrire au contrat.',
-        sentBtn: 'Ouvrir la fiche Radar →',
+        sentBtn: 'Ouvrir la fiche Pulse →',
         duree: 'Engagement > 36 mois : clause de revoyure des prix recommandée.',
         over: 'Hors enveloppe budgétaire approuvée : escalade au budget owner — décision hors du périmètre acheteur.',
         ok: '\u2705 ACCORDÉE — aucune condition. Décision horodatée et journalisée.',
@@ -876,7 +876,7 @@
         cbam: 'Goods in scope of CBAM: actual emissions required from the supplier (reg. (EU) 2023/956, in force since 1 January 2026).',
         rgpd: 'Personal data: a GDPR art. 28 processor agreement is mandatory before any processing.',
         tacite: 'Automatic renewal: review clause and exit date must be written into the contract.',
-        sentBtn: 'Open the Radar brief →',
+        sentBtn: 'Open the Pulse brief →',
         duree: 'Commitment over 36 months: a price-review clause is recommended.',
         over: 'Beyond the approved budget envelope: escalate to the budget owner — outside the buyer\u2019s authority.',
         ok: '\u2705 GRANTED — no conditions. Decision timestamped and logged.',
@@ -953,14 +953,14 @@
       blueprint: {
         fr: ['C\u2019est lundi matin. Votre direction vous passe une commande simple en apparence : deux cents ordinateurs portables, trois sites, avant la fin du trimestre.',
              'Et une question qui fâche : par où commencer ? Un tableur de plus, et dans trois semaines vous comparerez des choux et des carottes.',
-             'C\u2019est précisément le travail de Blueprint. Il transforme cette demande floue en une grille d\u2019évaluation, critère par critère.',
+             'C\u2019est précisément le travail de Draft. Il transforme cette demande floue en une grille d\u2019évaluation, critère par critère.',
              'Le prix, oui — mais avec le carbone. La sécurité, forcément : ces machines porteront des données personnelles. La garantie, les délais, le service.',
              'Sept critères, des pondérations qui font cent pour cent, et pour chacun une échelle de zéro à quatre, écrite noir sur blanc. Personne n\u2019interprète : tout le monde mesure.',
              'Résultat : vos fournisseurs répondent sur la même partition, et vous recevez un cahier des charges opposable en une heure, pas en trois semaines.',
              'Cliquez sur « Essayer avec un exemple » : le cas est prêt, à vous de jouer.'],
         en: ['It\u2019s Monday morning. Your leadership hands you an order that looks simple: two hundred laptops, three sites, before the end of the quarter.',
              'And one awkward question: where do you start? Another spreadsheet, and in three weeks you will be comparing apples with oranges.',
-             'That is exactly Blueprint\u2019s job. It turns that vague request into an evaluation grid, criterion by criterion.',
+             'That is exactly Draft\u2019s job. It turns that vague request into an evaluation grid, criterion by criterion.',
              'Price, yes — but with carbon. Security, obviously: those machines will carry personal data. Warranty, lead times, service.',
              'Seven criteria, weights that sum to one hundred percent, and for each a zero-to-four scale written in black and white. Nobody interprets: everybody measures.',
              'Result: your suppliers answer on the same sheet of music, and you get an enforceable specification in one hour, not three weeks.',
@@ -968,40 +968,40 @@
       verdict: {
         fr: ['Trois offres sur votre bureau. Trois promesses, trois argumentaires brillants — et aucune ne se ressemble.',
              'C\u2019est là que tout se joue : sans méthode commune, le plus beau PowerPoint gagne.',
-             'Prism impose la même règle à tout le monde : chaque offre notée de zéro à quatre, critère par critère, avec vos pondérations.',
+             'Rank impose la même règle à tout le monde : chaque offre notée de zéro à quatre, critère par critère, avec vos pondérations.',
              'Prix quarante pour cent, qualité trente, délai quinze, ESG quinze. Les calculs tombent : A trois virgule trente, C trois virgule vingt, B trois virgule dix.',
              'A gagne. Mais regardez C : plus fort sur la qualité. Ce n\u2019est pas un concurrent, c\u2019est votre levier de contre-négociation avec A.',
              'Un tableau défendable en comité, où chaque note se justifie. Testez avec un exemple.'],
         en: ['Three bids on your desk. Three promises, three brilliant pitch decks — and none of them comparable.',
              'That is where everything is decided: without a common method, the best PowerPoint wins.',
-             'Prism applies one rule to everyone: each bid scored zero to four, criterion by criterion, with your weights.',
+             'Rank applies one rule to everyone: each bid scored zero to four, criterion by criterion, with your weights.',
              'Price forty percent, quality thirty, lead time fifteen, ESG fifteen. The numbers come out: A three point three, C three point two, B three point one.',
              'A wins. But look at C: stronger on quality. Not a competitor — your counter-leverage with A.',
              'A table you can defend in committee, where every score is justified. Try a worked example.'] },
       distiller: {
         fr: ['Un export de dépenses brut, six lignes en vrac, trois langues mélangées. Comme chaque trimestre.',
              'Et pourtant, il y a de l\u2019or dans ces lignes — à condition de les faire parler.',
-             'Distiller les classe par famille, et les signaux apparaissent.',
+             'Sift les classe par famille, et les signaux apparaissent.',
              'Deux licences identiques payées deux fois : un doublon. Un achat sur Amazon hors contrat : un achat sauvage.',
              'Votre délai moyen de paiement ? Soixante-huit jours — huit de plus que le plafond légal européen. Et un import hors Union européenne : votre exposition CBAM, à chiffrer.',
              'En sortie : un fichier propre et une liste de recommandations chiffrées, dont une consolidation qui paie la prestation d\u2019elle-même.',
              'Glissez vos propres lignes et regardez ce qui sort.'],
         en: ['A raw spend export, six messy lines, three languages mixed together. Every quarter, same story.',
              'Yet there is gold in those lines — if you make them talk.',
-             'Distiller classifies them by family, and the signals surface.',
+             'Sift classifies them by family, and the signals surface.',
              'Two identical licences paid twice: a duplicate. An off-contract Amazon purchase: maverick spend.',
              'Your payment terms? Sixty-eight days — eight beyond the European legal cap. And one non-EU import: your CBAM exposure, waiting to be priced.',
              'Out comes a clean file and a list of costed recommendations — one consolidation that pays for itself.',
              'Drop in your own lines and see what surfaces.'] },
       sentinel: {
         fr: ['Votre fournisseur critique annonce une belle croissance. Mais qui vérifie derrière la façade ?',
-             'Radar, lui, vérifie. Il commence par les registres officiels : Infogreffe, Handelsregister, Companies House — capital, mandataires, vraie santé légale.',
+             'Pulse, lui, vérifie. Il commence par les registres officiels : Infogreffe, Handelsregister, Companies House — capital, mandataires, vraie santé légale.',
              'Il passe ensuite les listes de sanctions de l\u2019Union européenne. Systématiquement. Pas « quand on y pense ».',
              'Puis la presse et les signaux ESG — chaque fait daté, chaque fait lié à sa source.',
              'Et sa règle d\u2019or : ce qui n\u2019est pas confirmé est marqué « à confirmer ». Jamais déguisé en vérité.',
              'Avant votre prochaine revue fournisseurs, vous saurez exactement qui est en face. Testez avec un nom.'],
         en: ['Your critical supplier announces strong growth. But who checks behind the façade?',
-             'Radar checks. It starts with official registries: Companies House, Handelsregister, Infogreffe — capital, directors, real legal health.',
+             'Pulse checks. It starts with official registries: Companies House, Handelsregister, Infogreffe — capital, directors, real legal health.',
              'Then it screens the EU sanctions lists. Systematically. Not "when we remember".',
              'Then press and ESG signals — every fact dated, every fact linked to its source.',
              'And its golden rule: anything unconfirmed is marked "to be confirmed". Never dressed up as truth.',
@@ -1009,68 +1009,68 @@
       leverage: {
         fr: ['Vous entrez demain en négociation avec un fournisseur qui représente deux millions et demi d\u2019euros par an.',
              'Quel est votre premier chiffre ? Votre dernier ? Et surtout : où est la limite à ne pas franchir ?',
-             'Leverage répond par le calcul. Votre alternative crédible vaut trois cent mille d\u2019économie : voilà votre plafond physique.',
+             'Deal répond par le calcul. Votre alternative crédible vaut trois cent mille d\u2019économie : voilà votre plafond physique.',
              'L\u2019ancrage d\u2019ouverture, le seuil de repli, la zone d\u2019accord possible : tout se déduit, rien ne s\u2019improvise.',
-             'Chaque jour de délai de paiement coûte de la trésorerie — Leverage le chiffre au taux réel de votre entreprise. Et l\u2019escompte de deux pour cent ? Il vaut bien plus qu\u2019il n\u2019y paraît, annualisé.',
+             'Chaque jour de délai de paiement coûte de la trésorerie — Deal le chiffre au taux réel de votre entreprise. Et l\u2019escompte de deux pour cent ? Il vaut bien plus qu\u2019il n\u2019y paraît, annualisé.',
              'Vous entrez dans la salle avec un plan, levier par levier. L\u2019exemple est pré-rempli : changez un chiffre, tout se recalcule.'],
         en: ['Tomorrow you sit down with a supplier worth two and a half million a year.',
              'What is your first number? Your last? And above all: where is the line you must not cross?',
-             'Leverage answers by calculation. Your credible alternative is worth three hundred thousand in savings: that is your physical ceiling.',
+             'Deal answers by calculation. Your credible alternative is worth three hundred thousand in savings: that is your physical ceiling.',
              'The opening anchor, the walk-away floor, the zone of possible agreement: all derived, nothing improvised.',
-             'Every day of payment terms costs cash — Leverage prices it at your company\u2019s real rate. And that two-percent discount? Annualised, it is worth far more than it looks.',
+             'Every day of payment terms costs cash — Deal prices it at your company\u2019s real rate. And that two-percent discount? Annualised, it is worth far more than it looks.',
              'You walk into the room with a plan, lever by lever. The example is pre-filled: change one number, everything recomputes.'] },
       bastion: {
         fr: ['Le contrat est signé, tout va bien. C\u2019est exactement ce que pensait l\u2019acheteur qui a découvert sa reconduction tacite un an trop tard.',
-             'Anchor lit vos contrats comme un juriste achats, et il ne se fatigue jamais.',
+             'Clause lit vos contrats comme un juriste achats, et il ne se fatigue jamais.',
              'Collez le texte, choisissez le pays — le droit applicable change tout. La directive européenne plafonne les délais à soixante jours : ce contrat en prévoit quatre-vingt-dix.',
              'Responsabilité illimitée, sous-traitance libre, reconduction tacite : trois clauses à risque détectées en quelques secondes.',
-             'Et des données personnelles dans le périmètre ? La clause RGPD article vingt-huit est absente. Anchor le signale, avec le texte de substitution à demander.',
+             'Et des données personnelles dans le périmètre ? La clause RGPD article vingt-huit est absente. Clause le signale, avec le texte de substitution à demander.',
              'Un rapport d\u2019audit clause par clause, corrections à l\u2019appui. Collez le contrat d\u2019exemple et regardez.'],
         en: ['The contract is signed, everything is fine. That is exactly what the buyer thought — a year before discovering the automatic renewal.',
-             'Anchor reads your contracts like a procurement lawyer, and it never gets tired.',
+             'Clause reads your contracts like a procurement lawyer, and it never gets tired.',
              'Paste the text, pick the country — the applicable law changes everything. The EU directive caps payment terms at sixty days: this contract says ninety.',
              'Unlimited liability, free subcontracting, automatic renewal: three risky clauses flagged in seconds.',
-             'And personal data in scope? The GDPR article twenty-eight clause is missing. Anchor flags it, with replacement wording to request.',
+             'And personal data in scope? The GDPR article twenty-eight clause is missing. Clause flags it, with replacement wording to request.',
              'A clause-by-clause audit report, corrections included. Paste the sample contract and watch.'] },
       balance: {
         fr: ['Deux fournisseurs, un même produit. B est trois euros moins cher : l\u2019affaire est-elle faite ?',
              'Pas si vite. B émet trois cents grammes de CO2 de plus par unité — et cent mille unités par an.',
              'Avec le carbone à quatre-vingts euros la tonne, l\u2019avantage de B fond, puis s\u2019inverse : A redevient le moins cher en coût total.',
              'C\u2019est exactement la mécanique du CBAM, en vigueur depuis le premier janvier deux mille vingt-six : le carbone a un prix, partout.',
-             'Gauge intègre aussi la logistique et actualise sur plusieurs années au taux de votre entreprise.',
+             'Scale intègre aussi la logistique et actualise sur plusieurs années au taux de votre entreprise.',
              'Déplacez le curseur du carbone et regardez le classement basculer. L\u2019exemple est déjà en place.'],
         en: ['Two suppliers, one product. B is three euros cheaper: deal done?',
              'Not so fast. B emits three hundred grams more CO2 per unit — and you buy a hundred thousand units a year.',
              'With carbon at eighty euros a tonne, B\u2019s edge melts, then flips: A becomes the cheapest on total cost again.',
              'That is exactly the CBAM mechanics, in force since the first of January twenty twenty-six: carbon has a price, everywhere.',
-             'Gauge also folds in logistics and discounts multi-year cash flows at your company\u2019s rate.',
+             'Scale also folds in logistics and discounts multi-year cash flows at your company\u2019s rate.',
              'Move the carbon slider and watch the ranking flip. The example is already set.'] },
       harbor: {
         fr: ['Un nouveau fournisseur remporte la consultation. Félicitations — et maintenant, la partie que tout le monde sous-estime : l\u2019activer sans lui ouvrir une porte dérobée.',
-             'Harbor demande cinq pièces. La première : qui est-il vraiment ? La fiche Radar fait office de pièce d\u2019identité — registre officiel, capital, mandataires.',
-             'Deuxième pièce : son compte bancaire. Harbor valide l\u2019IBAN par le calcul — le checksum ISO 13616. Changez un chiffre : il le voit avant votre premier virement.',
+             'Vault demande cinq pièces. La première : qui est-il vraiment ? La fiche Pulse fait office de pièce d\u2019identité — registre officiel, capital, mandataires.',
+             'Deuxième pièce : son compte bancaire. Vault valide l\u2019IBAN par le calcul — le checksum ISO 13616. Changez un chiffre : il le voit avant votre premier virement.',
              'Troisième : les sanctions de l\u2019Union européenne. Quatrième : l\u2019assurance et le contrat signé. Cinquième : la clause RGPD si des données personnelles circulent.',
-             'Cinq sur cinq, pas un de moins : Harbor ne dit « prêt à activer » qu\u2019à ce moment-là. Un dossier incomplet, c\u2019est une fraude au virement qui attend de se produire.',
+             'Cinq sur cinq, pas un de moins : Vault ne dit « prêt à activer » qu\u2019à ce moment-là. Un dossier incomplet, c\u2019est une fraude au virement qui attend de se produire.',
              'L\u2019exemple est pré-rempli : le score bloque à deux sur cinq. Complétez-le.'],
         en: ['A new supplier wins the bid. Congratulations — and now the part everyone underestimates: activating it without opening a side door.',
-             'Harbor asks for five items. First: who are they, really? The Radar brief is their ID — official registry, capital, directors.',
-             'Second: their bank account. Harbor validates the IBAN by calculation — the ISO 13616 checksum. Change one digit: it sees it before your first transfer.',
+             'Vault asks for five items. First: who are they, really? The Pulse brief is their ID — official registry, capital, directors.',
+             'Second: their bank account. Vault validates the IBAN by calculation — the ISO 13616 checksum. Change one digit: it sees it before your first transfer.',
              'Third: EU sanctions. Fourth: insurance and the signed contract. Fifth: the GDPR clause if personal data flows.',
-             'Five out of five, not one less: Harbor only says "ready to activate" then. An incomplete file is a payment fraud waiting to happen.',
+             'Five out of five, not one less: Vault only says "ready to activate" then. An incomplete file is a payment fraud waiting to happen.',
              'The example is pre-filled: the score is stuck at two out of five. Complete it.'] },
       conduit: {
         fr: ['La demande est validée, le contrat signé. Reste le vrai travail : commander, réceptionner, payer — sans surprise.',
-             'Conduit commence par le budget : quatorze mille euros TTC approuvés. La commande sort à dix-sept mille ? Blocage, retour chez Warrant — pas de dépense hors enveloppe.',
+             'Flow commence par le budget : quatorze mille euros TTC approuvés. La commande sort à dix-sept mille ? Blocage, retour chez Warrant — pas de dépense hors enveloppe.',
              'Ensuite, la référence de commande : générée, horodatée, journalisée. Plus jamais un achat sans numéro.',
              'Puis, le jour où la facture arrive, le rapprochement à 3 voies : commandé, réceptionné, facturé.',
              'Tolérance deux pour cent. En dessous, le paiement se programme — dans les délais de la directive européenne. Au-dessus, il se bloque : c\u2019est comme ça qu\u2019on attrape les factures en double.',
-             'Et à la fin ? Un export JSON que votre ERP — Odoo, ERPNext — avale sans reproche. Testez : faites dévier la facture et regardez Conduit réagir.'],
+             'Et à la fin ? Un export JSON que votre ERP — Odoo, ERPNext — avale sans reproche. Testez : faites dévier la facture et regardez Flow réagir.'],
         en: ['Request approved, contract signed. Now the real work: order, receive, pay — no surprises.',
-             'Conduit starts with the budget: fourteen thousand incl. VAT approved. The order comes out at seventeen? Blocked, back to Warrant — no spend beyond the envelope.',
+             'Flow starts with the budget: fourteen thousand incl. VAT approved. The order comes out at seventeen? Blocked, back to Warrant — no spend beyond the envelope.',
              'Then the order reference: generated, timestamped, logged. Never again a purchase without a number.',
              'Then, when the invoice lands, the 3-way match: ordered, received, invoiced.',
              'Two percent tolerance. Below it, payment is scheduled — within the EU directive\u2019s terms. Above it, payment blocks: that is how duplicate invoices get caught.',
-             'And at the end? A JSON export your ERP — Odoo, ERPNext — swallows without complaint. Try it: make the invoice drift and watch Conduit react.'] }
+             'And at the end? A JSON export your ERP — Odoo, ERPNext — swallows without complaint. Try it: make the invoice drift and watch Flow react.'] }
     };
     var siraTimer = null;
     function stopSira() {
@@ -1153,8 +1153,8 @@
     document.addEventListener('langchange', function () { stopSira(); });
 
     // ---------- HARBOR — IBAN (mod-97 ISO 13616) + SCORE ----------
-    TRACK_LABELS.harbor = { fr: 'Dossier fournisseur Harbor', en: 'Harbor supplier file' };
-    TRACK_LABELS.conduit = { fr: 'Commande Conduit', en: 'Conduit order' };
+    TRACK_LABELS.harbor = { fr: 'Dossier fournisseur Vault', en: 'Vault supplier file' };
+    TRACK_LABELS.conduit = { fr: 'Commande Flow', en: 'Flow order' };
     function ibanOk(raw) {
       var s = (raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
       if (s.length < 15 || s.length > 34) return false;
@@ -1187,7 +1187,7 @@
       });
 
       // ---------- CONDUIT — budget + 3 voies + PO ----------
-      function computeConduit(f) {
+      function computeFlow(f) {
         var g = function (n) { return parseFloat(f.querySelector('[name="' + n + '"]').value) || 0; };
         var frL = (f.closest('[data-lang]') || {}).getAttribute && f.closest('[data-lang]').getAttribute('data-lang') === 'en';
         function fmt(x) { return x.toLocaleString(frL ? 'en-GB' : 'fr-FR', { maximumFractionDigits: 2 }); }
@@ -1240,7 +1240,7 @@
           vat_rate: parseFloat(g('tva')) || 0, total_excl_vat: +ht.toFixed(2), total_vat: +tva.toFixed(2),
           total_incl_vat: +(ht + tva).toFixed(2), budget_incl_vat: parseFloat(g('budget')) || 0,
           status: (parseFloat(g('budget')) || 0) > 0 && (ht + tva) > (parseFloat(g('budget')) || 0) ? 'blocked_budget' : 'approved',
-          source: 'ProcureLab Conduit', odoo_model: 'purchase.order', erpnext_doctype: 'Purchase Order' };
+          source: 'ProcureLab Flow', odoo_model: 'purchase.order', erpnext_doctype: 'Purchase Order' };
         var plan = f.querySelector('.plan');
         var frL2 = (f.closest('[data-lang]') || {}).getAttribute && f.closest('[data-lang]').getAttribute('data-lang') === 'en';
         plan.insertAdjacentHTML('afterbegin', '<b>' + (frL2 ? 'Order reference: ' : 'Référence de commande : ') + ref + '</b> — ' + (frL2 ? 'timestamped and logged locally. Use Export to hand it to your ERP.' : 'horodatée et journalisée localement. Utilisez Exporter pour la transmettre à votre ERP.'));
@@ -1259,7 +1259,7 @@
             { description: g('d2x'), quantity: parseFloat(g('q2')) || 0, unit_price_excl_vat: parseFloat(g('p2')) || 0 }
           ],
           vat_rate: parseFloat(g('tva')) || 0, total_excl_vat: +ht.toFixed(2), total_vat: +tva.toFixed(2),
-          total_incl_vat: +(ht + tva).toFixed(2), source: 'ProcureLab Conduit',
+          total_incl_vat: +(ht + tva).toFixed(2), source: 'ProcureLab Flow',
           odoo_model: 'purchase.order', erpnext_doctype: 'Purchase Order' };
         try {
           var blob = new Blob([JSON.stringify(po, null, 2)], { type: 'application/json' });
@@ -1270,8 +1270,8 @@
         } catch (e) {}
       }
       document.querySelectorAll('form.conduit').forEach(function (f) {
-        f.addEventListener('input', function () { computeConduit(f); });
-        computeConduit(f);
+        f.addEventListener('input', function () { computeFlow(f); });
+        computeFlow(f);
         f.querySelector('.c-gen').addEventListener('click', function (e) { e.preventDefault(); genPO(f); });
         f.querySelector('.c-exp').addEventListener('click', function (e) { e.preventDefault(); exportPO(f); track('conduit'); });
       });
