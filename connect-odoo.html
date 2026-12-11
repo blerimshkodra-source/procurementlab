@@ -44,6 +44,13 @@
   .opt { border:2px solid var(--border); border-radius:14px; padding:14px 16px; margin-top:10px; }
   .opt b { font-family:var(--heading); color:var(--navy); }
   .opt small { display:block; color:var(--muted); }
+  .gform label { display:block; font-size:.85rem; font-weight:700; color:var(--navy); margin:12px 0 4px; }
+  .gform input, .gform select { width:100%; padding:10px 12px; border:1.5px solid var(--border);
+    border-radius:10px; font:inherit; font-size:.92rem; background:#fbfcfe; }
+  .gbtn { margin-top:14px; padding:11px 26px; border:none; border-radius:999px; cursor:pointer;
+    font-family:var(--heading); font-weight:800; font-size:.85rem; color:#fff;
+    background:linear-gradient(120deg,var(--navy2),var(--teal-dark)); }
+  .gbtn:active { transform:scale(.98); }
   footer { text-align:center; color:var(--muted); font-size:.75rem; padding:30px 0 40px; }
 </style>
 </head>
@@ -101,6 +108,24 @@ python3 odoo-connector.py \
       <p data-fr="La commande arrive en brouillon dans Achats → Commandes, avec son référence ProcureLab dans le champ Origine, et le fournisseur est créé ou retrouvé automatiquement dans vos Contacts. Vous confirmez après contrôle : vous gardez la main." data-en="The order lands as a draft in Purchase → Orders, with its ProcureLab reference in the Origin field, and the supplier is created or matched automatically in your Contacts. You confirm after review: you stay in control.">La commande arrive en brouillon dans Achats → Commandes, avec son référence ProcureLab dans le champ Origine, et le fournisseur est créé ou retrouvé automatiquement dans vos Contacts. Vous confirmez après contrôle : vous gardez la main.</p></div></div>
     <div class="step"><span class="num">4</span><div><h3 data-fr="Détail technique (Odoo 20+)" data-en="Technical detail (Odoo 20+)">Détail technique (Odoo 20+)</h3>
       <p data-fr="Chaque ligne de commande est rattachée à un produit service « ProcureLab — Service » créé une seule fois dans votre base (Odoo 20 exige un produit lié par ligne). Vos vraies descriptions, quantités et prix restent affichés sur chaque ligne. Testé sur une instance Odoo 20 réelle." data-en="Each order line is linked to a one-off «&nbsp;ProcureLab — Service&nbsp;» product created once in your base (Odoo 20 requires a linked product per line). Your real descriptions, quantities and prices stay on each line. Tested on a live Odoo 20 instance.">Chaque ligne de commande est rattachée à un produit service « ProcureLab — Service » créé une seule fois dans votre base (Odoo 20 exige un produit lié par ligne). Vos vraies descriptions, quantités et prix restent affichés sur chaque ligne. Testé sur une instance Odoo 20 réelle.</p></div></div>
+  </div>
+
+  <div class="card gform">
+    <span class="badge" data-fr="Essayez maintenant — générez votre commande" data-en="Try it now — generate your command">Essayez maintenant — générez votre commande</span>
+    <p class="sub" style="margin-bottom:6px" data-fr="Remplissez ces champs : le générateur construit votre commande Terminal prête à coller. Tout se passe dans votre navigateur — aucune donnée n'est envoyée ni enregistrée." data-en="Fill in these fields: the generator builds your ready-to-paste Terminal command. Everything happens in your browser — no data is sent or stored.">Remplissez ces champs : le générateur construit votre commande Terminal prête à coller. Tout se passe dans votre navigateur — aucune donnée n'est envoyée ni enregistrée.</p>
+    <label data-fr="Adresse de votre instance Odoo" data-en="Your Odoo instance URL">Adresse de votre instance Odoo</label>
+    <input type="text" id="gHost" placeholder="https://mon-entreprise.odoo.com" autocomplete="off" spellcheck="false">
+    <label data-fr="Votre email de connexion Odoo" data-en="Your Odoo login email">Votre email de connexion Odoo</label>
+    <input type="text" id="gUser" placeholder="vous@entreprise.eu" autocomplete="off" spellcheck="false">
+    <label data-fr="Qu'avez-vous exporté ?" data-en="What did you export?">Qu'avez-vous exporté ?</label>
+    <select id="gMode">
+      <option value="po" data-fr="Bon de commande (Flow)" data-en="Purchase order (Flow)">Bon de commande (Flow)</option>
+      <option value="supplier" data-fr="Fournisseur (Vault)" data-en="Supplier (Vault)">Fournisseur (Vault)</option>
+    </select>
+    <label data-fr="Nom du fichier exporté" data-en="Exported file name">Nom du fichier exporté</label>
+    <input type="text" id="gFile" placeholder="PL-PO-2026-0001.json" autocomplete="off" spellcheck="false">
+    <pre id="gOut" style="min-height:118px">…</pre>
+    <button type="button" class="gbtn" id="gCopy" data-fr="Copier la commande" data-en="Copy the command">Copier la commande</button>
   </div>
 
   <div class="card">
