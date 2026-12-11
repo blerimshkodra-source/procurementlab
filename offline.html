@@ -3076,30 +3076,21 @@
       function runSynth() {
         if (window.speechSynthesis) {
           try {
-            var full = steps.join(' ');
-            var u = new SpeechSynthesisUtterance(full);
             var v = siraVoice(fr0);
-            if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = fr0 ? 'fr-FR' : 'en-GB'; }
-            u.rate = 1.0; u.pitch = 1.0;
-            var boundarySeen = false, estStopped = false;
-            function stopEst() { if (!estStopped) { estStopped = true; if (siraTimer) clearTimeout(siraTimer); } }
-            u.onboundary = function (ev) {
-              if (!boundarySeen) { boundarySeen = true; stopEst(); }
-              var idx = 0;
-              for (var k = 0; k < offsets.length; k++) { if (offsets[k] <= ev.charIndex) idx = k; }
-              showStep(idx);
-            };
-            u.onend = function () { stopEst(); showStep(steps.length); };
-            u.onerror = function () { stopEst(); showStep(steps.length); };
-            speechSynthesis.speak(u);
-            (function schedule(idx, delay) {
-              if (idx >= steps.length) return;
-              siraTimer = setTimeout(function () {
-                if (estStopped) return;
-                showStep(idx);
-                schedule(idx + 1, (steps[idx] || '').length * 68 + 700);
-              }, delay);
-            })(0, 10);
+            // File d'utterances : le moteur lit tout d'une traite sans coupure,
+            // et l'affichage bascule au moment exact où chaque paragraphe commence.
+            showStep(0);
+            steps.forEach(function (txt, i) {
+              var u = new SpeechSynthesisUtterance(txt);
+              if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = fr0 ? 'fr-FR' : 'en-GB'; }
+              u.rate = 1.0; u.pitch = 1.0;
+              var done = false;
+              function nextStep() { if (!done) { done = true; showStep(i + 1); } }
+              u.onend = nextStep;
+              u.onerror = nextStep;
+              setTimeout(nextStep, txt.length * 170 + 9000);
+              speechSynthesis.speak(u);
+            });
             return;
           } catch (e) {}
         }
@@ -3119,14 +3110,14 @@
         audio.addEventListener('loadedmetadata', function () {
           if (!audio.duration || !isFinite(audio.duration)) { begin(runSynth); return; }
           begin(function () {
-            var total = 0; steps.forEach(function (s) { total += s.length; });
-            (function sched(idx, delay) {
-              if (idx >= steps.length) return;
-              siraTimer = setTimeout(function () {
-                showStep(idx);
-                sched(idx + 1, (steps[idx].length / total) * audio.duration * 1000);
-              }, delay);
-            })(0, 10);
+            audio.addEventListener('timeupdate', function () {
+              if (!audio.duration || !isFinite(audio.duration)) return;
+              var prog = audio.currentTime / audio.duration;
+              var idx = 0;
+              for (var k = 0; k < offsets.length; k++) { if (offsets[k] / pos <= prog) idx = k; }
+              showStep(idx);
+            });
+            audio.addEventListener('ended', function () { showStep(steps.length); });
             var p = audio.play();
             if (p && p.catch) p.catch(function () { runSynth(); });
           });
