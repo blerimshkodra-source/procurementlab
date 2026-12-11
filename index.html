@@ -60,6 +60,8 @@
     #navScout { color: var(--teal) !important; }
     @media (max-width: 900px) { .topbar { flex-wrap: wrap; } .topbar nav { order: 3; width: 100%; padding-top: 6px; } }
     @media (max-width: 560px) { .topbar nav a { padding: 6px 9px; font-size: .72rem; } }
+    @media (max-width: 860px) { .quoi-grid { grid-template-columns: 1fr !important; } }
+    @media (max-width: 560px) { .spec-demo-row .spec-demo, .spec-demo-row .spec-sira { width: 100%; } }
     @media (max-width: 640px) { .topbar { padding: 8px 16px; } .topbar img { height: 34px; } }
     section { scroll-margin-top: 96px; }
 
@@ -244,6 +246,27 @@
     .tool .res .verdict { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.15);
       font-family: var(--heading); font-weight: 700; font-size: .92rem; color: #fff; }
     .tool .note { font-size: .74rem; color: var(--muted); margin-top: 12px; }
+    /* Sira — demo guidee */
+    .spec-demo-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .spec-demo, .spec-sira { padding: 9px 16px; border-radius: 999px; font: inherit; font-size: .82rem;
+      font-weight: 700; cursor: pointer; border: 1.5px solid var(--teal-dark); }
+    .spec-demo { background: var(--teal-dark); color: #fff; }
+    .spec-demo:hover { filter: brightness(1.1); }
+    .spec-sira { background: transparent; color: var(--teal-dark); }
+    .spec-sira:hover { background: var(--teal-soft); }
+    .sira { margin-top: 14px; border: 1.5px solid var(--teal); border-radius: 16px; background: var(--bg);
+      padding: 14px 16px; }
+    .sira-head { display: flex; align-items: center; gap: 10px; }
+    .sira-ava { width: 34px; height: 34px; border-radius: 50%; background: var(--navy); color: var(--teal);
+      display: flex; align-items: center; justify-content: center; font-size: 1.05rem; flex: none; }
+    .sira-head b { font-family: var(--heading); color: var(--navy); }
+    .sira-head small { display: block; color: var(--muted); font-size: .72rem; }
+    .sira-stop { margin-left: auto; border: none; background: none; color: var(--teal-dark); font: inherit;
+      font-weight: 700; cursor: pointer; font-size: .8rem; }
+    .sira-step { margin: 10px 0 0; font-size: .92rem; color: #1c2340; line-height: 1.55; min-height: 3.2em;
+      animation: siraIn .45s ease both; }
+    @keyframes siraIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .sira-dots { margin-top: 8px; font-size: .8rem; color: var(--teal-dark); letter-spacing: .2em; }
     .wCond .w-sentinel { padding: 4px 12px; border: 1.5px solid var(--teal-dark); border-radius: 999px;
       background: transparent; color: var(--teal); font: inherit; font-size: .78rem; font-weight: 600;
       cursor: pointer; margin-left: 6px; }
@@ -402,6 +425,7 @@
 
 
     /* ---------- FICHE SPÉCIALISTE ---------- */
+    #specOverlay[hidden] { display: none; }
     .ag-card.spec { cursor: pointer; }
     .ag-card.spec:hover { border-color: var(--teal); box-shadow: 0 12px 28px rgba(10,155,163,.18); }
     .ag-card.spec:focus-visible { outline: 3px solid var(--teal-dark); outline-offset: 2px; }
@@ -466,6 +490,22 @@
   </style>
 </head>
 <body>
+<section class="wrap" id="c-est-quoi" style="margin:0 auto 8px;">
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:1080px;margin:0 auto;" class="quoi-grid">
+    <div style="border:1.5px solid var(--border);border-radius:16px;padding:18px 20px;background:var(--card);">
+      <b style="font-family:var(--heading);color:var(--navy);">📰 Une veille qui vous fait gagner 3 minutes</b>
+      <p style="font-size:.86rem;color:#3c4358;margin:6px 0 0;">Chaque semaine, les mouvements de l’achats européen — chaque chiffre vérifié et lié à sa source.</p>
+    </div>
+    <div style="border:1.5px solid var(--border);border-radius:16px;padding:18px 20px;background:var(--card);">
+      <b style="font-family:var(--heading);color:var(--navy);">🧪 7 spécialistes à tester tout de suite</b>
+      <p style="font-size:.86rem;color:#3c4358;margin:6px 0 0;">Cahier des charges, analyse d’offres, contrats, négociation… ouvrez une fiche et essayez un cas concret.</p>
+    </div>
+    <div style="border:1.5px solid var(--border);border-radius:16px;padding:18px 20px;background:var(--card);">
+      <b style="font-family:var(--heading);color:var(--navy);">💳 Payez à l’usage, jamais d’abonnement</b>
+      <p style="font-size:.86rem;color:#3c4358;margin:6px 0 0;">1 crédit = 1 livrable. Changement de pack à tout moment, sans engagement.</p>
+    </div>
+  </div>
+</section>
 <div id="progress" aria-hidden="true"></div>
 
 <!-- ==================== BANDEAU LOGO ==================== -->
@@ -474,17 +514,10 @@
     <img src="assets/logo-dark.svg" alt="ProcureLab — Procurement Intelligence, Europe">
   </a>
   <nav aria-label="Navigation principale">
-    <span class="nav-sep"><span data-lang-sec="fr">News &amp; infos</span><span data-lang-sec="en" hidden>News &amp; insights</span></span>
-    <a href="#chiffres"><span data-lang-sec="fr">Chiffres</span><span data-lang-sec="en" hidden>Figures</span></a>
-    <a href="#domaines"><span data-lang-sec="fr">Domaines</span><span data-lang-sec="en" hidden>Domains</span></a>
-    <a href="blog/ia-achats-2026-europe.html"><span data-lang-sec="fr">Blog</span><span data-lang-sec="en" hidden>Blog</span></a>
-    <span class="nav-sep"><span data-lang-sec="fr">Outils &amp; équipe</span><span data-lang-sec="en" hidden>Tools &amp; team</span></span>
+    <a href="#chiffres"><span data-lang-sec="fr">Actualité</span><span data-lang-sec="en" hidden>Insights</span></a>
+    <a href="#agents"><span data-lang-sec="fr">Spécialistes</span><span data-lang-sec="en" hidden>Specialists</span></a>
     <a href="#outils"><span data-lang-sec="fr">Outils</span><span data-lang-sec="en" hidden>Tools</span></a>
-    <a href="#agents"><span data-lang-sec="fr">L’équipe</span><span data-lang-sec="en" hidden>The team</span></a>
     <a href="#offres"><span data-lang-sec="fr">Offres</span><span data-lang-sec="en" hidden>Pricing</span></a>
-    <a href="#communaute"><span data-lang-sec="fr">Communauté</span><span data-lang-sec="en" hidden>Community</span></a>
-    <a href="#dashboard"><span data-lang-sec="fr">Dashboard</span><span data-lang-sec="en" hidden>Dashboard</span></a>
-    <a href="#donnees"><span data-lang-sec="fr">Vos données</span><span data-lang-sec="en" hidden>Your data</span></a>
     <a href="#" id="navScout"><span data-lang-sec="fr">Guide</span><span data-lang-sec="en" hidden>Guide</span></a>
   </nav>
   <div class="lang-switch" role="tablist" aria-label="Choix de la langue / Language selection">
@@ -501,8 +534,8 @@
       <span class="kicker" data-lang-badge="en" hidden>Weekly edition · Week 50 · 10 December 2026</span>
       <h1 data-lang-h="fr">Le pouls de l'achats européen, <span class="hl">en 5 domaines</span>.</h1>
       <h1 data-lang-h="en" hidden>Europe's procurement pulse, <span class="hl">across 5 domains</span>.</h1>
-      <p class="sub" data-lang-p="fr">Transformation, CAPEX, digitalisation, achats directs et indirects : chaque semaine, la dynamique de la fonction achats en Europe, en chiffres vérifiés et sourcés. L'essentiel en 3 minutes.</p>
-      <p class="sub" data-lang-p="en" hidden>Transformation, CAPEX, digitalisation, direct and indirect procurement: every week, the momentum of procurement across Europe, in verified and sourced figures. The essentials in 3 minutes.</p>
+      <p class="sub" data-lang-p="fr">ProcureLab équipe les acheteurs européens : la veille sourcée chaque semaine sur la transformation, la digitalisation, le CAPEX, le direct et l’indirect — et une équipe de 7 spécialistes prêts à l’emploi, testables immédiatement. Payez à l’usage, jamais d’abonnement.</p>
+      <p class="sub" data-lang-p="en" hidden>ProcureLab equips Europe’s buyers: weekly sourced insights on transformation, digitalisation, CAPEX, direct and indirect procurement — plus a team of 7 ready-to-use specialists you can test immediately. Pay as you go, never a subscription.</p>
       <div class="hero-cta">
         <a class="btn btn-teal" href="#chiffres" data-lang-cta="fr">Explorer l'édition ↓</a>
         <a class="btn btn-teal" href="#chiffres" data-lang-cta="en" hidden>Explore the edition ↓</a>
@@ -1685,6 +1718,19 @@
       <input id="scoutInput" type="text" autocomplete="off" placeholder="Posez votre question… / Ask anything…">
       <button type="submit" aria-label="Envoyer / Send">→</button>
     </form>
+  </div>
+
+
+  <!-- Fiche specialiste (modale) -->
+  <div id="specOverlay" hidden>
+    <div id="specDialog" role="dialog" aria-modal="true" aria-labelledby="specTitle">
+      <div class="spec-head">
+        <span class="spec-ico" id="specIco"></span>
+        <div><b id="specTitle"></b><span id="specRole"></span></div>
+        <button type="button" id="specClose" aria-label="Fermer / Close">✕</button>
+      </div>
+      <div class="spec-body" id="specBody"></div>
+    </div>
   </div>
 
   <script src="app.js"></script>

@@ -540,7 +540,9 @@
           + '<h5>' + (fr() ? 'Livrable' : 'Deliverable') + '</h5><p>' + esc(L.output) + '</p>'
           + '<span class="spec-tag">' + esc(L.avail) + '</span>'
           + '<div class="spec-demo-row"><button type="button" class="spec-demo" data-demo="' + key + '">'
-          + (fr() ? '\u25B6 Essayer avec un exemple' : '\u25B6 Try a worked example') + '</button></div>'
+          + (fr() ? '\u25B6 Essayer avec un exemple' : '\u25B6 Try a worked example') + '</button>'
+          + '<button type="button" class="spec-sira" data-sira="' + key + '">'
+          + (fr() ? '\uD83C\uDF99\uFE0F Démo guidée par Sira' : '\uD83C\uDF99\uFE0F Guided demo by Sira') + '</button></div>'
           + '<div class="spec-demo-out" id="specDemoOut" hidden></div>';
         body.innerHTML = h;
         track('fiches', L.name);
@@ -548,7 +550,7 @@
         overlay.hidden = false;
         document.getElementById('specClose').focus();
       }
-      function close() { overlay.hidden = true; }
+      function close() { overlay.hidden = true; stopSira(); }
       document.querySelectorAll('.ag-card.spec').forEach(function (card) {
         var key = card.getAttribute('data-spec');
         card.addEventListener('click', function () { open(key); });
@@ -875,3 +877,177 @@
         if (card) card.click();
       });
     })();
+
+    // ---------- SIRA — DEMOS GUIDEES (voix de synthese) ----------
+    TRACK_LABELS.sira = { fr: 'Démo Sira écoutée', en: 'Sira demo played' };
+    var SIRA = {
+      blueprint: {
+        fr: ['Bonjour, je suis Sira, votre guide ProcureLab. En une minute, je vous montre ce que Blueprint fait pour vous.',
+             'Partons d\u2019un cas réel : deux cents ordinateurs portables, trois sites, des données personnelles, un engagement de trois ans.',
+             'Blueprint transforme ce besoin en grille d\u2019évaluation : sept critères pondérés, dont la somme fait exactement cent pour cent.',
+             'Prix et TCO carbone vingt-cinq pour cent, sécurité et RGPD quinze, CBAM quinze, garantie et niveaux de service quinze…',
+             'Chaque critère se note de zéro à quatre, avec des descripteurs précis : personne n\u2019interprète, tout le monde mesure.',
+             'Le livrable : un cahier des charges opposable, prêt à envoyer. À vous : cliquez sur « Essayer avec un exemple ».'],
+        en: ['Hi, I\u2019m Sira, your ProcureLab guide. In one minute, here is what Blueprint does for you.',
+             'Start from a real case: two hundred laptops, three sites, personal data, a three-year commitment.',
+             'Blueprint turns that need into a scoring grid: seven weighted criteria summing to exactly one hundred percent.',
+             'Price and carbon TCO twenty-five percent, security and GDPR fifteen, CBAM fifteen, warranty and SLA fifteen…',
+             'Each criterion is scored zero to four with precise descriptors: nobody interprets, everybody measures.',
+             'The deliverable: an enforceable specification, ready to send. Your turn: click "Try a worked example".'] },
+      verdict: {
+        fr: ['Bonjour, je suis Sira. Voici comment Verdict compare vos offres — sans intuition, avec des calculs.',
+             'Trois offres reçues. Votre grille : prix quarante pour cent, qualité trente, délai quinze, ESG quinze.',
+             'Chaque offre est notée de zéro à quatre sur chaque critère, puis pondérée.',
+             'Verdict calcule : fournisseur A trois virgule trente, C trois virgule vingt, B trois virgule dix.',
+             'A gagne — mais C est meilleur sur la qualité : c\u2019est votre levier de contre-négociation avec A.',
+             'Le livrable : un tableau de comparaison défendable en comité. Testez avec un exemple.'],
+        en: ['Hi, I\u2019m Sira. Here is how Verdict compares your bids — no gut feeling, just calculations.',
+             'Three bids received. Your grid: price forty percent, quality thirty, lead time fifteen, ESG fifteen.',
+             'Each bid is scored zero to four on every criterion, then weighted.',
+             'Verdict computes: supplier A three point three zero, C three point two zero, B three point one zero.',
+             'A wins — but C is stronger on quality: that is your counter-leverage with A.',
+             'The deliverable: a comparison table you can defend in committee. Try a worked example.'] },
+      distiller: {
+        fr: ['Bonjour, je suis Sira. Distiller transforme un export de dépenses brut en décisions.',
+             'Six lignes de dépenses arrivent ici — même mal formatées, même en plusieurs langues.',
+             'Distiller les classe par famille, repère les doublons, les achats hors contrat, les fournisseurs dispersés.',
+             'Il calcule aussi votre délai moyen de paiement — soixante-huit jours ici — et le compare au plafond légal de soixante jours.',
+             'Il signale les imports hors Union européenne, pour chiffrer l\u2019exposition CBAM.',
+             'Le livrable : un fichier classé et un rapport d\u2019anomalies avec recommandations. Testez.'],
+        en: ['Hi, I\u2019m Sira. Distiller turns a raw spend export into decisions.',
+             'Six spend lines come in — even badly formatted, even in several languages.',
+             'Distiller classifies them by family, spots duplicates, off-contract buys and scattered suppliers.',
+             'It also computes your DPO — sixty-eight days here — and checks it against the sixty-day legal cap.',
+             'It flags non-EU imports, to quantify your CBAM exposure.',
+             'The deliverable: a classified file and an anomaly report with recommendations. Try it.'] },
+      sentinel: {
+        fr: ['Bonjour, je suis Sira. Sentinel surveille vos fournisseurs critiques, fait par fait, source par source.',
+             'Donnez un nom : Sentinel interroge les registres officiels — Infogreffe, Handelsregister, Companies House.',
+             'Il vérifie les listes de sanctions de l\u2019Union européenne, systématiquement.',
+             'Il agrège la presse et les signaux ESG, chaque fait daté et lié à sa source.',
+             'Sa règle d\u2019or : ce qui n\u2019est pas confirmé est marqué « à confirmer » — jamais présenté comme un fait.',
+             'Le livrable : une fiche de veille prête pour votre revue fournisseurs. Testez.'],
+        en: ['Hi, I\u2019m Sira. Sentinel watches your critical suppliers, fact by fact, source by source.',
+             'Give one name: Sentinel queries the official registries — Infogreffe, Handelsregister, Companies House.',
+             'It checks the EU sanctions lists, systematically.',
+             'It aggregates press and ESG signals, every fact dated and linked to its source.',
+             'Its golden rule: anything unconfirmed is marked "to be confirmed" — never presented as fact.',
+             'The deliverable: a watch brief ready for your supplier review. Try it.'] },
+      leverage: {
+        fr: ['Bonjour, je suis Sira. Leverage prépare vos négociations avec des chiffres, pas du bluff.',
+             'Entrez votre dépense annuelle, votre objectif, le coût de votre alternative — votre BATNA.',
+             'Leverage calcule la ZOPA : ancrage d\u2019ouverture, seuil de repli, plafond physique au-delà duquel vous sortez de table.',
+             'Il chiffre le coût de trésorerie de chaque jour de délai, au taux de votre entreprise.',
+             'Il convertit l\u2019escompte en taux annualisé, et alerte si un délai dépasse le plafond légal de votre pays.',
+             'Le livrable : un plan de négociation complet, levier par levier. Testez avec l\u2019exemple pré-rempli.'],
+        en: ['Hi, I\u2019m Sira. Leverage prepares your negotiations with numbers, not bluff.',
+             'Enter your annual spend, your target, the cost of your alternative — your BATNA.',
+             'Leverage computes the ZOPA: opening anchor, walk-away floor, and the physical ceiling beyond which you leave the table.',
+             'It prices the cash cost of every day of payment terms, at your company\u2019s rate.',
+             'It converts early-payment discounts into annualised rates, and alerts if a term exceeds your country\u2019s legal cap.',
+             'The deliverable: a full negotiation plan, lever by lever. Try the pre-filled example.'] },
+      bastion: {
+        fr: ['Bonjour, je suis Sira. Bastion lit vos contrats comme un juriste achats — en quelques secondes.',
+             'Collez votre contrat, choisissez le pays : le droit applicable change les règles.',
+             'Bastion détecte les clauses à risque : reconduction tacite, responsabilité illimitée, sous-traitance libre, pénalités déséquilibrées.',
+             'Il vérifie les délais de paiement contre la directive européenne et les plafonds nationaux.',
+             'Il vérifie la clause de sous-traitance RGPD article vingt-huit si des données personnelles sont traitées.',
+             'Le livrable : un rapport d\u2019audit clause par clause, avec les corrections à demander. Testez.'],
+        en: ['Hi, I\u2019m Sira. Bastion reads your contracts like a procurement lawyer — in seconds.',
+             'Paste your contract, pick the country: the applicable law changes the rules.',
+             'Bastion detects risky clauses: automatic renewal, unlimited liability, free subcontracting, one-sided penalties.',
+             'It checks payment terms against the EU directive and national caps.',
+             'It checks the GDPR article twenty-eight processor clause whenever personal data is processed.',
+             'The deliverable: a clause-by-clause audit report with the corrections to request. Try it.'] },
+      balance: {
+        fr: ['Bonjour, je suis Sira. Balance compare deux fournisseurs en intégrant le coût du carbone.',
+             'Prix, logistique, émissions par unité : trois données par fournisseur suffisent.',
+             'Ici, B est trois euros moins cher à l\u2019achat, mais émet trois cents grammes de plus par unité.',
+             'Avec le carbone à quatre-vingts euros la tonne, le classement s\u2019inverse : A redevient le moins cher en coût total.',
+             'C\u2019est exactement la logique du CBAM, en vigueur depuis le premier janvier deux mille vingt-six.',
+             'Le livrable : une note de comparaison avec la sensibilité au prix du carbone. Testez.'],
+        en: ['Hi, I\u2019m Sira. Balance compares two suppliers including the cost of carbon.',
+             'Price, logistics, emissions per unit: three data points per supplier are enough.',
+             'Here, B is three euros cheaper on price, but emits three hundred grams more per unit.',
+             'With carbon at eighty euros a tonne, the ranking flips: A becomes the cheapest on total cost again.',
+             'That is exactly the CBAM logic, in force since the first of January twenty twenty-six.',
+             'The deliverable: a comparison note with carbon-price sensitivity. Try it.'] }
+    };
+    var siraTimer = null;
+    function stopSira() {
+      try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+      if (siraTimer) { clearTimeout(siraTimer); siraTimer = null; }
+    }
+    function siraVoice(wantFr) {
+      try {
+        if (!window.speechSynthesis) return null;
+        var vs = speechSynthesis.getVoices() || [];
+        var pool = vs.filter(function (v) { return ((v.lang || '').toLowerCase()).indexOf(wantFr ? 'fr' : 'en') === 0; });
+        var fem = /amelie|amélie|aurelie|aurélie|audrey|julie|marie|céline|celine|chantal|virginie|charlotte|female|samantha|karen|moira|tessa|fiona|serena|zira|aria|jenny|libby|sonia/i;
+        var f = pool.filter(function (v) { return fem.test(v.name); });
+        return f[0] || pool[0] || null;
+      } catch (e) { return null; }
+    }
+    function playSira(key) {
+      stopSira();
+      var fr0 = document.documentElement.lang !== 'en';
+      var lib = SIRA[key];
+      if (!lib) return;
+      var steps = fr0 ? lib.fr : lib.en;
+      var out = document.getElementById('specDemoOut');
+      if (!out) return;
+      out.hidden = false;
+      out.innerHTML = '<div class="sira"><div class="sira-head"><span class="sira-ava">\uD83C\uDF99\uFE0F</span>'
+        + '<div><b>Sira</b><small>' + (fr0 ? 'Votre guide ProcureLab' : 'Your ProcureLab guide') + '</small></div>'
+        + '<button type="button" class="sira-stop">\u25A0 ' + (fr0 ? 'Arrêter' : 'Stop') + '</button></div>'
+        + '<div class="sira-step"></div><div class="sira-dots"></div>'
+        + '<small style="display:block;margin-top:10px;color:var(--muted);font-size:.72rem;">'
+        + (fr0 ? 'Voix de synthèse Sira — générée par votre navigateur, aucun son n\u2019est enregistré.'
+               : 'Sira synthetic voice — generated by your browser, no audio is recorded.') + '</small></div>';
+      out.querySelector('.sira-stop').addEventListener('click', stopSira);
+      var stepEl = out.querySelector('.sira-step'), dots = out.querySelector('.sira-dots');
+      var i = 0;
+      function advance(delay) {
+        if (siraTimer) clearTimeout(siraTimer);
+        siraTimer = setTimeout(next, delay);
+      }
+      function next() {
+        if (i >= steps.length) {
+          stepEl.textContent = fr0
+            ? '— Fin de la démo. Cliquez maintenant sur « Essayer avec un exemple » : le cas concret est pré-rempli pour vous.'
+            : '— End of the demo. Now click "Try a worked example": the real case is pre-filled for you.';
+          dots.textContent = '\u2713';
+          return;
+        }
+        var txt = steps[i];
+        stepEl.style.animation = 'none'; void stepEl.offsetWidth; stepEl.style.animation = '';
+        stepEl.textContent = txt;
+        dots.textContent = new Array(Math.min(i + 1, 7) + 1).join('\u25CF ') || '\u25CF';
+        i++;
+        var done = false;
+        function mark(d) { if (!done) { done = true; advance(d); } }
+        if (window.speechSynthesis) {
+          try {
+            speechSynthesis.cancel();
+            var u = new SpeechSynthesisUtterance(txt);
+            var v = siraVoice(fr0);
+            if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = fr0 ? 'fr-FR' : 'en-GB'; }
+            u.rate = 1.02; u.pitch = 1.05;
+            u.onend = function () { mark(600); };
+            u.onerror = function () { mark(1800); };
+            speechSynthesis.speak(u);
+            setTimeout(function () { mark(txt.length * 95 + 5000); }, 100);
+            return;
+          } catch (e) {}
+        }
+        mark(3400);
+      }
+      next();
+    }
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('.spec-sira') : null;
+      if (!btn) return;
+      playSira(btn.getAttribute('data-sira'));
+      track('sira');
+    });
+    try { if (window.speechSynthesis) speechSynthesis.getVoices(); } catch (e) {}
