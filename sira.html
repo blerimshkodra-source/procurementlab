@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProcureLab — Sira, la plateforme d'intelligence achats</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; frame-ancestors 'none'">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#001679; --navy2:#0120a8; --teal:#68ccd1; --teal-dark:#0a9ba3; --teal-soft:#e3f6f7;
+    --bg:#f4f7fb; --card:#ffffff; --border:#dde5ef; --muted:#5b6478; --heading:'Montserrat',sans-serif; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Lato',sans-serif; background:var(--bg); color:#1c2340; line-height:1.6; }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 22px; }
+  header.top { background:var(--navy); color:#fff; padding:18px 0; }
+  header.top .wrap { display:flex; align-items:center; gap:14px; }
+  .brand { font-family:var(--heading); font-weight:900; letter-spacing:.14em; font-size:1.05rem; }
+  .brand span { color:var(--teal); }
+  header.top a.back { margin-left:auto; color:#c4cff2; font-size:.85rem; text-decoration:none; }
+  .lang { display:flex; gap:6px; }
+  .lang button { border:1.5px solid rgba(255,255,255,.35); background:none; color:#fff; border-radius:999px;
+    padding:4px 12px; font:inherit; font-size:.75rem; font-weight:700; cursor:pointer; }
+  .lang button.active { background:var(--teal); color:var(--navy); border-color:var(--teal); }
+  h1 { font-family:var(--heading); font-weight:800; font-size:1.8rem; color:var(--navy); margin:34px 0 6px; }
+  .sub { color:var(--muted); margin-bottom:26px; font-size:.98rem; }
+  .card { background:var(--card); border:1.5px solid var(--border); border-radius:18px; padding:24px; margin-bottom:20px; }
+  .badge { display:inline-block; background:var(--teal-soft); color:var(--teal-dark); border:1px solid var(--teal);
+    border-radius:999px; font-family:var(--heading); font-weight:800; font-size:.7rem; padding:3px 12px; margin-bottom:10px; }
+  .shell { display:grid; grid-template-columns:250px 1fr; gap:22px; align-items:start; }
+  @media (max-width:820px){ .shell { grid-template-columns:1fr; } .snav { position:static; } }
+  .snav { background:var(--card); border:1.5px solid var(--border); border-radius:18px; padding:12px; position:sticky; top:14px; }
+  .snav h4 { font-family:var(--heading); font-size:.72rem; letter-spacing:.1em; color:var(--muted); padding:8px 10px 6px; }
+  .snav button { display:flex; align-items:center; gap:10px; width:100%; text-align:left; border:none; background:none;
+    padding:9px 10px; border-radius:12px; font:inherit; font-size:.9rem; font-weight:700; color:var(--navy); cursor:pointer; }
+  .snav button:hover { background:var(--teal-soft); }
+  .snav button.active { background:linear-gradient(120deg,var(--navy2),var(--teal-dark)); color:#fff; }
+  .snav button small { display:block; font-weight:400; font-size:.72rem; opacity:.75; }
+  .spec-panel { display:none; }
+  .spec-panel.active { display:block; }
+  .sp-head { display:flex; align-items:center; gap:14px; margin-bottom:14px; }
+  .sp-ico { font-size:2rem; }
+  .sp-head h2 { font-family:var(--heading); font-weight:800; color:var(--navy); font-size:1.3rem; }
+  .sp-head small { color:var(--muted); display:block; }
+  .sp-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:820px){ .sp-grid { grid-template-columns:1fr; } }
+  .sp-box { border:1.5px solid var(--border); border-radius:14px; padding:16px 18px; background:#fbfcfe; }
+  .sp-box h4 { font-family:var(--heading); font-size:.8rem; letter-spacing:.06em; color:var(--teal-dark); margin-bottom:6px; }
+  .sp-box p, .sp-box li { font-size:.88rem; color:#33405e; }
+  .sp-box ul { margin-left:18px; }
+  .sp-cta { margin-top:16px; display:flex; gap:10px; flex-wrap:wrap; }
+  .sp-cta a { display:inline-block; padding:11px 22px; border-radius:999px; text-decoration:none;
+    font-family:var(--heading); font-weight:800; font-size:.85rem; color:#fff;
+    background:linear-gradient(120deg,var(--navy2),var(--teal-dark)); }
+  .sp-cta a.ghost { background:none; color:var(--navy); border:1.5px solid var(--border); }
+  .flow { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:4px; }
+  .flow b { background:var(--teal-soft); border:1px solid var(--teal); color:var(--navy); border-radius:8px; padding:3px 10px; font-size:.78rem; }
+  .flow i { color:var(--muted); font-style:normal; font-size:.8rem; }
+  .loop { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin-top:12px; }
+  @media (max-width:900px){ .loop { grid-template-columns:1fr 1fr; } }
+  .loop div { border:1.5px solid var(--border); border-radius:14px; padding:14px; background:#fbfcfe; }
+  .loop b { font-family:var(--heading); color:var(--navy); font-size:.85rem; display:block; margin-bottom:4px; }
+  .loop span { font-size:.78rem; color:var(--muted); }
+  .calc { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
+  @media (max-width:820px){ .calc { grid-template-columns:1fr; } }
+  .calc div { border:1.5px solid var(--border); border-radius:14px; padding:14px; background:#fbfcfe; }
+  .calc b { font-family:var(--heading); color:var(--navy); font-size:.85rem; }
+  .calc span { display:block; font-size:.8rem; color:var(--muted); }
+  footer { text-align:center; color:var(--muted); font-size:.75rem; padding:30px 0 40px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <span class="brand">PROCURE<span>LAB</span></span>
+    <div class="lang" role="tablist">
+      <button type="button" class="active" data-l="fr">FR</button>
+      <button type="button" data-l="en">EN</button>
+    </div>
+    <a class="back" href="index.html" data-fr="← Retour au site" data-en="← Back to site">← Retour au site</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1 data-fr="Sira — une plateforme, neuf spécialistes, zéro interprétation" data-en="Sira — one platform, nine specialists, zero interpretation">Sira — une plateforme, neuf spécialistes, zéro interprétation</h1>
+  <p class="sub" data-fr="Toutes les compétences achats du processus de bout en bout, réunies dans un seul espace. Chaque spécialiste a un métier défini, une méthode de raisonnement explicite, des sources officielles vérifiées et un plan d'apprentissage versionné. Rien n'est interprété : tout est calculé, tout est sourcé, tout est auditable."
+     data-en="Every end-to-end procurement skill, gathered in one workspace. Each specialist has a defined job, an explicit reasoning method, verified official sources and a versioned learning plan. Nothing is interpreted: everything is computed, sourced and auditable.">Toutes les compétences achats du processus de bout en bout, réunies dans un seul espace. Chaque spécialiste a un métier défini, une méthode de raisonnement explicite, des sources officielles vérifiées et un plan d'apprentissage versionné. Rien n'est interprété : tout est calculé, tout est sourcé, tout est auditable.</p>
+
+  <div class="shell">
+    <nav class="snav" aria-label="Spécialistes">
+      <h4 data-fr="SPÉCIALISTES" data-en="SPECIALISTS">SPÉCIALISTES</h4>
+      <button type="button" data-sp="pulse" class="active">🛰️ <span>Pulse<small data-fr="Vérification fournisseurs" data-en="Supplier verification">Vérification fournisseurs</small></span></button>
+      <button type="button" data-sp="draft">📐 <span>Draft<small data-fr="Cahier des charges" data-en="Specifications">Cahier des charges</small></span></button>
+      <button type="button" data-sp="rank">⚖️ <span>Rank<small data-fr="Analyse d'offres" data-en="Bid analysis">Analyse d'offres</small></span></button>
+      <button type="button" data-sp="deal">🤝 <span>Deal<small data-fr="Négociation" data-en="Negotiation">Négociation</small></span></button>
+      <button type="button" data-sp="clause">🛡️ <span>Clause<small data-fr="Audit de contrats" data-en="Contract audit">Audit de contrats</small></span></button>
+      <button type="button" data-sp="vault">⚓ <span>Vault<small data-fr="Onboarding fournisseurs" data-en="Supplier onboarding">Onboarding fournisseurs</small></span></button>
+      <button type="button" data-sp="flow">📦 <span>Flow<small data-fr="Demande → paiement" data-en="Request → payment">Demande → paiement</small></span></button>
+      <button type="button" data-sp="sift">🔍 <span>Sift<small data-fr="Intelligence dépenses" data-en="Spend intelligence">Intelligence dépenses</small></span></button>
+      <button type="button" data-sp="scale">📊 <span>Scale<small data-fr="TCO ajusté carbone" data-en="Carbon-adjusted TCO">TCO ajusté carbone</small></span></button>
+    </nav>
+
+    <div class="sp-main card">
+      <!-- PULSE -->
+      <div class="spec-panel active" id="sp-pulse">
+        <div class="sp-head"><span class="sp-ico">🛰️</span><div><h2>Pulse</h2><small data-fr="Vérification de la santé réelle des fournisseurs critiques" data-en="Verification of critical suppliers' real health">Vérification de la santé réelle des fournisseurs critiques</small></div></div>
+        <div class="sp-grid">
+          <div class="sp-box"><h4 data-fr="MISSION (JOB DESK)" data-en="MISSION (JOB DESK)">MISSION (JOB DESK)</h4>
+            <p data-fr="Avant de signer avec un fournisseur critique : vérifier qui il est vraiment. Capital, mandataires, statut légal, sanctions, signaux marché. Une fiche datée et sourcée, jamais une impression." data-en="Before signing with a critical supplier: verify who they really are. Capital, officers, legal status, sanctions, market signals. A dated, sourced brief — never an impression.">Avant de signer avec un fournisseur critique : vérifier qui il est vraiment. Capital, mandataires, statut légal, sanctions, signaux marché. Une fiche datée et sourcée, jamais une impression.</p></div>
+          <div class="sp-box"><h4 data-fr="COMMENT IL RAISONNE" data-en="HOW IT REASONS">COMMENT IL RAISONNE</h4>
+            <div class="flow"><b data-fr="nom + pays" data-en="name + country">nom + pays</b><i>→</i><b data-fr="registres officiels" data-en="official registries">registres officiels</b><i>→</i><b data-fr="listes de sanctions" data-en="sanctions lists">listes de sanctions</b><i>→</i><b data-fr="fiche sourcée" data-en="sourced brief">fiche sourcée</b></div>
+            <p data-fr="Chaque fait est lié à sa source et à sa date. Aucune interprétation : si le registre ne dit rien, Pulse le dit." data-en="Every fact is linked to its source and date. No interpretation: if the registry says nothing, Pulse says so.">Chaque fait est lié à sa source et à sa date. Aucune interprétation : si le registre ne dit rien, Pulse le dit.</p></div>
+          <div class="sp-box"><h4 data-fr="SOURCES VÉRIFIÉES" data-en="VERIFIED SOURCES">SOURCES VÉRIFIÉES</h4>
+            <ul><li>Infogreffe (France) · Handelsregister (Allemagne) · Companies House (Royaume-Uni)</li><li>EU Sanctions Map (sanctions de l'Union européenne)</li><li data-fr="Presse économique indexée, fait par fait" data-en="Indexed business press, fact by fact">Presse économique indexée, fait par fait</li></ul></div>
+          <div class="sp-box"><h4 data-fr="PLAN D'APPRENTISSAGE" data-en="LEARNING PLAN">PLAN D'APPRENTISSAGE</h4>
+            <p data-fr="Élargissement des registres couverts, pays par pays. Chaque nouvelle source exige une référence officielle et une validation avant intégration — jamais de scraping libre." data-en="Widening the registries covered, country by country. Every new source requires an official reference and validation before integration — never free scraping.">Élargissement des registres couverts, pays par pays. Chaque nouvelle source exige une référence officielle et une validation avant intégration — jamais de scraping libre.</p></div>
+        </div>
+        <div class="sp-cta"><a href="index.html#agents" data-fr="Ouvrir sur le site →" data-en="Open on the site →">Ouvrir sur le site →</a><a class="ghost" href="index.html#sources" data-fr="Voir les sources →" data-en="See the sources →">Voir les sources →</a></div>
+      </div>
+
+      <!-- DRAFT -->
+      <div class="spec-panel" id="sp-draft">
+        <div class="sp-head"><span class="sp-ico">📐</span><div><h2>Draft</h2><small data-fr="De la demande floue au cahier des charges opposable" data-en="From vague request to enforceable specification">De la demande floue au cahier des charges opposable</small></div></div>
+        <div class="sp-grid">
+          <div class="sp-box"><h4 data-fr="MISSION (JOB DESK)" data-en="MISSION (JOB DESK)">MISSION (JOB DESK)</h4>
+            <p data-fr="Transformer une demande (ex. « 200 ordinateurs, 3 sites, fin de trimestre ») en grille d'évaluation écrite : critères, pondérations, échelles. Le document que les fournisseurs répondent et que la direction signe." data-en="Turn a request (e.g. «&nbsp;200 laptops, 3 sites, by quarter end&nbsp;») into a written evaluation grid: criteria, weights, scales. The document suppliers answer and leadership signs.">Transformer une demande (ex. « 200 ordinateurs, 3 sites, fin de trimestre ») en grille d'évaluation écrite : critères, pondérations, échelles. Le document que les fournisseurs répondent et que la direction signe.</p></div>
+          <div class="sp-box"><h4 data-fr="COMMENT IL RAISONNE" data-en="HOW IT REASONS">COMMENT IL RAISONNE</h4>
+            <div class="flow"><b data-fr="demande" data-en="request">demande</b><i>→</i><b data-fr="7 critères pondérés (100 %)" data-en="7 weighted criteria (100%)">7 critères pondérés (100 %)</b><i>→</i><b data-fr="échelles 0–4" data-en="0–4 scales">échelles 0–4</b><i>→</i><b data-fr="cahier des charges" data-en="specification">cahier des charges</b></div>
+            <p data-fr="Calcul, pas d'opinion : les pondérations sont affichées, leur somme contrôlée, les échelles écrites noir sur blanc." data-en="Computation, not opinion: weights are displayed, their sum checked, scales written in black and white.">Calcul, pas d'opinion : les pondérations sont affichées, leur somme contrôlée, les échelles écrites noir sur blanc.</p></div>
+          <div class="sp-box"><h4 data-fr="SOURCES VÉRIFIÉES" data-en="VERIFIED SOURCES">SOURCES VÉRIFIÉES</h4>
+            <ul><li data-fr="Méthodologie appels d'offres multi-critères" data-en="Multi-criteria tender methodology">Méthodologie appels d'offres multi-critères</li><li>CBAM — règl. (UE) 2023/956 (critère carbone)</li><li>RGPD art. 28 (critère données personnelles)</li></ul></div>
+          <div class="sp-box"><h4 data-fr="PLAN D'APPRENTISSAGE" data-en="LEARNING PLAN">PLAN D'APPRENTISSAGE</h4>
+            <p data-fr="Bibliothèque de critères par famille d'achat, enrichie uniquement avec des critères traçables vers une exigence réglementaire ou une pratique documentée." data-en="A criteria library by purchase family, enriched only with criteria traceable to a regulatory requirement or documented practice.">Bibliothèque de critères par famille d'achat, enrichie uniquement avec des critères traçables vers une exigence réglementaire ou une pratique documentée.</p></div>
+        </div>
+        <div class="sp-cta"><a href="index.html#agents" data-fr="Ouvrir sur le site →" data-en="Open on the site →">Ouvrir sur le site →</a><a class="ghost" href="index.html#outils" data-fr="Essayer les outils →" data-en="Try the tools →">Essayer les outils →</a></div>
+      </div>
+
+      <!-- RANK -->
+      <div class="spec-panel" id="sp-rank">
+        <div class="sp-head"><span class="sp-ico">⚖️</span><div><h2>Rank</h2><small data-fr="Comparer des offres incomparables, un score défendable en comité" data-en="Compare incomparable bids, a committee-proof score">Comparer des offres incomparables, un score défendable en comité</small></div></div>
+        <div class="sp-grid">
+          <div class="sp-box"><h4 data-fr="MISSION (JOB DESK)" data-en="MISSION (JOB DESK)">MISSION (JOB DESK)</h4>
+            <p data-fr="Imposer la même règle à toutes les offres : notation 0–4 par critère, avec VOS pondérations. Le plus beau PowerPoint ne gagne plus — le meilleur score chiffré gagne." data-en="Impose one rule on every bid: 0–4 scoring per criterion, with YOUR weights. The best PowerPoint no longer wins — the best computed score does.">Imposer la même règle à toutes les offres : notation 0–4 par critère, avec VOS pondérations. Le plus beau PowerPoint ne gagne plus — le meilleur score chiffré gagne.</p></div>
+          <div class="sp-box"><h4 data-fr="COMMENT IL RAISONNE" data-en="HOW IT REASONS">COMMENT IL RAISONNE</h4>
+            <div class="flow"><b data-fr="offres notées 0–4" data-en="bids scored 0–4">offres notées 0–4</b><i>→</i><b data-fr="somme pondérée" data-en="weighted sum">somme pondérée</b><i>→</i><b data-fr="classement" data-en="ranking">classement</b><i>→</i><b data-fr="écarts = levier" data-en="gaps = leverage">écarts = levier</b></div>
+            <p data-fr="Tous les calculs sont visibles, ligne par ligne. L'écart entre offres devient un levier de contre-négociation chiffré." data-en="Every computation is visible, line by line. The gap between bids becomes a computed counter-negotiation lever.">Tous les calculs sont visibles, ligne par ligne. L'écart entre offres devient un levier de contre-négociation chiffré.</p></div>
+          <div class="sp-box"><h4 data-fr="SOURCES VÉRIFIÉES" data-en="VERIFIED SOURCES">SOURCES VÉRIFIÉES</h4>
+            <ul><li data-fr="Les grilles de Draft — cohérence bout en bout" data-en="Draft's grids — end-to-end consistency">Les grilles de Draft — cohérence bout en bout</li><li data-fr="Pondérations définies par l'acheteur, affichées dans le livrable" data-en="Buyer-defined weights, displayed in the deliverable">Pondérations définies par l'acheteur, affichées dans le livrable</li></ul></div>
+          <div class="sp-box"><h4 data-fr="PLAN D'APPRENTISSAGE" data-en="LEARNING PLAN">PLAN D'APPRENTISSAGE</h4>
+            <p data-fr="Nouvelles familles de critères par catégorie d'achat. Chaque famille entre avec sa règle de notation et sa justification — validée, versionnée, auditable." data-en="New criteria families by purchase category. Each family enters with its scoring rule and justification — validated, versioned, auditable.">Nouvelles familles de critères par catégorie d'achat. Chaque famille entre avec sa règle de notation et sa justification — validée, versionnée, auditable.</p></div>
+        </div>
+        <div class="sp-cta"><a href="index.html#agents" data-fr="Ouvrir sur le site →" data-en="Open on the site →">Ouvrir sur le site →</a></div>
+      </div>
+
+      <!-- DEAL -->
+      <div class="spec-panel" id="sp-deal">
+        <div class="sp-head"><span class="sp-ico">🤝</span><div><h2>Deal</h2><small data-fr="Une négociation préparée sur des leviers chiffrés, jamais sur du bluff" data-en="A negotiation built on computed levers, never on bluff">Une négociation préparée sur des leviers chiffrés, jamais sur du bluff</small></div></div>
+        <div class="sp-grid">
+          <div class="sp-box"><h4 data-fr="MISSION (JOB DESK)" data-en="MISSION (JOB DESK)">MISSION (JOB DESK)</h4>
+            <p data-fr="Construire le plan de négociation : quels leviers, quel montant, quel scénario. Entrer en salle avec des chiffres, pas des impressions." data-en="Build the negotiation plan: which levers, what amount, which scenario. Walk into the room with numbers, not impressions.">Construire le plan de négociation : quels leviers, quel montant, quel scénario. Entrer en salle avec des chiffres, pas des impressions.</p></div>
+          <div class="sp-box"><h4 data-fr="COMMENT IL RAISONNE" data-en="HOW IT REASONS">COMMENT IL RAISONNE</h4>
+            <div class="flow"><b data-fr="dépense + alternatives" data-en="spend + alternatives">dépense + alternatives</b><i>→</i><b data-fr="leviers calculés" data-en="computed levers">leviers calculés</b><i>→</i><b data-fr="plan chiffré" data-en="costed plan">plan chiffré</b></div>
+            <p data-fr="Chaque levier (alternative crédible, consolidation, volume, changement de fournisseur) porte son calcul et sa source de données." data-en="Every lever (credible alternative, consolidation, volume, supplier switch) carries its computation and data source.">Chaque levier (alternative crédible, consolidation, volume, changement de fournisseur) porte son calcul et sa source de données.</p></div>
+          <div class="sp-box"><h4 data-fr="SOURCES VÉRIFIÉES" data-en="VERIFIED SOURCES">SOURCES VÉRIFIÉES</h4>
+            <ul><li data-fr="Vos données de dépense (via Sift)" data-en="Your spend data (via Sift)">Vos données de dépense (via Sift)</li><li data-fr="Structure de coûts documentée du marché" data-en="Documented market cost structure">Structure de coûts documentée du marché</li></ul></div>
+          <div class="sp-box"><h4 data-fr="PLAN D'APPRENTISSAGE" data-en="LEARNING PLAN">PLAN D'APPRENTISSAGE</h4>
+            <p data-fr="Catalogue de leviers documentés, chacun avec sa formule de calcul. Un levier qui ne peut pas être chiffré n'entre pas dans le catalogue." data-en="A catalogue of documented levers, each with its computation formula. A lever that cannot be computed does not enter the catalogue.">Catalogue de leviers documentés, chacun avec sa formule de calcul. Un levier qui ne peut pas être chiffré n'entre pas dans le catalogue.</p></div>
+        </div>
+        <div class="sp-cta"><a href="index.html#agents" data-fr="Ouvrir sur le site →" data-en="Open on the site →">Ouvrir sur le site →</a><a class="ghost" href="index.html#outils" data-fr="Préparer une négo →" data-en="Prep a negotiation →">Préparer une négo →</a></div>
+      </div>
+
+      <!-- CLAUSE -->
+      <div class="spec-panel" id="sp-clause">
+        <div class="sp-head"><span class="sp-ico">🛡️</span><div><h2>Clause</h2><small data-fr="L'audit de contrats contre des règles explicites, chaque alerte sourcée" data-en="Contract audit against explicit rules, every finding sourced">L'audit de contrats contre des règles explicites, chaque alerte sourcée</small></div></div>
+        <div class="sp-grid">
+          <div class="sp-box"><h4 data-fr="MISSION (JOB DESK)" data-en="MISSION (JOB DESK)">MISSION (JOB DESK)</h4>
+            <p data-fr="Passer un contrat au crible de règles écrites : indexation, renouvellement tacite, responsabilité illimitée, sous-traitance, délais de paiement. Chaque alerte = la règle, la référence légale, la reformulation proposée." data-en="Sift a contract through written rules: indexation, auto-renewal, unlimited liability, subcontracting, payment terms. Every finding = the rule, the legal reference, the proposed redraft.">Passer un contrat au crible de règles écrites : indexation, renouvellement tacite, responsabilité illimitée, sous-traitance, délais de paiement. Chaque alerte = la règle, la référence légale, la reformulation proposée.</p></div>
+          <div class="sp-box"><h4 data-fr="COMMENT IL RAISONNE" data-en="HOW IT REASONS">COMMENT IL RAISONNE</h4>
+            <div class="flow"><b data-fr="texte du contrat" data-en="contract text">texte du contrat</b><i>→</i><b data-fr="moteur de règles" data-en="rule engine">moteur de règles</b><i>→</i><b data-fr="alertes + sources" data-en="findings + sources">alertes + sources</b><i>→</i><b data-fr="reformulations" data-en="redrafts">reformulations</b></div>
+            <p data-fr="Zéro interprétation libre : une alerte n'existe que si une règle écrite est déclenchée, et la règle cite sa source." data-en="Zero free interpretation: a finding exists only if a written rule fires, and the rule cites its source.">Zéro interprétation libre : une alerte n'existe que si une règle écrite est déclenchée, et la règle cite sa source.</p></div>
+          <div class="sp-box"><h4 data-fr="SOURCES VÉRIFIÉES" data-en="VERIFIED SOURCES">SOURCES VÉRIFIÉES</h4>
+            <ul><li>Directive 2011/7/UE (délais de paiement B2B — 60 jours)</li><li>RGPD art. 28 (sous-traitance de données)</li><li>CSRD dir. (UE) 2022/2464 · CSDDD dir. (UE) 2024/1760</li><li>CISG (Vienne 1980) · Convention de New York 1958 (arbitrage)</li></ul></div>
+          <div class="sp-box"><h4 data-fr="PLAN D'APPRENTISSAGE" data-en="LEARNING PLAN">PLAN D'APPRENTISSAGE</h4>
+            <p data-fr="Chaque nouvelle règle = un texte de loi ou une pratique de marché citée, revue par un humain, versionnée dans Git. L'historique complet des règles est auditable." data-en="Every new rule = a cited statute or documented market practice, human-reviewed, versioned in Git. The full rule history is auditable.">Chaque nouvelle règle = un texte de loi ou une pratique de marché citée, revue par un humain, versionnée dans Git. L'historique complet des règles est auditable.</p></div>
+        </div>
+        <div class="sp-cta"><a href="index.html#agents" data-fr="Ouvrir sur le site →" data-en="Open on the site →">Ouvrir sur le site →</a><a class="ghost" href="index.html#outils" data-fr="Auditer un contrat →" data-en="Audit a contract →">Auditer un contrat →</a></div>
+      </div>
+
+      <!-- VAULT -->
+      <div class="spec-panel" id="sp-vault">
+        <div class="sp-head"><span class="sp-ico">⚓</span><div><h2>Vault</h2><small data-fr="Un fournisseur n'entre que complet et vérifié — par calcul" data-en="A supplier enters only complete and verified — by computation">Un fournisseur n'entre que complet et vérifié — par calcul</small></div></div>
+        <div class="sp-grid">
+          <div class="sp-box"><h4 data-fr="MISSION (JOB DESK)" data-en="MISSION (JOB DESK)">MISSION (JOB DESK)</h4>
+            <p data-fr="L'onboarding fournisseurs : identité, coordonnées, IBAN validé par calcul, conformité documentée, score de complétude en temps réel. Pas de fournisseur « à peu près »." data-en="Supplier onboarding: identity, contact details, IBAN validated by computation, documented compliance, real-time completeness score. No «&nbsp;almost ready&nbsp;» suppliers.">L'onboarding fournisseurs : identité, coordonnées, IBAN validé par calcul, conformité documentée, score de complétude en temps réel. Pas de fournisseur « à peu près ».</p></div>
+          <div class="sp-box"><h4 data-fr="COMMENT IL RAISONNE" data-en="HOW IT REASONS">COMMENT IL RAISONNE</h4>
+            <div class="flow"><b data-fr="identité + IBAN" data-en="identity + IBAN">identité + IBAN</b><i>→</i><b data-fr="checksum mod-97" data-en="mod-97 checksum">checksum mod-97</b><i>→</i><b data-fr="score 0–5" data-en="0–5 score">score 0–5</b><i>→</i><b data-fr="activation" data-en="activation">activation</b></div>
+            <p data-fr="La validité de l'IBAN est calculée (norme ISO 13616), pas consultée. Le score de complétude est la somme de critères affichés." data-en="IBAN validity is computed (ISO 13616), not looked up. The completeness score is the sum of displayed criteria.">La validité de l'IBAN est calculée (norme ISO 13616), pas consultée. Le score de complétude est la somme de critères affichés.</p></div>
+          <div class="sp-box"><h4 data-fr="SOURCES VÉRIFIÉES" data-en="VERIFIED SOURCES">SOURCES VÉRIFIÉES</h4>
+            <ul><li>ISO 13616 (structure et checksum de l'IBAN)</li><li data-fr="Documents de conformité de l'acheteur (KYC)" data-en="Buyer's compliance documents (KYC)">Documents de conformité de l'acheteur (KYC)</li></ul></div>
+          <div class="sp-box"><h4 data-fr="PLAN D'APPRENTISSAGE" data-en="LEARNING PLAN">PLAN D'APPRENTISSAGE</h4>
+            <p data-fr="Contrôles supplémentaires ajoutés uniquement sous forme de vérifications calculables (TVA intracommunautaire, registres nationaux) — jamais de jugement subjectif." data-en="Additional checks added only as computable verifications (EU VAT, national registries) — never subjective judgement.">Contrôles supplémentaires ajoutés uniquement sous forme de vérifications calculables (TVA intracommunautaire, registres nationaux) — jamais de jugement subjectif.</p></div>
+        </div>
+        <div class="sp-cta"><a href="index.html#agents" data-fr="Ouvrir sur le site →" data-en="Open on the site →">Ouvrir sur le site →</a><a class="ghost" href="index.html#outils" data-fr="Tester un IBAN →" data-en="Test an IBAN →">Tester un IBAN →</a></div>
+      </div>
+
+      <!-- FLOW -->
+      <div class="spec-panel" id="sp-flow">
+        <div class="sp-head"><span class="sp-ico">📦</span><div><h2>Flow</h2><small data-fr="De la demande validée au paiement — sans trous ni doublons" data-en="From approved request to payment — no gaps, no duplicates">De la demande validée au paiement — sans trous ni doublons</small></div></div>
+        <div class="sp-grid">
+          <div class="sp-box"><h4 data-fr="MISSION (JOB DESK)" data-en="MISSION (JOB DESK)">MISSION (JOB DESK)</h4>
+            <p data-fr="Exécuter la commande : contrôle du budget, référence horodatée, réception, facture, rapprochement à 3 voies, export ERP. Le paiement n'est autorisé que si tout s'aligne." data-en="Execute the order: budget check, timestamped reference, receipt, invoice, 3-way match, ERP export. Payment is authorised only when everything aligns.">Exécuter la commande : contrôle du budget, référence horodatée, réception, facture, rapprochement à 3 voies, export ERP. Le paiement n'est autorisé que si tout s'aligne.</p></div>
+          <div class="sp-box"><h4 data-fr="COMMENT IL RAISONNE" data-en="HOW IT REASONS">COMMENT IL RAISONNE</h4>
+            <div class="flow"><b data-fr="budget validé" data-en="approved budget">budget validé</b><i>→</i><b data-fr="réf. PL-PO" data-en="PL-PO ref">réf. PL-PO</b><i>→</i><b data-fr="commande / réception / facture" data-en="order / receipt / invoice">commande / réception / facture</b><i>→</i><b data-fr="tolérance 2 %" data-en="2% tolerance">tolérance 2 %</b><i>→</i><b data-fr="paiement ou blocage" data-en="pay or block">paiement ou blocage</b></div>
+            <p data-fr="Le rapprochement est une comparaison chiffrée à tolérance paramétrée — hors tolérance, le paiement est bloqué et un avoir demandé." data-en="The match is a computed comparison at a set tolerance — beyond it, payment blocks and a credit note is requested.">Le rapprochement est une comparaison chiffrée à tolérance paramétrée — hors tolérance, le paiement est bloqué et un avoir demandé.</p></div>
+          <div class="sp-box"><h4 data-fr="SOURCES VÉRIFIÉES" data-en="VERIFIED SOURCES">SOURCES VÉRIFIÉES</h4>
+            <ul><li>Directive 2011/7/UE (délais de paiement)</li><li data-fr="Processus procure-to-pay standard" data-en="Standard procure-to-pay process">Processus procure-to-pay standard</li><li data-fr="Connecteur Odoo testé sur instance réelle (Odoo 20)" data-en="Odoo connector field-tested on a live instance (Odoo 20)">Connecteur Odoo testé sur instance réelle (Odoo 20)</li></ul></div>
+          <div class="sp-box"><h4 data-fr="PLAN D'APPRENTISSAGE" data-en="LEARNING PLAN">PLAN D'APPRENTISSAGE</h4>
+            <p data-fr="Tolérances et règles de blocage ajustées selon la politique d'achat de l'entreprise, versionnées et traçables. Les exports suivent les formats Odoo et ERPNext documentés." data-en="Tolerances and blocking rules adjusted to the company's procurement policy, versioned and traceable. Exports follow documented Odoo and ERPNext formats.">Tolérances et règles de blocage ajustées selon la politique d'achat de l'entreprise, versionnées et traçables. Les exports suivent les formats Odoo et ERPNext documentés.</p></div>
+        </div>
+        <div class="sp-cta"><a href="index.html#agents" data-fr="Ouvrir sur le site →" data-en="Open on the site →">Ouvrir sur le site →</a><a class="ghost" href="connect-odoo.html" data-fr="Guide Odoo →" data-en="Odoo guide →">Guide Odoo →</a></div>
+      </div>
+
+      <!-- SIFT -->
+      <div class="spec-panel" id="sp-sift">
+        <div class="sp-head"><span class="sp-ico">🔍</span><div><h2>Sift</h2><small data-fr="Faire parler un export de dépenses brut" data-en="Make a raw spend export talk">Faire parler un export de dépenses brut</small></div></div>
+        <div class="sp-grid">
+          <div class="sp-box"><h4 data-fr="MISSION (JOB DESK)" data-en="MISSION (JOB DESK)">MISSION (JOB DESK)</h4>
+            <p data-fr="Classer, nettoyer, révéler : doublons, achats hors contrat, délais de paiement moyens vs plafond légal, exposition CBAM. En sortie : un fichier propre et des recommandations chiffrées." data-en="Classify, clean, reveal: duplicates, off-contract spend, average payment terms vs legal cap, CBAM exposure. Out: a clean file and costed recommendations.">Classer, nettoyer, révéler : doublons, achats hors contrat, délais de paiement moyens vs plafond légal, exposition CBAM. En sortie : un fichier propre et des recommandations chiffrées.</p></div>
+          <div class="sp-box"><h4 data-fr="COMMENT IL RAISONNE" data-en="HOW IT REASONS">COMMENT IL RAISONNE</h4>
+            <div class="flow"><b data-fr="export brut" data-en="raw export">export brut</b><i>→</i><b data-fr="classification par familles" data-en="family classification">classification par familles</b><i>→</i><b data-fr="signaux chiffrés" data-en="computed signals">signaux chiffrés</b><i>→</i><b data-fr="recommandations" data-en="recommendations">recommandations</b></div>
+            <p data-fr="Chaque signal est un calcul (montant doublonné, écart au plafond, tonnage hors UE) — jamais une intuition." data-en="Every signal is a computation (duplicated amount, gap to cap, non-EU tonnage) — never a hunch.">Chaque signal est un calcul (montant doublonné, écart au plafond, tonnage hors UE) — jamais une intuition.</p></div>
+          <div class="sp-box"><h4 data-fr="SOURCES VÉRIFIÉES" data-en="VERIFIED SOURCES">SOURCES VÉRIFIÉES</h4>
+            <ul><li>Directive 2011/7/UE (plafond 60 jours B2B)</li><li>CBAM — règl. (UE) 2023/956 (exposition hors UE)</li><li data-fr="Vos données,traitées dans votre navigateur" data-en="Your data, processed in your browser">Vos données, traitées dans votre navigateur</li></ul></div>
+          <div class="sp-box"><h4 data-fr="PLAN D'APPRENTISSAGE" data-en="LEARNING PLAN">PLAN D'APPRENTISSAGE</h4>
+            <p data-fr="Nouvelles familles de dépenses et nouveaux signaux, chacun avec sa règle de détection et son seuil — validés avant intégration." data-en="New spend families and new signals, each with its detection rule and threshold — validated before integration.">Nouvelles familles de dépenses et nouveaux signaux, chacun avec sa règle de détection et son seuil — validés avant intégration.</p></div>
+        </div>
+        <div class="sp-cta"><a href="index.html#agents" data-fr="Ouvrir sur le site →" data-en="Open on the site →">Ouvrir sur le site →</a></div>
+      </div>
+
+      <!-- SCALE -->
+      <div class="spec-panel" id="sp-scale">
+        <div class="sp-head"><span class="sp-ico">📊</span><div><h2>Scale</h2><small data-fr="Le coût total vrai, carbone inclus" data-en="The true total cost, carbon included">Le coût total vrai, carbone inclus</small></div></div>
+        <div class="sp-grid">
+          <div class="sp-box"><h4 data-fr="MISSION (JOB DESK)" data-en="MISSION (JOB DESK)">MISSION (JOB DESK)</h4>
+            <p data-fr="Comparer deux offres sur le coût total : prix + logistique + usage + fin de vie + coût carbone. L'arbitrage devient complet et défendable." data-en="Compare two offers on total cost: price + logistics + usage + end of life + carbon cost. The trade-off becomes complete and defensible.">Comparer deux offres sur le coût total : prix + logistique + usage + fin de vie + coût carbone. L'arbitrage devient complet et défendable.</p></div>
+          <div class="sp-box"><h4 data-fr="COMMENT IL RAISONNE" data-en="HOW IT REASONS">COMMENT IL RAISONNE</h4>
+            <div class="flow"><b data-fr="TCO classique" data-en="classic TCO">TCO classique</b><i>+</i><b data-fr="émissions × prix du carbone" data-en="emissions × carbon price">émissions × prix du carbone</b><i>→</i><b data-fr="TCO ajusté" data-en="adjusted TCO">TCO ajusté</b></div>
+            <p data-fr="Les émissions viennent de vos fournisseurs (l'exigence CBAM), le prix du carbone est le vôtre. La formule est affichée, rien n'est caché." data-en="Emissions come from your suppliers (the CBAM requirement), the carbon price is yours. The formula is displayed, nothing hidden.">Les émissions viennent de vos fournisseurs (l'exigence CBAM), le prix du carbone est le vôtre. La formule est affichée, rien n'est caché.</p></div>
+          <div class="sp-box"><h4 data-fr="SOURCES VÉRIFIÉES" data-en="VERIFIED SOURCES">SOURCES VÉRIFIÉES</h4>
+            <ul><li>CBAM — règl. (UE) 2023/956 (en vigueur 1er janvier 2026)</li><li data-fr="Méthodologie TCO (coût total de possession)" data-en="TCO methodology (total cost of ownership)">Méthodologie TCO (coût total de possession)</li></ul></div>
+          <div class="sp-box"><h4 data-fr="PLAN D'APPRENTISSAGE" data-en="LEARNING PLAN">PLAN D'APPRENTISSAGE</h4>
+            <p data-fr="Facteurs d'émission référencés et prix du carbone paramétrable. Toute nouvelle composante de coût entre avec sa formule et sa source." data-en="Referenced emission factors and a configurable carbon price. Any new cost component enters with its formula and source.">Facteurs d'émission référencés et prix du carbone paramétrable. Toute nouvelle composante de coût entre avec sa formule et sa source.</p></div>
+        </div>
+        <div class="sp-cta"><a href="index.html#agents" data-fr="Ouvrir sur le site →" data-en="Open on the site →">Ouvrir sur le site →</a><a class="ghost" href="index.html#outils" data-fr="Calculer un TCO carbone →" data-en="Compute a carbon TCO →">Calculer un TCO carbone →</a></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="badge" data-fr="COMMENT SIRA APPREND — LA BOUCLE EN 5 ÉTAPES" data-en="HOW SIRA LEARNS — THE 5-STEP LOOP">COMMENT SIRA APPREND — LA BOUCLE EN 5 ÉTAPES</span>
+    <div class="loop">
+      <div><b data-fr="1. Sources officielles" data-en="1. Official sources">1. Sources officielles</b><span data-fr="EUR-Lex, ISO, registres nationaux, listes de sanctions. Jamais de web ouvert non contrôlé." data-en="EUR-Lex, ISO, national registries, sanctions lists. Never uncontrolled open web.">EUR-Lex, ISO, registres nationaux, listes de sanctions. Jamais de web ouvert non contrôlé.</span></div>
+      <div><b data-fr="2. Extraction en règles" data-en="2. Rule extraction">2. Extraction en règles</b><span data-fr="Une connaissance n'entre que si elle devient une règle écrite et calculable. Pas de règle calculable = pas de règle." data-en="Knowledge only enters if it becomes a written, computable rule. No computable rule = no rule.">Une connaissance n'entre que si elle devient une règle écrite et calculable. Pas de règle calculable = pas de règle.</span></div>
+      <div><b data-fr="3. Double validation" data-en="3. Dual validation">3. Double validation</b><span data-fr="Revue humaine + gates des superviseurs (seuils, cohérence, conformité). Aucun spécialiste ne s'auto-valide." data-en="Human review + supervisor gates (thresholds, consistency, compliance). No specialist self-validates.">Revue humaine + gates des superviseurs (seuils, cohérence, conformité). Aucun spécialiste ne s'auto-valide.</span></div>
+      <div><b data-fr="4. Déploiement versionné" data-en="4. Versioned deployment">4. Déploiement versionné</b><span data-fr="Chaque règle est horodatée dans Git : qui l'a ajoutée, quand, avec quelle source. Audit complet." data-en="Every rule is timestamped in Git: who added it, when, with which source. Full audit.">Chaque règle est horodatée dans Git : qui l'a ajoutée, quand, avec quelle source. Audit complet.</span></div>
+      <div><b data-fr="5. Retours utilisateurs" data-en="5. User feedback">5. Retours utilisateurs</b><span data-fr="Les désaccords remontés deviennent des propositions de règles — soumises à validation humaine, jamais auto-appliquées." data-en="Reported disagreements become rule proposals — submitted for human validation, never auto-applied.">Les désaccords remontés deviennent des propositions de règles — soumises à validation humaine, jamais auto-appliquées.</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="badge" data-fr="LES CALCULATEURS — OPEN SOURCE, LISIBLES" data-en="THE CALCULATORS — OPEN SOURCE, READABLE">LES CALCULATEURS — OPEN SOURCE, LISIBLES</span>
+    <p class="sub" style="margin-bottom:0" data-fr="Le raisonnement de Sira repose sur des calculateurs dont le code est public et lisible dans le dépôt du site. Vous pouvez vérifier chaque formule vous-même." data-en="Sira's reasoning rests on calculators whose code is public and readable in the site's repository. You can verify every formula yourself.">Le raisonnement de Sira repose sur des calculateurs dont le code est public et lisible dans le dépôt du site. Vous pouvez vérifier chaque formule vous-même.</p>
+    <div class="calc">
+      <div><b data-fr="Validation IBAN — mod-97 (ISO 13616)" data-en="IBAN validation — mod-97 (ISO 13616)">Validation IBAN — mod-97 (ISO 13616)</b><span data-fr="Le checksum bancaire officiel, calculé localement." data-en="The official bank checksum, computed locally.">Le checksum bancaire officiel, calculé localement.</span></div>
+      <div><b data-fr="Rapprochement à 3 voies" data-en="3-way match">Rapprochement à 3 voies</b><span data-fr="Commande vs réception vs facture, tolérance paramétrable (2 % par défaut)." data-en="Order vs receipt vs invoice, settable tolerance (2% default).">Commande vs réception vs facture, tolérance paramétrable (2 % par défaut).</span></div>
+      <div><b data-fr="Scoring pondéré 0–4" data-en="Weighted 0–4 scoring">Scoring pondéré 0–4</b><span data-fr="Somme contrôlée à 100 %, notes affichées critère par critère." data-en="Sum checked to 100%, scores displayed criterion by criterion.">Somme contrôlée à 100 %, notes affichées critère par critère.</span></div>
+      <div><b data-fr="TCO ajusté carbone" data-en="Carbon-adjusted TCO">TCO ajusté carbone</b><span data-fr="Émissions × prix du carbone, ajoutés au coût total — logique CBAM." data-en="Emissions × carbon price added to total cost — CBAM logic.">Émissions × prix du carbone, ajoutés au coût total — logique CBAM.</span></div>
+      <div><b data-fr="Détection de doublons" data-en="Duplicate detection">Détection de doublons</b><span data-fr="Correspondance exacte et approximative sur les lignes de dépenses." data-en="Exact and fuzzy matching on spend lines.">Correspondance exacte et approximative sur les lignes de dépenses.</span></div>
+      <div><b data-fr="Contrôle des plafonds légaux" data-en="Legal cap checks">Contrôle des plafonds légaux</b><span data-fr="Délais de paiement comparés au plafond de la directive 2011/7/UE (60 jours B2B)." data-en="Payment terms compared to the Directive 2011/7/EU cap (60 days B2B).">Délais de paiement comparés au plafond de la directive 2011/7/UE (60 jours B2B).</span></div>
+    </div>
+  </div>
+</main>
+
+<footer>ProcureLab · procurementlab.io · <span data-fr="Raisonnement calculé — jamais interprété." data-en="Computed reasoning — never interpreted.">Raisonnement calculé — jamais interprété.</span></footer>
+
+<script src="sira.js"></script>
+</body>
+</html>
